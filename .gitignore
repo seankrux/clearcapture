@@ -1,0 +1,24 @@
+.build/
+.swiftpm/
+dist/
+tooling/
+work/*
+outputs/*.zip
+outputs/*.dmg
+outputs/*.json
+outputs/cleanshot-*.md
+.DS_Store
+*.xcuserstate
+__pycache__/
+*.pyc
+!work/test-review/
+work/test-review/*
+!work/test-review/complete_review.py
+!work/test-review/reviewed-design.json
+!work/test-review/test_drive_api_contract.py
+!work/compare-cleanshot-delivery.py
+
+# Local research, memory metadata and delivery receipts
+/.jolli/
+/WORKLOG.md
+/outputs/

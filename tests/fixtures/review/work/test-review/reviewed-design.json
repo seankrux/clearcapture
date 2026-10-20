@@ -1,0 +1,114 @@
+{
+  "reviewed_at_utc": "2026-10-20T13:45:58.024920+00:00",
+  "scope": "Human-reviewed design version preceding ClearCapture implementation; changes require a new manual review",
+  "documents": [
+    {
+      "path": "outputs/cleanshot-improvement-spec.md",
+      "bytes": 21258,
+      "sha256": "00ccb2ceea1772f8ae8956e16ff03267b402f856b36e00199417ac92215d13df"
+    },
+    {
+      "path": "outputs/cleanshot-drive-build-backlog.md",
+      "bytes": 3317,
+      "sha256": "5884c646d7aa21505ce7096d63fa1b30d90e69f8115069ed9b24bdef99ffd848"
+    },
+    {
+      "path": "outputs/cleanshot-reconstruction-blueprint.md",
+      "bytes": 12206,
+      "sha256": "be60314a5112f735bb88f3ef10abbbe80466885010202d02e10c85c6910e824a"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "P1",
+      "title": "Account-switch isolation was underspecified",
+      "status": "addressed_in_written_contract_only",
+      "before_file": "work/test-review/before-cleanshot-improvement-spec.md",
+      "before_line": 47,
+      "after_file": "outputs/cleanshot-improvement-spec.md",
+      "after_line": 75,
+      "future_runtime_case": "A13",
+      "change": "An offline job for account A could otherwise be dispatched using account B after reconnect. Bind jobs, destinations, credentials and receipts to a stable account and invalidate old workers on switch/disconnect.",
+      "implementation_verified": false
+    },
+    {
+      "id": "R2",
+      "priority": "P1",
+      "title": "Lost completion could still create duplicates",
+      "status": "addressed_in_written_contract_only",
+      "before_file": "work/test-review/before-cleanshot-improvement-spec.md",
+      "before_line": 57,
+      "after_file": "outputs/cleanshot-improvement-spec.md",
+      "after_line": 57,
+      "future_runtime_case": "A14",
+      "change": "Commit a pre-generated Drive file ID before dispatch and reuse it through reconciliation, retries and session expiry. A filename or property query alone cannot resolve an unknown create result.",
+      "implementation_verified": false
+    },
+    {
+      "id": "R3",
+      "priority": "P1",
+      "title": "A redacted export and sensitive backup needed separate policies",
+      "status": "addressed_in_written_contract_only",
+      "before_file": "work/test-review/before-cleanshot-improvement-spec.md",
+      "before_line": 98,
+      "after_file": "outputs/cleanshot-improvement-spec.md",
+      "after_line": 81,
+      "future_runtime_case": "A15",
+      "change": "Isolate backup destinations and consent from export sharing. Sanitize rendered pixels, metadata and previews; never apply the export share intent to an original/project archive.",
+      "implementation_verified": false
+    },
+    {
+      "id": "R4",
+      "priority": "P1",
+      "title": "Cancellation and cache cleanup needed generation/lease rules",
+      "status": "addressed_in_written_contract_only",
+      "before_file": "work/test-review/before-cleanshot-improvement-spec.md",
+      "before_line": 59,
+      "after_file": "outputs/cleanshot-improvement-spec.md",
+      "after_line": 77,
+      "future_runtime_case": "A16",
+      "change": "Commit worker generations and cancellation before acknowledgement; reject stale completions and receipts. Lease exact immutable assets for cleanup and retain unbacked dependencies. A second review corrected an overpromise: remote verification and local deletion cannot be globally atomic.",
+      "implementation_verified": false
+    },
+    {
+      "id": "R5",
+      "priority": "P2",
+      "title": "Generic retries did not distinguish quota, access and transient errors",
+      "status": "addressed_in_written_contract_only",
+      "before_file": "work/test-review/before-cleanshot-improvement-spec.md",
+      "before_line": 47,
+      "after_file": "outputs/cleanshot-improvement-spec.md",
+      "after_line": 83,
+      "future_runtime_case": "A17",
+      "change": "Inspect provider reasons. Pause storage/policy/auth failures as appropriate, bound transient backoff, and reconcile a missing session before restarting it with the same file ID.",
+      "implementation_verified": false
+    },
+    {
+      "id": "R6",
+      "priority": "P1",
+      "title": "Archive restore lacked explicit staging and input limits",
+      "status": "addressed_in_written_contract_only",
+      "before_file": "work/test-review/before-cleanshot-improvement-spec.md",
+      "before_line": 97,
+      "after_file": "outputs/cleanshot-improvement-spec.md",
+      "after_line": 85,
+      "future_runtime_case": "A18",
+      "change": "Stage imports, verify manifests and hashes, and reject traversal, links, collisions and oversized input. Concrete resource ceilings are a mandatory future release gate.",
+      "implementation_verified": false
+    },
+    {
+      "id": "R7",
+      "priority": "P1",
+      "title": "OAuth callback and refresh lifecycle needed acceptance coverage",
+      "status": "addressed_in_written_contract_only",
+      "before_file": "work/test-review/before-cleanshot-improvement-spec.md",
+      "before_line": 45,
+      "after_file": "outputs/cleanshot-improvement-spec.md",
+      "after_line": 87,
+      "future_runtime_case": "A19",
+      "change": "Bind one-use state and PKCE to the callback; coordinate refresh, preserve an existing refresh token when no replacement is returned, and cover revocation/publication state and sensitive diagnostic exclusions.",
+      "implementation_verified": false
+    }
+  ]
+}

@@ -1,0 +1,2340 @@
+{
+  "root": "/home/contabo/work/cleanshot-re-20261020/extracted/CleanShot X.app",
+  "file_extensions": {
+    "[no extension]": 32,
+    ".provenance": 193,
+    ".plist": 22,
+    ".strings": 76,
+    ".xcprivacy": 8,
+    ".css": 1,
+    ".nib": 15,
+    ".macl": 1,
+    ".quarantine": 1,
+    ".icns": 4,
+    ".car": 4,
+    ".txt": 1,
+    ".aif": 11,
+    ".html": 1,
+    ".caf": 2,
+    ".mp4": 3,
+    ".provisionprofile": 1
+  },
+  "entries": [
+    {
+      "path": "Contents/CodeResources",
+      "kind": "file",
+      "size": 2556,
+      "sha256": "2842d8faa07fe306e03c641ff9442e712ada8c8bc9d02e09add414fbaed76822"
+    },
+    {
+      "path": "Contents/CodeResources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/LetsMove",
+      "kind": "symlink",
+      "target": "Versions/Current/LetsMove"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/LetsMove:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Resources",
+      "kind": "symlink",
+      "target": "Versions/Current/Resources"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Resources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/LetsMove",
+      "kind": "file",
+      "size": 157776,
+      "sha256": "642dc5c241ca4ea2b75f20ea4c119767ee7290a0258f296beb944cdae5874c58"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/LetsMove:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/Info.plist",
+      "kind": "file",
+      "size": 1386,
+      "sha256": "5165fe9d58e05def68cf16700469c17ddf61b64352f2cb2f66e5fb2e0a7b7cbe"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/ca.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 1578,
+      "sha256": "a3baec699fb73584c3a99fdaca9db892e681a55a79b3ce52fc4f208f888b8669"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/ca.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/cs.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2056,
+      "sha256": "575ebe59711a0a0eb416f9be696aac5478fe5f48159e20a6c101855341bc31c2"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/cs.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/da.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2054,
+      "sha256": "2b7de66fb835147e15822cab24f1ae70b88f1ee51fcc7eba877a4c222e5e84bf"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/da.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/de.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 1618,
+      "sha256": "e1495ed0cf892af2dc58b437eefabfceee044aca1c35d66461a4aab12bb25fc5"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/de.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/el.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2124,
+      "sha256": "1ad52b5829c82db4b0ce1bc049cceefd9f6f6a96b74c34977869b1af7f62c778"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/el.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/en.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2038,
+      "sha256": "fd97b45df038d31d602021104b17ecc953f967e597c997056471ab61991cb4eb"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/en.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/es.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 1540,
+      "sha256": "dc910c210e72598596f3f6f6571138c2498a8b2041647e232d82e4dec8ac1306"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/es.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/fr.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 1610,
+      "sha256": "a620abe96b2cb78d73faef7136db96e1d643ffd6ac001f74af40d5ffeec630ad"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/fr.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/hu.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2106,
+      "sha256": "a82fff14694e1dd4b7343a669a066e298820756cc1967a6a15681f8a624a1c90"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/hu.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/it.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2092,
+      "sha256": "3084f32a92d1cb199205a00279682bfa9d71eb230cc653a729f1179827e3cebf"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/it.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/ja.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 1778,
+      "sha256": "e8780a0630aa7b79c05bd0a30275008bbb5e8f1193a964d9c83f00e097f569e4"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/ja.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/ko.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 1728,
+      "sha256": "92e6d6872bd1c99b7d629f4ec6a0e6910a96db96506378dfce14fc5e6c88f155"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/ko.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/mk.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2104,
+      "sha256": "78809735fcc4f65273ddc5c94874b2efd1690b3b63e4587b123220daa0f3a54f"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/mk.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/nb.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2080,
+      "sha256": "3075e2e8ea4b30fdcede7ad350b1d59d1b606b6bbab2d665bee0c12a8211e525"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/nb.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/nl.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2094,
+      "sha256": "fc7ea708c757d483c2a85b73f4bfb7de59136bc0d36dceeb14026125fd0e1ebf"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/nl.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/pl.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2112,
+      "sha256": "20b35d43cc7d2fe06cbc7d174c57e668c71a416807faa88988a8ca345f38234a"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/pl.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/pt.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2068,
+      "sha256": "12b2cabc9fb7dbfb6872f205b71606285209f83465a9b8c7d8b8000601a2d4bd"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/pt.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/pt_BR.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 1964,
+      "sha256": "87483774daf53c3ff63d775ced9e753f4899b0a9f84594015381364b4f96f834"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/pt_BR.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/ru.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2066,
+      "sha256": "7f7e6c4d1175ae0667072ed6d97c2c214f1345af4d74ed0287bf25e3ff00d50f"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/ru.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/sk.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2040,
+      "sha256": "ba05ca50bbf7bff55fe5b395cb740ac82d7eb9f470a9e0d652c3a5e4ccbe8ffa"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/sk.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/sr.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2036,
+      "sha256": "348aa143897235e9553c5596ab6afc20152cb7867f614828d767129ad787886e"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/sr.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/sv.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 1978,
+      "sha256": "9482d02961ad41d5d490d88bba2f137ff4a613579a669f3b5a065e3ab05218bf"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/sv.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/tr.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2058,
+      "sha256": "d96da475c225bd41adc5acc632dc96b32e3d42172917675945967db0cc5e1d28"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/tr.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/vi-VN.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 2148,
+      "sha256": "91152b40cdd7c4e3e7ec57cd58e394d0409cd8a2eec8945338db4c065217221c"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/vi-VN.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/zh_CN.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 1686,
+      "sha256": "2bd5e9cce6241100195f01a21a34dc7bb83484454e6f4b8cc761d394c6da0286"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/zh_CN.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/zh_TW.lproj/MoveApplication.strings",
+      "kind": "file",
+      "size": 1694,
+      "sha256": "db37c9a68f779b8c669e1e3e1d58906cc08232f45922d8d73e398c3670303e17"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/Resources/zh_TW.lproj/MoveApplication.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/_CodeSignature/CodeResources",
+      "kind": "file",
+      "size": 12320,
+      "sha256": "9d5a9088c4d8c511b139415e037550a5be52b54aa8fe5a317b1bed9ecacb3a94"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/A/_CodeSignature/CodeResources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/Current",
+      "kind": "symlink",
+      "target": "A"
+    },
+    {
+      "path": "Contents/Frameworks/LetsMove.framework/Versions/Current:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sentry.framework/Resources",
+      "kind": "symlink",
+      "target": "Versions/Current/Resources"
+    },
+    {
+      "path": "Contents/Frameworks/Sentry.framework/Resources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sentry.framework/Sentry",
+      "kind": "symlink",
+      "target": "Versions/Current/Sentry"
+    },
+    {
+      "path": "Contents/Frameworks/Sentry.framework/Sentry:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sentry.framework/Versions/A/Resources/Info.plist",
+      "kind": "file",
+      "size": 1329,
+      "sha256": "4d21c96e8d6e2aeb5fd43e72ff6fa2a6c423ead334af89cbbf21ee0d1968df88"
+    },
+    {
+      "path": "Contents/Frameworks/Sentry.framework/Versions/A/Resources/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sentry.framework/Versions/A/Resources/PrivacyInfo.xcprivacy",
+      "kind": "file",
+      "size": 2108,
+      "sha256": "118b16e0e97ffe8b6f1f01b7e04f68e5da764474a4d39d2933b0eeaef3cdc0ca"
+    },
+    {
+      "path": "Contents/Frameworks/Sentry.framework/Versions/A/Resources/PrivacyInfo.xcprivacy:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sentry.framework/Versions/A/Sentry",
+      "kind": "file",
+      "size": 84144,
+      "sha256": "27fab255a74ee12ea604e097362760497488c0f0c8403430258279a88c6bb42c"
+    },
+    {
+      "path": "Contents/Frameworks/Sentry.framework/Versions/A/Sentry:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sentry.framework/Versions/A/_CodeSignature/CodeResources",
+      "kind": "file",
+      "size": 2690,
+      "sha256": "b169931fa3b8e7a2acc1868eaa9d1ab3a47ba81e796fcc870759522a9e1c8a17"
+    },
+    {
+      "path": "Contents/Frameworks/Sentry.framework/Versions/A/_CodeSignature/CodeResources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sentry.framework/Versions/Current",
+      "kind": "symlink",
+      "target": "A"
+    },
+    {
+      "path": "Contents/Frameworks/Sentry.framework/Versions/Current:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Autoupdate",
+      "kind": "symlink",
+      "target": "Versions/Current/Autoupdate"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Autoupdate:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Resources",
+      "kind": "symlink",
+      "target": "Versions/Current/Resources"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Resources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Sparkle",
+      "kind": "symlink",
+      "target": "Versions/Current/Sparkle"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Sparkle:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Updater.app",
+      "kind": "symlink",
+      "target": "Versions/Current/Updater.app"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Updater.app:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate",
+      "kind": "file",
+      "size": 726464,
+      "sha256": "6ad76566d4c67e9e1326e1fa09e7c31a1a003627ae2e174ec537092ff66a9288"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/Base.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 6249,
+      "sha256": "bf93bdde8ad020f2ba210ecfa0e84b5365d0342355a3ca39d88fec0acb1e4a40"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/Base.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/Info.plist",
+      "kind": "file",
+      "size": 1340,
+      "sha256": "266d38e5b075d8641d2ccc4613de81c53904ef8ca3c16c5abb661072b1b914bd"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/ReleaseNotesColorStyle.css",
+      "kind": "file",
+      "size": 231,
+      "sha256": "76bd6999758fd8e51d17e6b482db434f9b4768c02b037af6bd2e3a000ce8cbc1"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/ReleaseNotesColorStyle.css:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/SUStatus.nib",
+      "kind": "file",
+      "size": 13016,
+      "sha256": "bba15dd37a26af87476214b68b06d6455118ce507fd77863f4947d654a6045af"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/SUStatus.nib:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/SUUpdateAlert.nib",
+      "kind": "file",
+      "size": 18490,
+      "sha256": "3987a333da7c2728ef2cb9656e5eeaf0832884873cabf78353fcb9099c5d8fbe"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/SUUpdateAlert.nib:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/SUUpdatePermissionPrompt.nib/keyedobjects-101300.nib",
+      "kind": "file",
+      "size": 25430,
+      "sha256": "35149511ba9d78cd63198940a4d5e8c7f6e12e18c243c00215d45eeab8448b79"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/SUUpdatePermissionPrompt.nib/keyedobjects-101300.nib:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/SUUpdatePermissionPrompt.nib/keyedobjects-110000.nib",
+      "kind": "file",
+      "size": 25407,
+      "sha256": "b35425caab26a59cd6ee148dcb5a5f1a18d75933407ef1ab8eae9331af41e0a4"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/SUUpdatePermissionPrompt.nib/keyedobjects-110000.nib:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/ar.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 3554,
+      "sha256": "441182787471a3998908044515fe13e92230edaa7e2730638e72a49610f56cba"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/ar.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/ca.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 3501,
+      "sha256": "7ed0d5ca300649a7f13304015008f2dede98ad743a625c17d5a5fedacc1a3b1a"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/ca.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/cs.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 10774,
+      "sha256": "99e66decf9bc46cf5622eead4e65b3b502e3775a4e8e0f03ef1b41683ea8d518"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/cs.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/da.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 4882,
+      "sha256": "8d0ff69b79460185f941372655433bad3934f49e63bef0b4171bd66da71e55f0"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/da.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/de.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 11559,
+      "sha256": "311035a15227fb12e85eba2a46f3f6198d98ac5590d1d38c43c4ff7430d06599"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/de.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/el.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 5934,
+      "sha256": "638981a4f095d8b1dabb6230d452e470359711b81803bc5df8c21e1211fd3757"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/el.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/es.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 7026,
+      "sha256": "047b9affd0e995039072c24b8d7aa830624d03c89c524e4f58d7d6f13eca8352"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/es.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/fa.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 5716,
+      "sha256": "ed9dda9e271f7a97b8a7f327e71a1b6d06e5e061b367e7da3d153e47dc319263"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/fa.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/fi.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 3252,
+      "sha256": "c14af9bac3fce436222a4ea277a7a6c0f9b42b2d84aceea75e758ce7538acae2"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/fi.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/fr.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 7855,
+      "sha256": "3d554dcd167b085e25a75248533f21f389593aeace912ab9952c825ffe141ce1"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/fr.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/he.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 9657,
+      "sha256": "1d795bd7329d04b7ce84b6bdc845f917369e858b2b292f117b89a6666a185723"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/he.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/hr.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 6367,
+      "sha256": "920041380a08b3ba50d44e8a83f59de551139845a72748d58f2387c65920b33a"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/hr.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/hu.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 4449,
+      "sha256": "cc2a16e4d487c6fab357b4f7d0fbbf7ec882371b2130413ffcb1b69cd540d2cf"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/hu.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/is.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 3954,
+      "sha256": "403feba503410e9455cd0eaafe592a2576eedb24130ccf2cdb13dda4b101f87e"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/is.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/it.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 10956,
+      "sha256": "56a7445c1b68d76849ac59b98aa5c20c9002d5e07e9f0a2720486160f85b7366"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/it.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/ja.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 8697,
+      "sha256": "e404910028af70579cfa208bb4fadd9e3592505fc89af208f4071f2309553fb2"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/ja.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/ko.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 7797,
+      "sha256": "a6269eb3f5a07d0c4f5d7467d5065372085aef7484c518a9d784ffd6c8f5aae4"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/ko.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/nb.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 5539,
+      "sha256": "ef6f0dcae90c440b47ece09909e9cdf35f3383f34e72a614c8c5c0752ecbffe0"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/nb.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/nl.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 9574,
+      "sha256": "ca9adf34fb93fe3f394ccc92114bf6a6b1f8a128bb5f362cb9f3247d7c26c77d"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/nl.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/nn.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 5671,
+      "sha256": "1db8c6853a550aa25382da2d55431a1c1d308d6a37676c4f8593cc1633f8a5ae"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/nn.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/pl.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 5453,
+      "sha256": "5c54b3f8e1eb3026e142e710e2167f2f839b73ab5ad7f18719230f33ae682aa9"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/pl.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/pt-BR.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 9976,
+      "sha256": "0292cadc2acfc34875c1e0b54e2d50de3833cd5e20c8660c8effe2b859aac84c"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/pt-BR.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/pt-PT.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 5984,
+      "sha256": "fc958532d26a8e1e74622d3f558fc26a12800e8c49fb614afd0e1883acce4700"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/pt-PT.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/ro.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 6115,
+      "sha256": "b2bf064222c38a3672b01fe09406f799718cb0fc4e715121662639d6fdfea6ed"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/ro.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/ru.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 5784,
+      "sha256": "7193af28eb2a09b9fe7119cf6065a2150c6590971b22f98c56f356cd90851923"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/ru.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/sk.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 5675,
+      "sha256": "e158daaa4f3f91b57cee05ab896f2c1bc467317932cc53bb7c01e7daee9e5238"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/sk.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/sl.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 5646,
+      "sha256": "c62770c604a6c8c89e283357c8b322d8ce6a85f4d85c09002048331f65f8d980"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/sl.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/sv.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 5160,
+      "sha256": "4a21ad5bcf8d836d265710c2e4a0a64f07c9551f1c49694d6734a931d23efd39"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/sv.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/th.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 5339,
+      "sha256": "4b6c8dc2ab69a0425de3aa9dc386c6539348e3983e47aa10f94c17e345a157a5"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/th.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/tr.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 6183,
+      "sha256": "b040d3f02d341eba047c15dfcafb60406d0847096a94466ecab512dcfb16abb5"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/tr.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/uk.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 5842,
+      "sha256": "ff44d58635b3e8409d54b42b72c876a43e17fa98f6ea96b32583b9e88c747ab6"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/uk.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/vi.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 12418,
+      "sha256": "2b3b4acbadf534cd0e812b97e589f80a4e1655b07c8907e98cc31df458ffd8b7"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/vi.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/zh_CN.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 7475,
+      "sha256": "e7f543b92977e9abc907241c411d8db0f59c4fee480859b3e88e4b495e0976c8"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/zh_CN.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/zh_HK.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 6469,
+      "sha256": "3fc210132f33d89af3d25d27c7ea19426cf6d304be50254538456e0ec4fb7858"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/zh_HK.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/zh_TW.lproj/Sparkle.strings",
+      "kind": "file",
+      "size": 7625,
+      "sha256": "76321e1dd844c9b6568cb4af7c63bb57d9d1b700109aeedd7e5721d78727b12d"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Resources/zh_TW.lproj/Sparkle.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle",
+      "kind": "file",
+      "size": 977840,
+      "sha256": "092da641141cff66a296d6444345464558e4f1169012c7763b91b4b8bd04df54"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/Info.plist",
+      "kind": "file",
+      "size": 2399,
+      "sha256": "b4149c93ca37cfd4bb31eeb1cdcd88ef9d129058434187c86841f89eadc19b0b"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/MacOS/Updater",
+      "kind": "file",
+      "size": 290800,
+      "sha256": "7d23df4b00b7d2fd7c313209ea2c15734a908b8b42a1b9580045f27c9c428bf7"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/MacOS/Updater:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/PkgInfo",
+      "kind": "file",
+      "size": 8,
+      "sha256": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/PkgInfo:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/Resources/SUStatus.nib",
+      "kind": "file",
+      "size": 13016,
+      "sha256": "bba15dd37a26af87476214b68b06d6455118ce507fd77863f4947d654a6045af"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/Resources/SUStatus.nib:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/_CodeSignature/CodeResources",
+      "kind": "file",
+      "size": 2446,
+      "sha256": "25328c7eccf8a37f15b84aaa7ee766c3ac7dc091baaac7318d4de6221407e60e"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/_CodeSignature/CodeResources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/Info.plist",
+      "kind": "file",
+      "size": 1716,
+      "sha256": "ce59d16b9b572dfc70fc6b5ea9724ec49e63b1a030563a08098793139335790a"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/MacOS/Downloader",
+      "kind": "file",
+      "size": 188896,
+      "sha256": "5afc5a3bd238e9b4ac05831136789d50ba0de83c890a09d036b728968cb5c647"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/MacOS/Downloader:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/_CodeSignature/CodeResources",
+      "kind": "file",
+      "size": 2200,
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/_CodeSignature/CodeResources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/Info.plist",
+      "kind": "file",
+      "size": 1604,
+      "sha256": "4960a8760c14af71ebac852b7398adeb8ddc7255aa35b4dcc5e34e6508d9734d"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/MacOS/Installer",
+      "kind": "file",
+      "size": 223680,
+      "sha256": "8dc1369b22b74a7df07a67bdf8a855cb232c10e903bf9fd81ea08528f587d5c4"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/MacOS/Installer:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/_CodeSignature/CodeResources",
+      "kind": "file",
+      "size": 2200,
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/_CodeSignature/CodeResources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/_CodeSignature/CodeResources",
+      "kind": "file",
+      "size": 18755,
+      "sha256": "3282e31d66d4e2e3781105fec67958d33bfa8003478c8926cddef186def73a6f"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/_CodeSignature/CodeResources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/Current",
+      "kind": "symlink",
+      "target": "B"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/Current:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/XPCServices",
+      "kind": "symlink",
+      "target": "Versions/Current/XPCServices"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/XPCServices:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Info.plist",
+      "kind": "file",
+      "size": 5799,
+      "sha256": "2019a564df4e015ddd5313b37967d8297470ad9e2748251ada07ef8a20f1c1fd"
+    },
+    {
+      "path": "Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Library/LoginItems/LaunchAtLoginHelper.app/Contents/Info.plist",
+      "kind": "file",
+      "size": 919,
+      "sha256": "66256582a112bf3734196f8c0889868f0715b9c9c587f9a78223a824c76eb185"
+    },
+    {
+      "path": "Contents/Library/LoginItems/LaunchAtLoginHelper.app/Contents/Info.plist:com.apple.macl",
+      "kind": "file",
+      "size": 72,
+      "sha256": "aa861d36ee62a8aa97684f5d7c2ea4b37d02b102c08ca26f563a32a0000d5c31"
+    },
+    {
+      "path": "Contents/Library/LoginItems/LaunchAtLoginHelper.app/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Library/LoginItems/LaunchAtLoginHelper.app/Contents/Info.plist:com.apple.quarantine",
+      "kind": "file",
+      "size": 15,
+      "sha256": "ec53f3ebf965ce576d852ed0e151842905948851b8bf6289e42411f3b48ed19e"
+    },
+    {
+      "path": "Contents/Library/LoginItems/LaunchAtLoginHelper.app/Contents/MacOS/LaunchAtLoginHelper",
+      "kind": "file",
+      "size": 181472,
+      "sha256": "7764c534f8efc101d1a8fe7ba538fb9f392ba67dc356633897cb517185e0cf1a"
+    },
+    {
+      "path": "Contents/Library/LoginItems/LaunchAtLoginHelper.app/Contents/MacOS/LaunchAtLoginHelper:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Library/LoginItems/LaunchAtLoginHelper.app/Contents/PkgInfo",
+      "kind": "file",
+      "size": 8,
+      "sha256": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0"
+    },
+    {
+      "path": "Contents/Library/LoginItems/LaunchAtLoginHelper.app/Contents/PkgInfo:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Library/LoginItems/LaunchAtLoginHelper.app/Contents/_CodeSignature/CodeResources",
+      "kind": "file",
+      "size": 2200,
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+    },
+    {
+      "path": "Contents/Library/LoginItems/LaunchAtLoginHelper.app/Contents/_CodeSignature/CodeResources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/MacOS/CleanShot X",
+      "kind": "file",
+      "size": 23684368,
+      "sha256": "4876cf9206b9b051afd6a6d4e6adbae2347fac891ceaaae2821b0c30c8daf167"
+    },
+    {
+      "path": "Contents/MacOS/CleanShot X:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PkgInfo",
+      "kind": "file",
+      "size": 8,
+      "sha256": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0"
+    },
+    {
+      "path": "Contents/PkgInfo:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/AnnotateShareExtension.appex/Contents/Info.plist",
+      "kind": "file",
+      "size": 2309,
+      "sha256": "4e00bf7ae2811a367234193930bc62ac43e71218efd7d1aa664b047bcace2340"
+    },
+    {
+      "path": "Contents/PlugIns/AnnotateShareExtension.appex/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/AnnotateShareExtension.appex/Contents/MacOS/AnnotateShareExtension",
+      "kind": "file",
+      "size": 175824,
+      "sha256": "d3734476680c282c6c078d856ec9efe8b23acc99701380aa416b8349a2bdcf3c"
+    },
+    {
+      "path": "Contents/PlugIns/AnnotateShareExtension.appex/Contents/MacOS/AnnotateShareExtension:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/AnnotateShareExtension.appex/Contents/Resources/Base.lproj/ShareViewController.nib",
+      "kind": "file",
+      "size": 8045,
+      "sha256": "a0ca2aca773b59ecdba038b1ca779cf3eeedb986789c959e01e89b523f7a68ac"
+    },
+    {
+      "path": "Contents/PlugIns/AnnotateShareExtension.appex/Contents/Resources/Base.lproj/ShareViewController.nib:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/AnnotateShareExtension.appex/Contents/Resources/icon.icns",
+      "kind": "file",
+      "size": 495508,
+      "sha256": "5e75d06551724df1acf5f5842ec07e8c887939bd8f0d027cd0580d6a5621de78"
+    },
+    {
+      "path": "Contents/PlugIns/AnnotateShareExtension.appex/Contents/Resources/icon.icns:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/AnnotateShareExtension.appex/Contents/_CodeSignature/CodeResources",
+      "kind": "file",
+      "size": 2714,
+      "sha256": "d9357ad5b3bc63c8c3c0b3141467829d7ea4b0cf85e6e6be71b481361a531cee"
+    },
+    {
+      "path": "Contents/PlugIns/AnnotateShareExtension.appex/Contents/_CodeSignature/CodeResources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/PinShareExtension.appex/Contents/Info.plist",
+      "kind": "file",
+      "size": 2298,
+      "sha256": "a160ae61de89f3095a9e40d3122924bf449deeac75281f9a1ea2b0a42acbb10f"
+    },
+    {
+      "path": "Contents/PlugIns/PinShareExtension.appex/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/PinShareExtension.appex/Contents/MacOS/PinShareExtension",
+      "kind": "file",
+      "size": 175808,
+      "sha256": "ee26f630e137f73b82151791c8e142402f8cc6db2fd7def73a0acadcd4794097"
+    },
+    {
+      "path": "Contents/PlugIns/PinShareExtension.appex/Contents/MacOS/PinShareExtension:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/PinShareExtension.appex/Contents/Resources/Base.lproj/ShareViewController.nib",
+      "kind": "file",
+      "size": 8035,
+      "sha256": "2bb3d1d01ea10f305dfd972c65d48bdef261ad9ed375084bd162bbb1db1f885b"
+    },
+    {
+      "path": "Contents/PlugIns/PinShareExtension.appex/Contents/Resources/Base.lproj/ShareViewController.nib:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/PinShareExtension.appex/Contents/Resources/icon.icns",
+      "kind": "file",
+      "size": 495508,
+      "sha256": "5e75d06551724df1acf5f5842ec07e8c887939bd8f0d027cd0580d6a5621de78"
+    },
+    {
+      "path": "Contents/PlugIns/PinShareExtension.appex/Contents/Resources/icon.icns:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/PinShareExtension.appex/Contents/_CodeSignature/CodeResources",
+      "kind": "file",
+      "size": 2714,
+      "sha256": "2193d7767f4d6d6f4bbc4ccf8c3a747c56ed917f4a4a7b98375c6dc4fd3f59cf"
+    },
+    {
+      "path": "Contents/PlugIns/PinShareExtension.appex/Contents/_CodeSignature/CodeResources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookExtension.appex/Contents/Info.plist",
+      "kind": "file",
+      "size": 1966,
+      "sha256": "ea38a41874bc3e2986f690b4efe4362da16535bd777f4b16efd0f48847c38084"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookExtension.appex/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookExtension.appex/Contents/MacOS/QuickLookExtension",
+      "kind": "file",
+      "size": 701872,
+      "sha256": "32f685b8c6f97f5b3d81c707a5b9c7ed663bfeaf0606704a547b626545ba051b"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookExtension.appex/Contents/MacOS/QuickLookExtension:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookExtension.appex/Contents/Resources/Assets.car",
+      "kind": "file",
+      "size": 75608,
+      "sha256": "3199b32fbfad873ebf249af11f9f5a98aad45ff9c6e1316659fd5a1d5468a51d"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookExtension.appex/Contents/Resources/Assets.car:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookExtension.appex/Contents/Resources/ZIPFoundation_ZIPFoundation.bundle/Contents/Info.plist",
+      "kind": "file",
+      "size": 1147,
+      "sha256": "18c9d70ac75f627574359555a06689cd557daf16beddf0f77d18babe80395912"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookExtension.appex/Contents/Resources/ZIPFoundation_ZIPFoundation.bundle/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookExtension.appex/Contents/Resources/ZIPFoundation_ZIPFoundation.bundle/Contents/Resources/PrivacyInfo.xcprivacy",
+      "kind": "file",
+      "size": 599,
+      "sha256": "9a2f930cedb8d58309a581b9bf9bf3673685ec02ae2197d9f1c56828b718dffd"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookExtension.appex/Contents/Resources/ZIPFoundation_ZIPFoundation.bundle/Contents/Resources/PrivacyInfo.xcprivacy:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookExtension.appex/Contents/_CodeSignature/CodeResources",
+      "kind": "file",
+      "size": 3112,
+      "sha256": "f2c40c4a76fe1cf5496a7d0eaebd140cfa621fe596eab32049c39051c4edcab7"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookExtension.appex/Contents/_CodeSignature/CodeResources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookThumbnailingExtension.appex/Contents/Info.plist",
+      "kind": "file",
+      "size": 1999,
+      "sha256": "20ecbce36b9540a08da9f96717acba4d99552c12106999926969275bcec35d1c"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookThumbnailingExtension.appex/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookThumbnailingExtension.appex/Contents/MacOS/QuickLookThumbnailingExtension",
+      "kind": "file",
+      "size": 666112,
+      "sha256": "0ebb0dd3e05893a953d5cef2194378b2b0243c76ccf5f7cfccf51872f48a9c2c"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookThumbnailingExtension.appex/Contents/MacOS/QuickLookThumbnailingExtension:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookThumbnailingExtension.appex/Contents/Resources/ZIPFoundation_ZIPFoundation.bundle/Contents/Info.plist",
+      "kind": "file",
+      "size": 1147,
+      "sha256": "18c9d70ac75f627574359555a06689cd557daf16beddf0f77d18babe80395912"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookThumbnailingExtension.appex/Contents/Resources/ZIPFoundation_ZIPFoundation.bundle/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookThumbnailingExtension.appex/Contents/Resources/ZIPFoundation_ZIPFoundation.bundle/Contents/Resources/PrivacyInfo.xcprivacy",
+      "kind": "file",
+      "size": 599,
+      "sha256": "9a2f930cedb8d58309a581b9bf9bf3673685ec02ae2197d9f1c56828b718dffd"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookThumbnailingExtension.appex/Contents/Resources/ZIPFoundation_ZIPFoundation.bundle/Contents/Resources/PrivacyInfo.xcprivacy:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookThumbnailingExtension.appex/Contents/_CodeSignature/CodeResources",
+      "kind": "file",
+      "size": 2886,
+      "sha256": "535f66e2748889d2f4ce180b4129a0174dd3afea223a337ded9af82b69f87a6d"
+    },
+    {
+      "path": "Contents/PlugIns/QuickLookThumbnailingExtension.appex/Contents/_CodeSignature/CodeResources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/ANResizeControlViewController.nib",
+      "kind": "file",
+      "size": 13271,
+      "sha256": "6b56ac6592ecb140afdebedbb00577bc16bc546275054ed6fe42eaa1355439f4"
+    },
+    {
+      "path": "Contents/Resources/ANResizeControlViewController.nib:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Acknowledgments.nib",
+      "kind": "file",
+      "size": 12988,
+      "sha256": "496db6eb7d6901117d5360429fc73e8e71b5efd0280b5c82577c915e5a518ee9"
+    },
+    {
+      "path": "Contents/Resources/Acknowledgments.nib:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Acknowledgments.txt",
+      "kind": "file",
+      "size": 23265,
+      "sha256": "5dae4f1813d62f0ac912ba19fbc28132af94b537767d691b821f2714d4699297"
+    },
+    {
+      "path": "Contents/Resources/Acknowledgments.txt:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Alamofire_Alamofire.bundle/Contents/Info.plist",
+      "kind": "file",
+      "size": 1131,
+      "sha256": "f9fdf9948bb26a9dfd85714c9974f4b49c8dfc881578377de5cd5582f928777c"
+    },
+    {
+      "path": "Contents/Resources/Alamofire_Alamofire.bundle/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Alamofire_Alamofire.bundle/Contents/Resources/PrivacyInfo.xcprivacy",
+      "kind": "file",
+      "size": 600,
+      "sha256": "08d90e6946dbfea0d0b5b17fb659d77eed23e443b745d8e7b5b9fa378cb74477"
+    },
+    {
+      "path": "Contents/Resources/Alamofire_Alamofire.bundle/Contents/Resources/PrivacyInfo.xcprivacy:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/AppIcon.icns",
+      "kind": "file",
+      "size": 1160049,
+      "sha256": "c66cc1ed16699896670ed693a3c363eb4d26ff19d692289f9551f103026f9416"
+    },
+    {
+      "path": "Contents/Resources/AppIcon.icns:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Assets.car",
+      "kind": "file",
+      "size": 32874520,
+      "sha256": "34e84818fe238e1f22a99aac9ef6539e8b1adb17eae634d4c2971a90c8364ff5"
+    },
+    {
+      "path": "Contents/Resources/Assets.car:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/ChangelogView.nib",
+      "kind": "file",
+      "size": 11761,
+      "sha256": "0633181dcae70c834531315633df57de0aa191f75f088344f0db9cd5b7deaba2"
+    },
+    {
+      "path": "Contents/Resources/ChangelogView.nib:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/CryptoSwift_CryptoSwiftResources.bundle/Contents/Info.plist",
+      "kind": "file",
+      "size": 1157,
+      "sha256": "0e085e1984754b1d145043057dd6e8b4b6fef85613c969288519827b1f461292"
+    },
+    {
+      "path": "Contents/Resources/CryptoSwift_CryptoSwiftResources.bundle/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/CryptoSwift_CryptoSwiftResources.bundle/Contents/Resources/PrivacyInfo.xcprivacy",
+      "kind": "file",
+      "size": 373,
+      "sha256": "521eb6ef8430773e5c010e1838fe9dd8fa5d62b7b76d1cea8d7d8daadcb144e2"
+    },
+    {
+      "path": "Contents/Resources/CryptoSwift_CryptoSwiftResources.bundle/Contents/Resources/PrivacyInfo.xcprivacy:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/InternetAccessPolicy.plist",
+      "kind": "file",
+      "size": 3686,
+      "sha256": "235d0004b5bd8cff2f72104791dd192e5c542385188c40d1d9d7083ba8912027"
+    },
+    {
+      "path": "Contents/Resources/InternetAccessPolicy.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Info.plist",
+      "kind": "file",
+      "size": 1111,
+      "sha256": "d3ca2d8954515fb508cc9552b6d43c2f06d9934534bda7c47b81fc4710dc199f"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/Assets.car",
+      "kind": "file",
+      "size": 31352,
+      "sha256": "bd7757997ceb866564f34799f39504849774029020cf6974bdd479eb9d205227"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/Assets.car:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/en.lproj/Localizable.strings",
+      "kind": "file",
+      "size": 407,
+      "sha256": "c0a5ca1798361c6548564a0c1d0bee55a74f49f178ddc6d591253953904f2e67"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/en.lproj/Localizable.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/es.lproj/Localizable.strings",
+      "kind": "file",
+      "size": 421,
+      "sha256": "0f022ee51cff3c48f36112f2a4a7bc500dafb0df984323f2981af0397527a448"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/es.lproj/Localizable.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/fr.lproj/Localizable.strings",
+      "kind": "file",
+      "size": 433,
+      "sha256": "7318286c71783b6e8f33ccccd668cec814c81800b19aed17d7a2d058548a5dbe"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/fr.lproj/Localizable.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/it.lproj/Localizable.strings",
+      "kind": "file",
+      "size": 418,
+      "sha256": "cd50b7f28745994980e15263c967232d4166cab2627c67f197c6c5312dfc54b8"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/it.lproj/Localizable.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/ja.lproj/Localizable.strings",
+      "kind": "file",
+      "size": 463,
+      "sha256": "fe452177c42377a343611e386679b096303c489c2c0b2bde79c171b5569d95cb"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/ja.lproj/Localizable.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/ru.lproj/Localizable.strings",
+      "kind": "file",
+      "size": 444,
+      "sha256": "f0d7ea2fc269002d185a4f99fadd2c93b442fe957b9cc346c7b8967c60448b47"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/ru.lproj/Localizable.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/zh-Hans.lproj/Localizable.strings",
+      "kind": "file",
+      "size": 418,
+      "sha256": "e7f2e8df97683ec2ede358d5b007df053d121b7827fd16cfcd7b3f3eb94fd0c8"
+    },
+    {
+      "path": "Contents/Resources/Lava_Lava.bundle/Contents/Resources/zh-Hans.lproj/Localizable.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Info.plist",
+      "kind": "file",
+      "size": 1136,
+      "sha256": "adda1c40022b6789360d42821555b5b674b88bb7b5507ea9554f275de54803fe"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/Assets.car",
+      "kind": "file",
+      "size": 18504,
+      "sha256": "65c361310a97ab3f63c284e22465d41348a857d1c8b543806c78013c60a30905"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/Assets.car:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/CleanShotAWC.nib",
+      "kind": "file",
+      "size": 19568,
+      "sha256": "197bf7e6fecb6bac622c26928239481faa11ba49e737edaac4cdd29a45ecfe93"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/CleanShotAWC.nib:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/StandardAWC.nib",
+      "kind": "file",
+      "size": 16591,
+      "sha256": "b85900f3dbfe9b3c0114e3f015c676da8ed4210eebeffe82419483016ee7d26b"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/StandardAWC.nib:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/en.lproj/Localizable.strings",
+      "kind": "file",
+      "size": 1748,
+      "sha256": "a56faa0849462556b88a72b0797c40582328de86fb9c687c7202465691a32599"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/en.lproj/Localizable.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/es.lproj/Localizable.strings",
+      "kind": "file",
+      "size": 1779,
+      "sha256": "876f244733e07a2b42a9a5a294916abe94d591e7042897fcea6bacce6e8f2c12"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/es.lproj/Localizable.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/fr.lproj/Localizable.strings",
+      "kind": "file",
+      "size": 1795,
+      "sha256": "0e2d0c9c13b30b8fee6ca3868645d76eea9b4027ed4973b1e95837455725e78c"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/fr.lproj/Localizable.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/it.lproj/Localizable.strings",
+      "kind": "file",
+      "size": 1741,
+      "sha256": "5a22cb2302b6774aa99cfe7062a2741d9b62515d8fffd4a2a9d1c984c85c6cc5"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/it.lproj/Localizable.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/ja.lproj/Localizable.strings",
+      "kind": "file",
+      "size": 1976,
+      "sha256": "e80abbff337e60bae162e3dbb93fee165ef71af3380f220cf036ca12f80a4bb4"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/ja.lproj/Localizable.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/ru.lproj/Localizable.strings",
+      "kind": "file",
+      "size": 2147,
+      "sha256": "087bab8531d2f4bc30d707f5e2a85534fa740869acdb66dee143b05b7d7e6717"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/ru.lproj/Localizable.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/zh-Hans.lproj/Localizable.strings",
+      "kind": "file",
+      "size": 1678,
+      "sha256": "5a1767b07a894cc2722802b409d381e26a8aee48c266c776a6cd6e8206d4027b"
+    },
+    {
+      "path": "Contents/Resources/Legit_Legit.bundle/Contents/Resources/zh-Hans.lproj/Localizable.strings:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/MainMenu.nib",
+      "kind": "file",
+      "size": 15302,
+      "sha256": "6daa081b2510eb152e3c5863e3558b8b22f6581a08bc3bedd8feb1770f84b4e2"
+    },
+    {
+      "path": "Contents/Resources/MainMenu.nib:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/NameTemplateWindow.nib",
+      "kind": "file",
+      "size": 18447,
+      "sha256": "2cd963e4a887163f2a1d962bea9f3285287926190bf4bd1b716ccffbfd26bc21"
+    },
+    {
+      "path": "Contents/Resources/NameTemplateWindow.nib:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/RenewLicense.nib",
+      "kind": "file",
+      "size": 14693,
+      "sha256": "162b78439be2943e0a70fbd84c69e76e595dad49b1675d8c368f8e067d7ed3ae"
+    },
+    {
+      "path": "Contents/Resources/RenewLicense.nib:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/SDWebImage_SDWebImage.bundle/Contents/Info.plist",
+      "kind": "file",
+      "size": 1135,
+      "sha256": "caf4e9ec18889c75e0232fb67a21b78723ae4b3fb81768a7d45c682a09ec0c2a"
+    },
+    {
+      "path": "Contents/Resources/SDWebImage_SDWebImage.bundle/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/SDWebImage_SDWebImage.bundle/Contents/Resources/PrivacyInfo.xcprivacy",
+      "kind": "file",
+      "size": 599,
+      "sha256": "03b2c70833a331a2b1efd11ff168ed02a8eadfd5e7d1fbf30eecc7509a4aea47"
+    },
+    {
+      "path": "Contents/Resources/SDWebImage_SDWebImage.bundle/Contents/Resources/PrivacyInfo.xcprivacy:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/SwiftyJSON_SwiftyJSON.bundle/Contents/Info.plist",
+      "kind": "file",
+      "size": 1135,
+      "sha256": "01d1a01d121a845a2a4171b7c000ac96e993699738f7c47dd86f5ba02cb6baa8"
+    },
+    {
+      "path": "Contents/Resources/SwiftyJSON_SwiftyJSON.bundle/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/SwiftyJSON_SwiftyJSON.bundle/Contents/Resources/PrivacyInfo.xcprivacy",
+      "kind": "file",
+      "size": 373,
+      "sha256": "5a9b8fc0cddb10201bb47cc2804b3f004c7251476622d25bfc4eb54ed46e1084"
+    },
+    {
+      "path": "Contents/Resources/SwiftyJSON_SwiftyJSON.bundle/Contents/Resources/PrivacyInfo.xcprivacy:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/ZIPFoundation_ZIPFoundation.bundle/Contents/Info.plist",
+      "kind": "file",
+      "size": 1147,
+      "sha256": "18c9d70ac75f627574359555a06689cd557daf16beddf0f77d18babe80395912"
+    },
+    {
+      "path": "Contents/Resources/ZIPFoundation_ZIPFoundation.bundle/Contents/Info.plist:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/ZIPFoundation_ZIPFoundation.bundle/Contents/Resources/PrivacyInfo.xcprivacy",
+      "kind": "file",
+      "size": 599,
+      "sha256": "9a2f930cedb8d58309a581b9bf9bf3673685ec02ae2197d9f1c56828b718dffd"
+    },
+    {
+      "path": "Contents/Resources/ZIPFoundation_ZIPFoundation.bundle/Contents/Resources/PrivacyInfo.xcprivacy:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/countdown.aif",
+      "kind": "file",
+      "size": 201348,
+      "sha256": "d1bbc2219d3cf74fe070acb6af5599648c3d3663a136f0fecee30821f371d9f8"
+    },
+    {
+      "path": "Contents/Resources/countdown.aif:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/cwebp",
+      "kind": "file",
+      "size": 5826928,
+      "sha256": "1acfaabc1f2b9e028c9dee0a0fc41dbba4ae663ffc29082d3ae5860bcfb4ea7d"
+    },
+    {
+      "path": "Contents/Resources/cwebp:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/doc.icns",
+      "kind": "file",
+      "size": 557015,
+      "sha256": "987ffd3ed53a7a5773bdb790dfb1ceafee32321c4d7c8d46489b60306fd90586"
+    },
+    {
+      "path": "Contents/Resources/doc.icns:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/eula.html",
+      "kind": "file",
+      "size": 15425,
+      "sha256": "5b149c1ccd0fd50173e5e7ffd30760cfc8dd5b93e913d5fcbb73768b32f082d3"
+    },
+    {
+      "path": "Contents/Resources/eula.html:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/gifsicle",
+      "kind": "file",
+      "size": 636800,
+      "sha256": "e63cf5dce922a3d5cbf894fd01a34969d5919bd3216b6a3399cf7f961c342931"
+    },
+    {
+      "path": "Contents/Resources/gifsicle:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/grab-8bit.caf",
+      "kind": "file",
+      "size": 51740,
+      "sha256": "dedf7cf16f8bca4c26ee908941fc83b233e13c95b8cf87604b9a76c40e623b93"
+    },
+    {
+      "path": "Contents/Resources/grab-8bit.caf:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/grab-bigsur.aif",
+      "kind": "file",
+      "size": 210024,
+      "sha256": "75ad70232a4d8c64efa427a157b9fce9f3ab2984f4897b63b18b7349e4b33d0f"
+    },
+    {
+      "path": "Contents/Resources/grab-bigsur.aif:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/grab-classic.aif",
+      "kind": "file",
+      "size": 132486,
+      "sha256": "b81ab305c54039dbdb7ab400a5e1a542b45ac16f3e3a04e4b4dee321456f8ddd"
+    },
+    {
+      "path": "Contents/Resources/grab-classic.aif:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/grab-pop.aif",
+      "kind": "file",
+      "size": 162516,
+      "sha256": "b634e9c03bdce413533a51fc32d8a631b39a8621b1ee8f9ab1825b6ca0431702"
+    },
+    {
+      "path": "Contents/Resources/grab-pop.aif:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/grab-subtle.caf",
+      "kind": "file",
+      "size": 113892,
+      "sha256": "e29fbb3bdc6a8359f70ee8cfb13132eac00b910d00603bad938172744dbdccfe"
+    },
+    {
+      "path": "Contents/Resources/grab-subtle.caf:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/internalBuildVersion",
+      "kind": "file",
+      "size": 10,
+      "sha256": "c821fa4c32430a378662b770dd11a798d5d5c30a428f21f47a0a35e7f1a696d7"
+    },
+    {
+      "path": "Contents/Resources/internalBuildVersion:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/ocr.aif",
+      "kind": "file",
+      "size": 70242,
+      "sha256": "d8e12c5d50fe3fe5a9f02b4ddb89bdc4d4a00cbc89bd3f186577fbae24d3c396"
+    },
+    {
+      "path": "Contents/Resources/ocr.aif:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/pauseRecording.aif",
+      "kind": "file",
+      "size": 63238,
+      "sha256": "455b8ec4bf8c9a66bd66ca187c342828fe51e018a1f5977052addb83116b06f3"
+    },
+    {
+      "path": "Contents/Resources/pauseRecording.aif:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/pixelsnapDark.mp4",
+      "kind": "file",
+      "size": 197091,
+      "sha256": "2ce6c1a59929f0088dcb0c38a12e1ea427410f2f05adf7996a2c12689955e359"
+    },
+    {
+      "path": "Contents/Resources/pixelsnapDark.mp4:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/pixelsnapLight.mp4",
+      "kind": "file",
+      "size": 177782,
+      "sha256": "ef566e46125b4047ce07ed3dbef26c02212bc095b011c31915fb3c632e137a9a"
+    },
+    {
+      "path": "Contents/Resources/pixelsnapLight.mp4:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/startRecording.aif",
+      "kind": "file",
+      "size": 92868,
+      "sha256": "ef074eb6cbd023cedac652aaeb1ea9f94a155e9adcd844bbe85f6193d1a853fd"
+    },
+    {
+      "path": "Contents/Resources/startRecording.aif:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/stopRecording.aif",
+      "kind": "file",
+      "size": 155276,
+      "sha256": "1a329615f013ce13e1e9384258867c7a6c4a16a3931ef7a974d16442e1d55860"
+    },
+    {
+      "path": "Contents/Resources/stopRecording.aif:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/studiomode.mp4",
+      "kind": "file",
+      "size": 717885,
+      "sha256": "c5e81b106d48da5c6f62e492bef4550b117ac287fa9ae72cfbbf8da4dad819ad"
+    },
+    {
+      "path": "Contents/Resources/studiomode.mp4:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/tink.aif",
+      "kind": "file",
+      "size": 162516,
+      "sha256": "b634e9c03bdce413533a51fc32d8a631b39a8621b1ee8f9ab1825b6ca0431702"
+    },
+    {
+      "path": "Contents/Resources/tink.aif:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/uploadDone.aif",
+      "kind": "file",
+      "size": 308032,
+      "sha256": "3fb643edcf56289366331bed101409f816a7614ac5753ec44ed114479b03cd9b"
+    },
+    {
+      "path": "Contents/Resources/uploadDone.aif:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/Resources/uploadError.aif",
+      "kind": "file",
+      "size": 82278,
+      "sha256": "7e0aee4f2cb3a17f1e2e358f3e8abac8e6ee966ace0b7e4bbeaba47ed1e175d1"
+    },
+    {
+      "path": "Contents/Resources/uploadError.aif:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/_CodeSignature/CodeResources",
+      "kind": "file",
+      "size": 25056,
+      "sha256": "3ced3ba18e595661e650829c1efe08fcf03c67df1e2ce48aa7d5f7a0735b7d7a"
+    },
+    {
+      "path": "Contents/_CodeSignature/CodeResources:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    },
+    {
+      "path": "Contents/embedded.provisionprofile",
+      "kind": "file",
+      "size": 20915,
+      "sha256": "d6d9bfe32c721f86f4dc7ae3124dac8438a946c73c3ba802fe2ed50809883cf0"
+    },
+    {
+      "path": "Contents/embedded.provisionprofile:com.apple.provenance",
+      "kind": "file",
+      "size": 11,
+      "sha256": "b27945a33ba5ee6fcaf04aaa9ac933697666a242e46915d508587c8afb0a3fea"
+    }
+  ]
+}

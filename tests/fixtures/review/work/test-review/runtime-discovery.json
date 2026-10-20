@@ -1,0 +1,24 @@
+{
+  "scope": "Requested workspace only; no independent target selected elsewhere",
+  "filesystem_scan": {
+    "independent_build_manifests_or_swift_sources": [],
+    "host": "Linux",
+    "local_xcodebuild": null
+  },
+  "xcode_mcp_session_defaults": {
+    "projectPath": null,
+    "workspacePath": null,
+    "scheme": null
+  },
+  "xcode_mcp_discovery": {
+    "scanPath": "/home/contabo/Drive/contabo/Codex/2026-10-20/reverse-engineer-anything-home-contabo-agents",
+    "maxDepth": 5,
+    "projectCount": 0,
+    "workspaceCount": 0,
+    "message": "Found 0 projects and 0 workspaces"
+  },
+  "second_route": "Both direct workspace source/build inspection and XcodeBuildMCP project discovery found no independent app target. Vendor artifact comparison confirms supplied executable is original CleanShot X.",
+  "runtime_result": "BLOCKED_NO_INDEPENDENT_APP_TARGET",
+  "next_step": "Implement the capture application and Drive adapter, then run native and provider cases on a Mac with the appropriate capture permissions and app-specific Google sign-in.",
+  "changes_to_defaults_or_accounts": false
+}

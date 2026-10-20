@@ -1,0 +1,54 @@
+{
+  "checked_at_utc": "2026-10-20T13:42:34.082893+00:00",
+  "source_url": "https://www.googleapis.com/discovery/v1/apis/drive/v3/rest",
+  "schema_revision": "20261012",
+  "schema_sha256": "2f299a9261624c23fba46261f8b2b424868cebfdf0ce6d57d35aab036d423de0",
+  "tests_run": 10,
+  "status": "passed",
+  "scope": "Public API schema compatibility; not runtime or authenticated integration testing",
+  "cases": [
+    {
+      "test": "__main__.DriveDiscoveryContractTests.test_01_public_document_is_drive_v3",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.DriveDiscoveryContractTests.test_02_create_supports_scoped_resumable_binary_upload",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.DriveDiscoveryContractTests.test_03_scoped_id_generation_and_explicit_file_id_exist",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.DriveDiscoveryContractTests.test_04_scoped_metadata_and_media_download_exist",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.DriveDiscoveryContractTests.test_05_binary_integrity_metadata_is_available",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.DriveDiscoveryContractTests.test_06_narrow_scope_can_query_account_identity",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.DriveDiscoveryContractTests.test_07_storage_quota_shape_is_available",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.DriveDiscoveryContractTests.test_08_permission_mutation_and_readback_accept_narrow_scope",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.DriveDiscoveryContractTests.test_09_private_job_metadata_and_parent_fields_exist",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.DriveDiscoveryContractTests.test_10_trash_and_remote_generation_can_be_inspected",
+      "status": "passed"
+    }
+  ],
+  "authenticated_requests": 0,
+  "uploads": 0,
+  "application_executed": false
+}
