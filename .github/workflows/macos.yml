@@ -1,10 +1,22 @@
 name: macOS checks
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    paths: ['Sources/**', 'Tests/**', 'Package.swift', 'script/**', 'Resources/**', '.github/workflows/macos.yml']
+  pull_request:
+    paths: ['Sources/**', 'Tests/**', 'Package.swift', 'script/**', 'Resources/**', '.github/workflows/macos.yml']
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS build host
+        type: choice
+        default: macos-15-intel
+        options: [macos-15-intel, macos-15]
 permissions:
   contents: read
 jobs:
   build-test:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Build and test native app and core
@@ -13,9 +25,17 @@ jobs:
         run: ./script/build_and_run.sh --build
       - name: Package local artifacts
         run: ./script/package_macos.sh
+      - name: Record package identity
+        run: |
+          shasum -a 256 dist/ClearCapture-0.1.0.dmg > dist/SHA256SUMS.txt
+          file dist/ClearCapture.app/Contents/MacOS/ClearCapture
+          hdiutil verify dist/ClearCapture-0.1.0.dmg
       - uses: actions/upload-artifact@v4
         with:
           name: ClearCapture-development-packages
           path: |
             dist/ClearCapture-0.1.0-macos.zip
             dist/ClearCapture-0.1.0.dmg
+            dist/SHA256SUMS.txt
+
+# Made with 💛 by Sean Digital — www.seanguillermo.com
