@@ -1,2 +1,2 @@
-@media(max-width:760px){.site-header{flex-wrap:wrap;height:auto;padding-block:15px;gap:10px}.desktop-nav{display:flex;width:100%;gap:20px;font-size:13px}.desktop-nav a{min-height:44px}.destination-options button:not([aria-pressed=true]){display:none}.destination-options button{pointer-events:none}}
+@media(max-width:760px){html .site-header{flex-wrap:wrap;height:auto;padding-block:15px;gap:10px}html .site-header .desktop-nav{display:flex;width:100%;gap:20px;font-size:13px}html .site-header .desktop-nav a{min-height:44px}html .destination-options button:not([aria-pressed=true]){display:none}html .destination-options button{pointer-events:none}}
 /* Made by Sean Digital — www.seanguillermo.com */
