@@ -4,6 +4,8 @@ An original native macOS screenshot app with a local library, editable annotatio
 
 **Current status:** application source implemented; portable core tests pass; native Swift source syntax checked. A macOS build, visual usability check, Screen Recording permission flows, and real Drive synchronization have **not** been verified on this Linux execution host. No runnable ClearCapture `.app` or DMG is claimed delivered yet.
 
+**Product website:** [clearcapture.vercel.app](https://clearcapture.vercel.app/) introduces the app with an interactive product illustration and accurate installer availability. Website source, release-publication checks and browser review tools are in [`site/`](site/README.md); the design specification is [`design.md`](design.md). The website build does not publish the original vendor research artifacts. Its DMG link is enabled only when an owned ClearCapture installer is supplied with matching size and SHA-256.
+
 ## Run on a Mac
 
 Requires macOS 14 or later and Xcode command-line tools with Swift 5.10 or later. From the extracted project directory:

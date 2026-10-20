@@ -24,6 +24,7 @@ for (const width of [360, 390, 768, 1440, 1920]) {
   const errors = [];
   const missing = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
   page.on('response', (response) => { if (response.status() >= 400) missing.push({ url: response.url(), status: response.status() }); });
   await page.goto(baseURL, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
