@@ -56,8 +56,7 @@ final class AnnotationView: NSView {
     }
     override func mouseUp(with event: NSEvent) {
         mouseDragged(with: event)
-        if let next = draft, next.isValid,
-           next.tool == .text || next.points.first != next.points.last { onCommit?(next) }
+        if let next = draft, next.canCommitGesture { onCommit?(next) }
         draft = nil; needsDisplay = true
     }
     override func keyDown(with event: NSEvent) {
@@ -65,3 +64,5 @@ final class AnnotationView: NSView {
         else { super.keyDown(with: event) }
     }
 }
+
+// Made with 💛 by Sean Digital — www.seanguillermo.com

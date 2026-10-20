@@ -47,9 +47,18 @@ public struct Annotation: Identifiable, Codable, Equatable, Sendable {
         self.id = id; self.tool = tool; self.points = points
         self.color = color; self.width = width; self.text = text
     }
+    public var canCommitGesture: Bool {
+        guard isValid else { return false }
+        if tool == .text { return true }
+        guard let first = points.first else { return false }
+        if tool == .pen { return points.dropFirst().contains { $0 != first } }
+        return first != points.last
+    }
     public var isValid: Bool {
         let minimum = tool == .text ? 1 : 2
         return (minimum...20_000).contains(points.count) && points.allSatisfy(\.isValid)
             && width.isFinite && (1...256).contains(width) && text.utf8.count <= 4096
     }
 }
+
+// Made with 💛 by Sean Digital — www.seanguillermo.com

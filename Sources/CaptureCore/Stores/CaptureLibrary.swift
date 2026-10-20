@@ -18,8 +18,7 @@ public final class CaptureLibrary {
         try FileManager.default.createDirectory(at: exports, withIntermediateDirectories: true)
         if FileManager.default.fileExists(atPath: catalogURL.path) {
             do {
-                let data = try Data(contentsOf: catalogURL)
-                guard data.count <= 32 * 1024 * 1024 else { throw CaptureError.unsupportedCatalog }
+                let data = try Self.readCatalog(at: catalogURL)
                 let catalog = try JSONDecoder().decode(Catalog.self, from: data)
                 guard catalog.schemaVersion == 1, catalog.records.allSatisfy(\.isValid),
                       Set(catalog.records.map(\.id)).count == catalog.records.count else { throw CaptureError.unsupportedCatalog }
@@ -58,6 +57,18 @@ public final class CaptureLibrary {
         return updated
     }
 
+    private static func readCatalog(at url: URL) throws -> Data {
+        let limit = 32 * 1024 * 1024
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        var data = Data()
+        while let chunk = try handle.read(upToCount: min(64 * 1024, limit + 1 - data.count)), !chunk.isEmpty {
+            data.append(chunk)
+            guard data.count <= limit else { throw CaptureError.unsupportedCatalog }
+        }
+        return data
+    }
+
     private func commit(_ records: [CaptureRecord]) throws {
         let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         let data = try encoder.encode(Catalog(records: records))
@@ -66,3 +77,5 @@ public final class CaptureLibrary {
         guard try Data(contentsOf: catalogURL) == data else { throw CaptureError.verificationFailed }
     }
 }
+
+// Made with 💛 by Sean Digital — www.seanguillermo.com

@@ -22,3 +22,15 @@ work/test-review/*
 /.jolli/
 /WORKLOG.md
 /outputs/
+
+# Local environment files, signing material and Xcode products
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.mobileprovision
+DerivedData/
+xcuserdata/
+
+# Made with 💛 by Sean Digital — www.seanguillermo.com

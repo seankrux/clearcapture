@@ -19,7 +19,9 @@ BUNDLE_ID="com.seankrux.ClearCapture"
 APP_BUNDLE="$ROOT_DIR/dist/$APP_NAME.app"
 APP_CONTENTS="$APP_BUNDLE/Contents"
 APP_BINARY="$APP_CONTENTS/MacOS/$APP_NAME"
-pkill -u "$(id -u)" -x "$APP_NAME" >/dev/null 2>&1 || true
+if [[ "$MODE" != --build ]]; then
+  pkill -u "$(id -u)" -x "$APP_NAME" >/dev/null 2>&1 || true
+fi
 swift build --product "$APP_NAME"
 BUILD_BINARY="$(swift build --show-bin-path)/$APP_NAME"
 mkdir -p "$APP_CONTENTS/MacOS"
@@ -50,3 +52,5 @@ case "$MODE" in
     echo "ClearCapture process is running; validate capture and saved output separately."
     ;;
 esac
+
+# Made with 💛 by Sean Digital — www.seanguillermo.com
