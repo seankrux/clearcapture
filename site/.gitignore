@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.vercel/
+review-evidence/
+public/downloads/*.dmg
+
+# Made by Sean Digital — www.seanguillermo.com

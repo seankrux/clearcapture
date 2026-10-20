@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Made by Sean Digital — www.seanguillermo.com

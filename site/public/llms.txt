@@ -1,0 +1,15 @@
+# ClearCapture
+
+> An independent macOS screenshot app with editable annotations, a local library and PNG exports. The macOS DMG installer is in preparation.
+
+## Product
+
+- [Features](/#features): Area, window and main-display capture; image import; arrows, rectangles, pen, text and opaque redaction.
+- [Storage](/#storage): Export locally, to a selected Google Drive for desktop folder, or to both. Google Drive manages synchronization. No direct Google OAuth or API uploads are implemented.
+- [macOS release](/#download): Current installer availability. macOS 14 or later is required. No downloadable ClearCapture DMG is published in the preparation state.
+- [Questions](/#faq): Requirements, Screen Recording permission, export behavior and original preservation.
+- [Asset credits](/credits.txt): Font and photograph provenance.
+
+The interactive workspace is an original product illustration, not a screenshot of an executed macOS application. Recording, scrolling capture, OCR and global hotkeys are outside this version's features.
+
+Made by Sean Digital — www.seanguillermo.com

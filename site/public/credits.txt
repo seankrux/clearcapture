@@ -1,0 +1,16 @@
+ClearCapture website assets
+
+Cabinet Grotesk by ITF / Fontshare. Locally hosted under the included Fontshare Free Font License.
+https://www.fontshare.com/fonts/cabinet-grotesk
+
+Instrument Serif by Rodrigo Fuenzalida. Locally hosted under the included SIL Open Font License.
+https://fonts.google.com/specimen/Instrument+Serif
+
+New York photograph by Matthew Wiebe, supplied by Lorem Picsum, photo 439.
+https://unsplash.com/photos/VQIbwDaqJKc
+https://picsum.photos/seed/clearcapture-architecture/640/800
+https://unsplash.com/license
+
+Workspace, annotations, poster sculpture, landscape drawings and brand icon are original browser illustrations for ClearCapture. They are product illustrations rather than screenshots of an executed macOS build.
+
+Made by Sean Digital — www.seanguillermo.com
