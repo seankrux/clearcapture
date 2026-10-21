@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 MODE="${1:-run}"
+CONFIGURATION="${CLEARCAPTURE_BUILD_CONFIGURATION:-debug}"
+case "$CONFIGURATION" in
+  debug|release) ;;
+  *) echo "CLEARCAPTURE_BUILD_CONFIGURATION must be debug or release." >&2; exit 2 ;;
+esac
 case "$MODE" in
   run|--build|--debug|--logs|--telemetry|--verify) ;;
   *) echo "Usage: $0 [run|--build|--debug|--logs|--telemetry|--verify]" >&2; exit 2 ;;
@@ -22,8 +27,8 @@ APP_BINARY="$APP_CONTENTS/MacOS/$APP_NAME"
 if [[ "$MODE" != --build ]]; then
   pkill -u "$(id -u)" -x "$APP_NAME" >/dev/null 2>&1 || true
 fi
-swift build --product "$APP_NAME"
-BUILD_BINARY="$(swift build --show-bin-path)/$APP_NAME"
+swift build --configuration "$CONFIGURATION" --product "$APP_NAME"
+BUILD_BINARY="$(swift build --configuration "$CONFIGURATION" --show-bin-path)/$APP_NAME"
 mkdir -p "$APP_CONTENTS/MacOS"
 cp "$BUILD_BINARY" "$APP_BINARY"
 chmod +x "$APP_BINARY"

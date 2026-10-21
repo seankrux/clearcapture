@@ -22,22 +22,27 @@ jobs:
       - name: Build native SwiftPM executable
         run: swift build --product ClearCapture
       - name: Build and test native app and core
-        run: swift test
-      - name: Stage and verify development app bundle
-        run: ./script/build_and_run.sh --build
-      - name: Package local artifacts
+        run: |
+          swift test
+          swift test --configuration release
+      - name: Verify packaging contracts
+        run: python3 -B -m unittest discover -s tests -p 'test_packaging*.py' -v
+      - name: Package and verify optimized development artifacts
         run: ./script/package_macos.sh
       - name: Record package identity
         run: |
-          shasum -a 256 dist/ClearCapture-0.1.0.dmg > dist/SHA256SUMS.txt
+          cd dist
+          shasum -a 256 -c SHA256SUMS.txt
+          cd ..
           file dist/ClearCapture.app/Contents/MacOS/ClearCapture
-          hdiutil verify dist/ClearCapture-0.1.0.dmg
       - uses: actions/upload-artifact@v4
         with:
           name: ClearCapture-development-packages
+          if-no-files-found: error
           path: |
-            dist/ClearCapture-0.1.0-macos.zip
-            dist/ClearCapture-0.1.0.dmg
+            dist/ClearCapture-*-macos.zip
+            dist/ClearCapture-*.dmg
+            dist/package-manifest.json
             dist/SHA256SUMS.txt
 
 # Made by Sean Digital — www.seanguillermo.com

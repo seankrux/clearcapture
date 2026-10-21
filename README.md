@@ -39,7 +39,9 @@ Folder choices are persisted as bookmarks and resolved again on use. Every expor
 
 ## Data and development
 
-The local library is in `~/Library/Application Support/com.seankrux.ClearCapture/`, with `Originals/`, `Exports/` and a versioned `catalog.json`. A corrupt catalog is preserved and blocks mutation. A process lease prevents two app copies from writing the same library. Do not place the live library in a sync folder. There is no automated retention/deletion in this version.
+The local library is in `~/Library/Application Support/com.seankrux.ClearCapture/`, with `Originals/`, `Exports/` and a versioned `catalog.json`. A corrupt catalog is preserved and blocks mutation. A missing catalog with existing originals also blocks mutation, preventing an empty library from silently replacing a lost index. Restore a known catalog backup before continuing; preserve the library directory and originals. Automatic orphan reconstruction is not implemented.
+
+Catalog writes use compact JSON with the same schema as older pretty-printed catalogs. Before encoding, a conservative 32 MiB budget counts record/annotation overhead, points and escaped text across the whole library. An oversized edit is rejected before allocating the encoded catalog, and its editor draft remains available for copy/export. This conservative budget may reject a catalog whose actual compact JSON would fit in 32 MiB. Existing valid catalogs remain readable and are never rewritten merely by opening them. A process lease prevents two app copies from writing the same library. Do not place the live library in a sync folder. There is no automated retention/deletion in this version.
 
 Development is not App Sandbox enabled. The app uses a stable bundle identifier and ad hoc development signing. A distribution identity, exact capabilities and notarization must be validated separately. The native process, permission UI, high-DPI output, panel/window lifetime, destination bookmarks and exported pixels still need actual Mac checks.
 
@@ -50,6 +52,8 @@ swift test
 ```
 
 On a Mac, `swift test` includes image-rendering and editor-session lifecycle tests in addition to the portable core suite. The packaging script produces local ZIP/DMG development packages. It supports `CLEARCAPTURE_SIGNING_IDENTITY` for an existing signing identity, but does not submit anything to Apple or claim a notarized release. The macOS CI workflow runs on GitHub pushes and pull requests, tests the native app/core, and packages development artifacts. Check the workflow result for the exact commit before treating a package as built.
+
+Ordinary builds default to `debug`; set `CLEARCAPTURE_BUILD_CONFIGURATION=release` to build the optimized executable through the same entrypoint. Packaging requires Python 3 and always builds `release`, reads the version from the staged app's Info.plist, and derives the ZIP/DMG filenames from that value. It verifies the DMG, ZIP CRCs and the ZIP's binary/plist against the staged app, then writes `dist/package-manifest.json` and `dist/SHA256SUMS.txt`. The receipt records actual architectures, signing type, hardened-runtime status, source revision/dirty state, file sizes and SHA-256. Notarization remains explicitly `not_checked`; these checks do not establish Gatekeeper or clean-install acceptance. Run `python3 -B -m unittest discover -s tests -p 'test_packaging*.py' -v` for the portable packaging contracts.
 
 On Linux, `./script/test_portable.sh` uses an official Swift 6.0.3 image pinned by digest, stages only source/test inputs to avoid FUSE mount issues, compiles/tests the core and syntax-parses native source. This cannot type-check AppKit/SwiftUI against the macOS SDK or run the Mac tests.
 

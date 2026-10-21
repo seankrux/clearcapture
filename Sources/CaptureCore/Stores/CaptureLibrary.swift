@@ -24,6 +24,9 @@ public final class CaptureLibrary {
                       Set(catalog.records.map(\.id)).count == catalog.records.count else { throw CaptureError.unsupportedCatalog }
                 records = catalog.records
             } catch { throw CaptureError.unsupportedCatalog }
+        } else {
+            let files = try FileManager.default.contentsOfDirectory(at: originals, includingPropertiesForKeys: nil)
+            guard files.allSatisfy({ $0.lastPathComponent == ".DS_Store" }) else { throw CaptureError.unsupportedCatalog }
         }
     }
 
@@ -58,7 +61,7 @@ public final class CaptureLibrary {
     }
 
     private static func readCatalog(at url: URL) throws -> Data {
-        let limit = 32 * 1024 * 1024
+        let limit = CatalogEncodingBudget.maximumBytes
         let handle = try FileHandle(forReadingFrom: url)
         defer { try? handle.close() }
         var data = Data()
@@ -70,9 +73,10 @@ public final class CaptureLibrary {
     }
 
     private func commit(_ records: [CaptureRecord]) throws {
-        let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        try CatalogEncodingBudget.validate(records)
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         let data = try encoder.encode(Catalog(records: records))
-        guard data.count <= 32 * 1024 * 1024 else { throw CaptureError.invalidData }
+        guard data.count <= CatalogEncodingBudget.maximumBytes else { throw CaptureError.invalidData }
         try data.write(to: catalogURL, options: .atomic)
         guard try Data(contentsOf: catalogURL) == data else { throw CaptureError.verificationFailed }
     }
