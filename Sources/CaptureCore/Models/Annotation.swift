@@ -36,6 +36,7 @@ public enum InkColor: String, CaseIterable, Codable, Sendable {
 }
 
 public struct Annotation: Identifiable, Codable, Equatable, Sendable {
+    public static let maximumTextBytes = 4096
     public var id: UUID
     public var tool: AnnotationTool
     public var points: [UnitPoint]
@@ -49,7 +50,7 @@ public struct Annotation: Identifiable, Codable, Equatable, Sendable {
     }
     public var canCommitGesture: Bool {
         guard isValid else { return false }
-        if tool == .text { return true }
+        if tool == .text { return !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         guard let first = points.first else { return false }
         if tool == .pen { return points.dropFirst().contains { $0 != first } }
         return first != points.last
@@ -57,7 +58,7 @@ public struct Annotation: Identifiable, Codable, Equatable, Sendable {
     public var isValid: Bool {
         let minimum = tool == .text ? 1 : 2
         return (minimum...20_000).contains(points.count) && points.allSatisfy(\.isValid)
-            && width.isFinite && (1...256).contains(width) && text.utf8.count <= 4096
+            && width.isFinite && (1...256).contains(width) && text.utf8.count <= Self.maximumTextBytes
     }
 }
 

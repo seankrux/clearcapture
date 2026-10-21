@@ -68,10 +68,12 @@ struct EditorContentView: View {
             ToolbarItemGroup(placement: .primaryAction) {
                 Button { draftTitle = session.title; renaming = true } label: {
                     Label("Rename", systemImage: "pencil")
-                }
+                }.accessibilityLabel("Rename capture").accessibilityIdentifier("editor.rename")
                 Button(action: session.copy) { Label("Copy", systemImage: "doc.on.doc") }.disabled(session.image == nil)
+                    .accessibilityLabel("Copy flattened image").accessibilityIdentifier("editor.copy")
                 Button(action: session.export) { Label("Export PNG", systemImage: "square.and.arrow.up") }
                     .disabled(session.image == nil)
+                    .accessibilityLabel("Export PNG").accessibilityIdentifier("editor.export")
             }
         }
         .onChange(of: record.revision) { _, _ in session.reload(record) }

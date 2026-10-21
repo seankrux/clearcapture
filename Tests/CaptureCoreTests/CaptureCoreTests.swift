@@ -117,6 +117,23 @@ final class CaptureCoreTests: XCTestCase {
         XCTAssertTrue(record.matches("")); XCTAssertFalse(record.matches("missing"))
     }
 
+    func testLegacyHiddenDrawingLabelsAreNotSearchable() {
+        let hidden = Annotation(tool: .arrow,
+            points: [UnitPoint(x: 0.1, y: 0.1), UnitPoint(x: 0.9, y: 0.9)], text: "Invisible label")
+        let record = CaptureRecord(title: "Geometry", pixelWidth: 10, pixelHeight: 10, annotations: [hidden])
+        XCTAssertFalse(record.matches("Invisible"))
+        XCTAssertTrue(record.matches("geometry"))
+    }
+
+    func testEmptyTextDoesNotCommitButLegacyEmptyTextRemainsReadable() {
+        for text in ["", " \n\t"] {
+            let annotation = Annotation(tool: .text, points: [UnitPoint(x: 0.5, y: 0.5)], text: text)
+            XCTAssertTrue(annotation.isValid)
+            XCTAssertFalse(annotation.canCommitGesture)
+        }
+        XCTAssertTrue(Annotation(tool: .text, points: [UnitPoint(x: 0.5, y: 0.5)], text: "Visible").canCommitGesture)
+    }
+
     func testVerifiedWriterReopensExactBytesAndCleansStaging() throws {
         let url = try VerifiedFileWriter.write(png, to: folder, filename: "export.png")
         XCTAssertEqual(try Data(contentsOf: url), png)

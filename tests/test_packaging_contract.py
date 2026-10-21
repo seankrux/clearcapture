@@ -93,6 +93,23 @@ class PackagingContractTests(unittest.TestCase):
                 METADATA.create_manifest(self.app, destination, "release")
             self.assertFalse((destination / "SHA256SUMS.txt").exists())
 
+    def test_missing_git_keeps_source_unverified_and_still_checks_packages(self):
+        destination = self.app.parent
+        self.package_zip()
+        disk_image = destination / "ClearCapture-2.4.6.dmg"
+        disk_image.write_bytes(b"dmg fixture")
+        with patch.object(METADATA, "inspect_native", return_value={"architectures": ["arm64"], "signing": "ad-hoc"}), \
+             patch.object(METADATA.subprocess, "run", side_effect=FileNotFoundError("git")):
+            result = METADATA.create_manifest(self.app, destination, "release")
+            self.assertIsNone(result["sourceCommit"])
+            self.assertTrue(result["sourceDirty"])
+            self.assertEqual(result["sourceStatus"], "git-unavailable")
+            receipt = (destination / "package-manifest.json").read_bytes()
+            disk_image.unlink()
+            with self.assertRaisesRegex(ValueError, "Missing or invalid package"):
+                METADATA.create_manifest(self.app, destination, "release")
+            self.assertEqual((destination / "package-manifest.json").read_bytes(), receipt)
+
     def test_stale_or_corrupt_zip_cannot_match_current_app(self):
         path = self.package_zip()
         self.binary.write_bytes(b"different executable")
@@ -140,6 +157,53 @@ class PackagingContractTests(unittest.TestCase):
                                 env=environment, text=True, capture_output=True)
         self.assertEqual(result.returncode, 2)
         self.assertIn("must be debug or release", result.stderr)
+
+    def test_command_line_tools_only_fails_before_build_or_process_termination(self):
+        commands = self.root / "commands"
+        commands.mkdir()
+        marker = self.root / "unexpected-side-effect"
+        stubs = {
+            "uname": "printf 'Darwin\\n'",
+            "xcrun": "exit 72",
+            "swift": f"touch '{marker}'; exit 1",
+            "git": f"touch '{marker}'; exit 1",
+            "pkill": f"touch '{marker}'; exit 1",
+        }
+        for name, body in stubs.items():
+            stub = commands / name
+            stub.write_text("#!/bin/sh\n" + body + "\n")
+            stub.chmod(0o755)
+        environment = dict(os.environ, PATH=str(commands) + os.pathsep + os.environ["PATH"])
+        environment.pop("CLEARCAPTURE_SDK", None)
+        result = subprocess.run(["bash", str(ROOT / "script/build_and_run.sh"), "run"],
+                                env=environment, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 69)
+        self.assertIn("Standalone Command Line Tools are insufficient", result.stderr)
+        self.assertFalse(marker.exists())
+
+    def test_explicit_compatible_sdk_is_forwarded_to_development_build(self):
+        commands = self.root / "commands"
+        commands.mkdir()
+        sdk = self.root / "Compatible macOS.sdk"
+        sdk.mkdir()
+        arguments = self.root / "swift-arguments.txt"
+        stubs = {
+            "uname": "printf 'Darwin\\n'",
+            "xcrun": 'test "$1" = --sdk && test "$3" = --show-sdk-path || exit 72\nprintf "%s\\n" "$2"',
+            "swift": f'printf "%s\\n" "$@" > "{arguments}"; exit 1',
+            "git": "exit 0",
+        }
+        for name, body in stubs.items():
+            stub = commands / name
+            stub.write_text("#!/bin/sh\n" + body + "\n")
+            stub.chmod(0o755)
+        environment = dict(os.environ, PATH=str(commands) + os.pathsep + os.environ["PATH"],
+                           CLEARCAPTURE_SDK=str(sdk), CLEARCAPTURE_BUILD_CONFIGURATION="release")
+        result = subprocess.run(["bash", str(ROOT / "script/build_and_run.sh"), "--build"],
+                                env=environment, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(arguments.read_text().splitlines(),
+                         ["build", "--sdk", str(sdk), "--configuration", "release", "--product", "ClearCapture"])
 
 
 if __name__ == "__main__":

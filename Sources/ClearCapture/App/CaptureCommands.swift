@@ -28,12 +28,6 @@ struct CaptureCommands: Commands {
             Button("Import Image…") { store.importImage() }.keyboardShortcut("o")
                 .disabled(store.busy || store.library == nil)
         }
-        CommandGroup(replacing: .undoRedo) {
-            Button("Undo Annotation") { editor?.undo() }.keyboardShortcut("z")
-                .disabled(editor?.history.canUndo != true)
-            Button("Redo Annotation") { editor?.redo() }.keyboardShortcut("z", modifiers: [.command, .shift])
-                .disabled(editor?.history.canRedo != true)
-        }
         CommandMenu("Capture") {
             Button("Export PNG") { editor?.export() }.keyboardShortcut("e", modifiers: [.command, .shift])
                 .disabled(editor?.image == nil)

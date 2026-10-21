@@ -4,6 +4,32 @@ import CaptureCore
 @testable import ClearCapture
 
 final class EditorSessionTests: XCTestCase {
+    func testMissingOriginalClearsStaleExportAndReportsTerminalFailureStatuses() async throws {
+        try await MainActor.run {
+            let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            defer { try? FileManager.default.removeItem(at: root) }
+            let store = AppStore(libraryRoot: root)
+            let library = try XCTUnwrap(store.library)
+            let record = try library.add(png: fixturePNG(), title: "Fixture", width: 1, height: 1)
+            try FileManager.default.removeItem(at: library.sourceURL(for: record))
+            let session = store.editor(for: record)
+            XCTAssertNil(session.image)
+            session.latestExport = root.appendingPathComponent("earlier-export.png")
+            store.status = "Export saved and checked"
+            store.errorMessage = nil
+            session.export()
+            XCTAssertNil(session.latestExport)
+            XCTAssertEqual(store.status, "Export failed · original kept")
+            XCTAssertNotNil(store.errorMessage)
+            store.errorMessage = nil
+            store.status = "Flattened image copied"
+            session.copy()
+            XCTAssertEqual(store.status, "Copy failed")
+            XCTAssertNotNil(store.errorMessage)
+            XCTAssertEqual(library.records.count, 1)
+        }
+    }
+
     func testUnsavedSessionSurvivesSelectionAndCanRetry() async throws {
         try await MainActor.run {
             let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

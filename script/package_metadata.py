@@ -98,17 +98,27 @@ def write_checked(path, data):
         Path(temporary).unlink(missing_ok=True)
 
 
+def source_metadata(directory):
+    try:
+        revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=directory,
+                                  text=True, capture_output=True)
+        changes = subprocess.run(["git", "status", "--porcelain"], cwd=directory,
+                                 text=True, capture_output=True)
+    except FileNotFoundError:
+        return {"sourceCommit": None, "sourceDirty": True, "sourceStatus": "git-unavailable"}
+    verified = revision.returncode == 0 and changes.returncode == 0
+    dirty = bool(changes.stdout.strip()) or not verified
+    return {"sourceCommit": revision.stdout.strip() if revision.returncode == 0 else None,
+            "sourceDirty": dirty,
+            "sourceStatus": ("dirty" if dirty else "clean") if verified else "unverified"}
+
+
 def create_manifest(app, destination, configuration):
     app, destination = Path(app), Path(destination)
     metadata = read_metadata(app / "Contents/Info.plist")
     metadata.update(inspect_native(app))
     metadata["configuration"] = configuration
-    revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=destination.parent,
-                              text=True, capture_output=True)
-    changes = subprocess.run(["git", "status", "--porcelain"], cwd=destination.parent,
-                             text=True, capture_output=True)
-    metadata["sourceCommit"] = revision.stdout.strip() if revision.returncode == 0 else None
-    metadata["sourceDirty"] = bool(changes.stdout.strip()) or changes.returncode != 0
+    metadata.update(source_metadata(destination.parent))
     assets = []
     for suffix in ["-macos.zip", ".dmg"]:
         name = "ClearCapture-" + metadata["version"] + suffix

@@ -2,16 +2,23 @@
 
 An original native macOS screenshot app with a local library, editable annotations, and optional export to a Google Drive for desktop folder. The source is independent of CleanShot. The original vendor ZIP/DMG in `outputs/` are research artifacts and are never used to build this app.
 
-**Current status:** application source implemented; portable core tests pass; native Swift source syntax checked. A macOS build, visual usability check, Screen Recording permission flows, and real Drive synchronization have **not** been verified on this Linux execution host. No runnable ClearCapture `.app` or DMG is claimed delivered yet.
+**Current status:** an Apple Silicon development app and DMG were built before testing moved to isolated Linux containers. The retained packages use ad hoc signing and have no notarization result. Container acceptance passes 36 unique Swift core cases in debug and release, 21 Python regressions and ten offline Drive schema contracts, with unchanged source hashes. Full native UI acceptance, native XCTest, Screen Recording flows, real Drive synchronization and trusted Apple distribution remain incomplete. See [`docs/acceptance-review.md`](docs/acceptance-review.md) for the exact evidence and comparison with CleanShot X. Linux syntax parsing is not a native SDK build.
 
 **Product website:** [clearcapture.vercel.app](https://clearcapture.vercel.app/) introduces the app with an interactive product illustration and accurate installer availability. Website source, release-publication checks and browser review tools are in [`site/`](site/README.md); the design specification is [`design.md`](design.md). The website build does not publish the original vendor research artifacts. Its DMG link is enabled only when an owned ClearCapture installer is supplied with matching size and SHA-256.
 
 ## Run on a Mac
 
-Requires macOS 14 or later and Xcode command-line tools with Swift 5.10 or later. From the extracted project directory:
+Requires macOS 14 or later and Swift 5.10 or later. **Full Xcode is recommended and is required for native XCTest.** The Command Line Tools' default SDK can lack a SwiftUI macro plugin. Install Xcode, complete its first launch, and select its developer directory for this shell before building:
 
 ```bash
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 ./script/build_and_run.sh
+```
+
+For a development build with Command Line Tools, an already-installed compatible SDK can be selected explicitly with `CLEARCAPTURE_SDK`. The macOS 26.5 SDK was verified with Swift 6.4 on macOS 26.6.2; the same host's default 27.0 SDK failed because its SwiftUI State macro plugin was missing. This option does not supply XCTest, Developer ID signing or notarization:
+
+```bash
+CLEARCAPTURE_SDK=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk ./script/build_and_run.sh
 ```
 
 The script builds the SwiftPM executable, stages a real `dist/ClearCapture.app` with its own bundle identity, ad hoc signs/verifies it, and launches the bundle through Launch Services. The Codex **Run** action uses this same script. `--build` only stages the bundle; `--verify` also checks that its process is running. Neither is a substitute for capturing and reopening actual output.
@@ -43,7 +50,7 @@ The local library is in `~/Library/Application Support/com.seankrux.ClearCapture
 
 Catalog writes use compact JSON with the same schema as older pretty-printed catalogs. Before encoding the whole catalog, a conservative 32 MiB budget uses exact small record/annotation headers and reserves space for points across the library. Header encoding preserves Unicode/escape sizes without multiplying ordinary Unicode text into an excessive estimate. An oversized edit is rejected before allocating the full encoded catalog, and its editor draft remains available for copy/export. The conservative point allowance may reject a catalog whose actual compact JSON would fit in 32 MiB. Existing valid catalogs remain readable and are never rewritten merely by opening them. A process lease prevents two app copies from writing the same library. Do not place the live library in a sync folder. There is no automated retention/deletion in this version.
 
-Development is not App Sandbox enabled. The app uses a stable bundle identifier and ad hoc development signing. A distribution identity, exact capabilities and notarization must be validated separately. The native process, permission UI, high-DPI output, panel/window lifetime, destination bookmarks and exported pixels still need actual Mac checks.
+Development is not App Sandbox enabled. The app uses a stable bundle identifier and ad hoc development signing. A distribution identity, exact capabilities and notarization must be validated separately. Earlier native service harnesses checked import/rendered pixels and editor persistence; full native UI, permission dialogs, panel/window lifetime, destination bookmarks and recipient workflows remain unaccepted. Further tests in this task use isolated containers, with no personal Mac execution.
 
 ```bash
 swift test
@@ -55,7 +62,15 @@ On a Mac, `swift test` includes image-rendering and editor-session lifecycle tes
 
 Ordinary builds default to `debug`; set `CLEARCAPTURE_BUILD_CONFIGURATION=release` to build the optimized executable through the same entrypoint. Packaging requires Python 3 and always builds `release`, reads the version from the staged app's Info.plist, and derives the ZIP/DMG filenames from that value. It verifies the DMG, ZIP CRCs and the ZIP's binary/plist against the staged app, then writes `dist/package-manifest.json` and `dist/SHA256SUMS.txt`. The receipt records actual architectures, signing type, hardened-runtime status, source revision/dirty state, file sizes and SHA-256. Notarization remains explicitly `not_checked`; these checks do not establish Gatekeeper or clean-install acceptance. Run `python3 -B -m unittest discover -s tests -p 'test_packaging*.py' -v` for the portable packaging contracts.
 
-On Linux, `./script/test_portable.sh` uses an official Swift 6.0.3 image pinned by digest, stages only source/test inputs to avoid FUSE mount issues, compiles/tests the core and syntax-parses native source. This cannot type-check AppKit/SwiftUI against the macOS SDK or run the Mac tests.
+For repeatable Linux container acceptance, use Docker and Python 3:
+
+```bash
+python3 script/verify_container.py --output-dir outputs/container-acceptance
+```
+
+The runner uses pinned official Swift 6.0.3 and Python 3.12 images. Each test container has no network, a read-only root/source, no Linux capabilities, no new privileges, an explicit UID/GID, bounded resources and disposable build storage. Image downloads happen through Docker before isolated test execution. It runs debug/release core tests, parses native Swift syntax, runs `tests/` Python regressions and checks the retained public Drive API schema offline. Those schema checks make no authenticated requests or uploads. Required suites must execute the expected nonzero case count. Atomic receipts, per-run logs, deadlines and before/after source hashes preserve failures as well as passing evidence. Logs are retained under the receipt's `logDirectory`; earlier runs are retained under `runs/`.
+
+`./script/test_portable.sh` remains available as the smaller core/parser check. Neither command type-checks AppKit/SwiftUI against a macOS SDK, runs native XCTest or proves native UI, cloud transfer or Apple distribution acceptance.
 
 ## Reporting fixes and research history
 

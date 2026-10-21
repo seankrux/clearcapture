@@ -26,7 +26,9 @@ struct LibraryView: View {
                 } actions: {
                     Button("Capture Area") { Task { await store.capture(.area) } }
                         .buttonStyle(.borderedProminent).disabled(store.busy || store.library == nil)
+                        .accessibilityLabel("Capture Area").accessibilityIdentifier("library.empty.capture")
                     Button("Import Image…") { store.importImage() }.disabled(store.busy || store.library == nil)
+                        .accessibilityLabel("Import Image").accessibilityIdentifier("library.empty.import")
                 }
             }
         }
@@ -40,9 +42,12 @@ struct LibraryView: View {
                     }
                 } label: { Label("Capture", systemImage: "viewfinder") }
                 .disabled(store.busy || store.library == nil)
+                .accessibilityLabel("Capture").accessibilityIdentifier("library.capture")
                 Button(action: store.importImage) { Label("Import", systemImage: "square.and.arrow.down") }
                     .disabled(store.busy || store.library == nil)
+                    .accessibilityLabel("Import Image").accessibilityIdentifier("library.import")
                 SettingsLink { Label("Settings", systemImage: "gearshape") }
+                    .accessibilityLabel("Settings").accessibilityIdentifier("library.settings")
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {

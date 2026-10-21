@@ -72,8 +72,9 @@ final class EditorSession {
     }
 
     func export() {
+        latestExport = nil
         do { latestExport = store.export(try rendered()).first }
-        catch { store.report(error) }
+        catch { store.status = "Export failed · original kept"; store.report(error) }
     }
     func copy() {
         do {
@@ -81,6 +82,6 @@ final class EditorSession {
             NSPasteboard.general.clearContents()
             guard NSPasteboard.general.setData(png, forType: .png) else { throw CaptureError.verificationFailed }
             store.status = "Flattened image copied"
-        } catch { store.report(error) }
+        } catch { store.status = "Copy failed"; store.report(error) }
     }
 }
