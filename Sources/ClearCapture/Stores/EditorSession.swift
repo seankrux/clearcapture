@@ -72,7 +72,7 @@ final class EditorSession {
     }
 
     func export() {
-        do { latestExport = store.export(try rendered()).first }
+        do { latestExport = store.export(try rendered(), title: title).first }
         catch { store.report(error) }
     }
     func copy() {

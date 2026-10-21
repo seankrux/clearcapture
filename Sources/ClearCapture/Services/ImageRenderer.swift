@@ -32,9 +32,12 @@ enum ImageRenderer {
     }
 
     static func render(_ image: CGImage, annotations: [Annotation]) throws -> CGImage {
+        // Keep wide-gamut (e.g. Display P3) captures in their own color space.
+        let space = image.colorSpace.flatMap { $0.model == .rgb && $0.supportsOutput ? $0 : nil }
+            ?? CGColorSpace(name: CGColorSpace.sRGB)!
         guard let context = CGContext(data: nil, width: image.width, height: image.height,
                                       bitsPerComponent: 8, bytesPerRow: 0,
-                                      space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                      space: space,
                                       bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue) else {
             throw CaptureError.invalidData
         }
@@ -45,8 +48,11 @@ enum ImageRenderer {
 
     // One drawing path is shared by the editor canvas and flattened exports.
     static func draw(_ image: CGImage, annotations: [Annotation], in context: CGContext) {
-        let width = CGFloat(image.width), height = CGFloat(image.height)
-        context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+        context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+        drawAnnotations(annotations, width: CGFloat(image.width), height: CGFloat(image.height), in: context)
+    }
+
+    static func drawAnnotations(_ annotations: [Annotation], width: CGFloat, height: CGFloat, in context: CGContext) {
         for annotation in annotations where annotation.isValid {
             let points = annotation.points.map { CGPoint(x: CGFloat($0.x) * width, y: CGFloat(1 - $0.y) * height) }
             guard let first = points.first, let last = points.last else { continue }

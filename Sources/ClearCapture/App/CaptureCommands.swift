@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import CaptureCore
 
 private struct EditorFocusKey: FocusedValueKey { typealias Value = EditorSession }
 extension FocusedValues {
@@ -29,10 +30,9 @@ struct CaptureCommands: Commands {
                 .disabled(store.busy || store.library == nil)
         }
         CommandGroup(replacing: .undoRedo) {
-            Button("Undo Annotation") { editor?.undo() }.keyboardShortcut("z")
-                .disabled(editor?.history.canUndo != true)
-            Button("Redo Annotation") { editor?.redo() }.keyboardShortcut("z", modifiers: [.command, .shift])
-                .disabled(editor?.history.canRedo != true)
+            Button("Undo") { route(Selector(("undo:")), when: \EditHistory.canUndo) { $0.undo() } }.keyboardShortcut("z")
+            Button("Redo") { route(Selector(("redo:")), when: \EditHistory.canRedo) { $0.redo() } }
+                .keyboardShortcut("z", modifiers: [.command, .shift])
         }
         CommandMenu("Capture") {
             Button("Export PNG") { editor?.export() }.keyboardShortcut("e", modifiers: [.command, .shift])
@@ -40,6 +40,14 @@ struct CaptureCommands: Commands {
             Button("Copy Flattened Image") { editor?.copy() }.keyboardShortcut("c", modifiers: [.command, .shift])
                 .disabled(editor?.image == nil)
         }
+    }
+
+    /// Text editing (label, rename, search) keeps its own undo; otherwise undo annotations.
+    private func route(_ action: Selector, when available: KeyPath<EditHistory, Bool>,
+                       annotation: (EditorSession) -> Void) {
+        if let editor, !(NSApp.keyWindow?.firstResponder is NSText) {
+            if editor.history[keyPath: available] { annotation(editor) }
+        } else { NSApp.sendAction(action, to: nil, from: nil) }
     }
 }
 

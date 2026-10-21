@@ -49,7 +49,17 @@ swift test
 ./script/package_macos.sh
 ```
 
-On a Mac, `swift test` includes image-rendering and editor-session lifecycle tests in addition to the portable core suite. The packaging script produces local ZIP/DMG development packages. It supports `CLEARCAPTURE_SIGNING_IDENTITY` for an existing signing identity, but does not submit anything to Apple or claim a notarized release. The macOS CI workflow runs on GitHub pushes and pull requests, tests the native app/core, and packages development artifacts. Check the workflow result for the exact commit before treating a package as built.
+On a Mac, `swift test` includes image-rendering, export and editor-session lifecycle tests in addition to the portable core suite. `./script/package_macos.sh` builds a release universal (arm64 + x86_64) app, then writes `dist/ClearCapture-<version>-macos.zip`, `dist/ClearCapture-<version>.dmg` and `dist/SHA256SUMS.txt`. The version comes from `Resources/Info.plist`.
+
+Release options for `package_macos.sh`:
+
+- `CLEARCAPTURE_SIGNING_IDENTITY`: a `Developer ID Application` identity in the keychain. Signs the app with the hardened runtime and a timestamp, then signs the DMG.
+- `CLEARCAPTURE_NOTARY_PROFILE`: a `xcrun notarytool store-credentials` profile. Submits, staples and Gatekeeper-checks the DMG. Requires a signing identity.
+- `CLEARCAPTURE_UNIVERSAL=0`: build for the host architecture only.
+
+Without a signing identity the packages are ad hoc signed development builds and must not be published. `swift script/make_app_icon.swift` regenerates `Resources/AppIcon.icns` from `site/public/favicon.svg`.
+
+CI: `macos.yml` tests and packages the app on pushes and pull requests, `site.yml` audits and builds the website, and pushing a `v<version>` tag runs `release.yml`, which drafts a GitHub release. It signs and notarizes only when the `MACOS_CERTIFICATE_P12`, `MACOS_CERTIFICATE_PASSWORD`, `MACOS_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_TEAM_ID` and `APPLE_APP_PASSWORD` repository secrets are set; otherwise the draft is labelled as an ad hoc development build.
 
 On Linux, `./script/test_portable.sh` uses an official Swift 6.0.3 image pinned by digest, stages only source/test inputs to avoid FUSE mount issues, compiles/tests the core and syntax-parses native source. This cannot type-check AppKit/SwiftUI against the macOS SDK or run the Mac tests.
 

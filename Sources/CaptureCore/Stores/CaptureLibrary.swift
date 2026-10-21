@@ -70,7 +70,7 @@ public final class CaptureLibrary {
     }
 
     private func commit(_ records: [CaptureRecord]) throws {
-        let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
         let data = try encoder.encode(Catalog(records: records))
         guard data.count <= 32 * 1024 * 1024 else { throw CaptureError.invalidData }
         try data.write(to: catalogURL, options: .atomic)

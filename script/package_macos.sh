@@ -1,20 +1,57 @@
 #!/usr/bin/env bash
+# Builds an optimized universal ClearCapture.app and packages it as ZIP + DMG.
+#
+# Optional environment:
+#   CLEARCAPTURE_SIGNING_IDENTITY  "Developer ID Application: …" identity in the keychain.
+#                                  Without it the app is ad hoc signed (development only).
+#   CLEARCAPTURE_NOTARY_PROFILE    notarytool keychain profile (xcrun notarytool store-credentials).
+#                                  Requires a signing identity; notarizes and staples the DMG.
+#   CLEARCAPTURE_UNIVERSAL         Defaults to 1. Set 0 to build only the host architecture.
 set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
-./script/build_and_run.sh --build
+IDENTITY="${CLEARCAPTURE_SIGNING_IDENTITY:-}"
+NOTARY_PROFILE="${CLEARCAPTURE_NOTARY_PROFILE:-}"
+if [[ -n "$NOTARY_PROFILE" && -z "$IDENTITY" ]]; then
+  echo "CLEARCAPTURE_NOTARY_PROFILE requires CLEARCAPTURE_SIGNING_IDENTITY (Developer ID Application)." >&2
+  exit 2
+fi
+
+CLEARCAPTURE_CONFIGURATION=release CLEARCAPTURE_UNIVERSAL="${CLEARCAPTURE_UNIVERSAL:-1}" ./script/build_and_run.sh --build
 APP="$ROOT_DIR/dist/ClearCapture.app"
-if [[ -n "${CLEARCAPTURE_SIGNING_IDENTITY:-}" ]]; then
-  codesign --force --options runtime --timestamp --sign "$CLEARCAPTURE_SIGNING_IDENTITY" "$APP"
+VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")"
+ZIP="$ROOT_DIR/dist/ClearCapture-$VERSION-macos.zip"
+DMG="$ROOT_DIR/dist/ClearCapture-$VERSION.dmg"
+rm -f "$ZIP" "$DMG" "$ROOT_DIR/dist/SHA256SUMS.txt"
+
+if [[ -n "$IDENTITY" ]]; then
+  codesign --force --options runtime --timestamp --sign "$IDENTITY" "$APP"
 fi
 codesign --verify --strict --verbose=2 "$APP"
-ditto -c -k --keepParent "$APP" "$ROOT_DIR/dist/ClearCapture-0.1.0-macos.zip"
+ditto -c -k --keepParent "$APP" "$ZIP"
+
 DMG_STAGE="$(mktemp -d "$ROOT_DIR/dist/dmg.XXXXXX")"
 trap 'rm -rf "$DMG_STAGE"' EXIT
 ditto "$APP" "$DMG_STAGE/ClearCapture.app"
 ln -s /Applications "$DMG_STAGE/Applications"
-hdiutil create -volname ClearCapture -srcfolder "$DMG_STAGE" -ov -format UDZO "$ROOT_DIR/dist/ClearCapture-0.1.0.dmg"
-if [[ -n "${CLEARCAPTURE_SIGNING_IDENTITY:-}" ]]; then
-  codesign --timestamp --sign "$CLEARCAPTURE_SIGNING_IDENTITY" "$ROOT_DIR/dist/ClearCapture-0.1.0.dmg"
+hdiutil create -volname ClearCapture -srcfolder "$DMG_STAGE" -ov -format UDZO "$DMG"
+if [[ -n "$IDENTITY" ]]; then
+  codesign --timestamp --sign "$IDENTITY" "$DMG"
 fi
-echo "Created local packages in dist. Notarization, Gatekeeper and clean-install validation are separate release gates."
+if [[ -n "$NOTARY_PROFILE" ]]; then
+  xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait
+  xcrun stapler staple "$DMG"
+  xcrun stapler validate "$DMG"
+  spctl --assess --type open --context context:primary-signature --verbose=2 "$DMG"
+fi
+hdiutil verify "$DMG"
+(cd "$ROOT_DIR/dist" && shasum -a 256 "$(basename "$ZIP")" "$(basename "$DMG")" > SHA256SUMS.txt)
+lipo -info "$APP/Contents/MacOS/ClearCapture"
+cat "$ROOT_DIR/dist/SHA256SUMS.txt"
+if [[ -n "$NOTARY_PROFILE" ]]; then
+  echo "Created notarized ClearCapture $VERSION packages in dist."
+elif [[ -n "$IDENTITY" ]]; then
+  echo "Created signed (not notarized) ClearCapture $VERSION packages in dist. Gatekeeper will warn until notarized."
+else
+  echo "Created ad hoc signed ClearCapture $VERSION development packages in dist. Not suitable for public distribution."
+fi

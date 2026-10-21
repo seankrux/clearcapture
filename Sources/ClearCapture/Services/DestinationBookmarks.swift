@@ -42,7 +42,7 @@ enum DestinationBookmarks {
         guard try url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true else {
             throw CaptureError.destinationUnavailable
         }
-        if stale { try remember(url, slot: slot) }
+        if stale { try? remember(url, slot: slot) }
         return try operation(url)
     }
 }

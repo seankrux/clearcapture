@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundleExecutable</key><string>ClearCapture</string>
   <key>CFBundleIdentifier</key><string>com.seankrux.ClearCapture</string>
   <key>CFBundleName</key><string>ClearCapture</string>
@@ -12,5 +15,6 @@
   <key>NSPrincipalClass</key><string>NSApplication</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+  <key>NSHumanReadableCopyright</key><string>© Sean Digital</string>
   <key>NSScreenCaptureUsageDescription</key><string>Capture the screen region, window or display you select and save it to your private library.</string>
 </dict></plist>
