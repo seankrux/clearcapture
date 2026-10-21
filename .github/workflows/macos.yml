@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Build native SwiftPM executable
+        run: swift build --product ClearCapture
       - name: Build and test native app and core
         run: swift test
       - name: Stage and verify development app bundle

@@ -12,16 +12,41 @@ final class AppStore {
     var errorMessage: String?
     var status = "Ready to capture"
     var latestCaptureID: UUID?
+    private(set) var unsavedCaptureCount = 0
+    @ObservationIgnored private var editorSessions: [UUID: WeakEditorSession] = [:]
+    @ObservationIgnored private var unsavedSessions: [UUID: EditorSession] = [:]
     private let captureService = ScreenCaptureService()
     private let logger = Logger(subsystem: "com.seankrux.ClearCapture", category: "library")
 
-    init() {
+    init(libraryRoot: URL? = nil) {
         do {
-            let support = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
-                                                      appropriateFor: nil, create: true)
-            let library = try CaptureLibrary(root: support.appendingPathComponent("com.seankrux.ClearCapture", isDirectory: true))
+            let root: URL
+            if let libraryRoot { root = libraryRoot }
+            else {
+                let support = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                                          appropriateFor: nil, create: true)
+                root = support.appendingPathComponent("com.seankrux.ClearCapture", isDirectory: true)
+            }
+            let library = try CaptureLibrary(root: root)
             self.library = library; records = library.records
         } catch { errorMessage = error.localizedDescription; status = "Library needs attention" }
+    }
+
+    func editor(for record: CaptureRecord) -> EditorSession {
+        if let existing = editorSessions[record.id]?.value {
+            existing.reload(record)
+            return existing
+        }
+        editorSessions = editorSessions.filter { $0.value.value != nil }
+        let session = EditorSession(record: record, store: self)
+        editorSessions[record.id] = WeakEditorSession(session)
+        return session
+    }
+
+    func retainDraftIfNeeded(_ session: EditorSession) {
+        if session.hasUnsavedChanges { unsavedSessions[session.record.id] = session }
+        else { unsavedSessions.removeValue(forKey: session.record.id) }
+        unsavedCaptureCount = unsavedSessions.count
     }
 
     func capture(_ mode: CaptureMode) async {
@@ -101,4 +126,10 @@ final class AppStore {
     }
 
     func report(_ error: Error) { errorMessage = error.localizedDescription }
+}
+
+@MainActor
+private final class WeakEditorSession {
+    weak var value: EditorSession?
+    init(_ value: EditorSession) { self.value = value }
 }

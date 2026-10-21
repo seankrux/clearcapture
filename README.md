@@ -22,7 +22,8 @@ Grant ClearCapture access in **System Settings → Privacy & Security → Screen
 
 - Capture an area or window, or capture the main display. App-local shortcuts are **⌘⌥1**, **⌘⌥2**, and **⌘⌥3**; these are not global hotkeys.
 - Import PNG, JPEG, HEIC or TIFF. Inputs are normalized to PNG, limited to 32 million pixels, and retained as immutable originals.
-- Add arrows, rectangles, freehand strokes, text labels or opaque black redactions. Undo/redo works per editor. Edits are committed to the local catalog before the editor reports them saved. A stale window cannot overwrite a newer revision.
+- Add arrows, rectangles, freehand strokes, text labels or opaque black redactions. Windows editing the same capture share its live edit session and undo/redo history. Edits are committed to the local catalog before the editor reports them saved. A stale revision cannot overwrite a newer revision.
+- If saving fails, the attempted drawing or rename stays visible as an **unsaved draft**. Use **Retry Save**, copy/export the current draft, or explicitly discard it. Drafts survive switching captures and closing library windows while the process remains open. Quitting warns before discarding unsaved drafts; a crash or force-quit can still lose them.
 - Rename captures and search names or authored text labels. This is not OCR search.
 - Copy a flattened PNG, export it, or drag an already-exported PNG to another app. The flattened export does not embed the editable original.
 
@@ -48,7 +49,7 @@ swift test
 ./script/package_macos.sh
 ```
 
-On a Mac, `swift test` includes two image-rendering tests in addition to the portable core suite. The packaging script produces local ZIP/DMG development packages. It supports `CLEARCAPTURE_SIGNING_IDENTITY` for an existing signing identity, but does not submit anything to Apple or claim a notarized release. The macOS CI workflow runs on GitHub pushes and pull requests, tests the native app/core, and packages development artifacts. Check the workflow result for the exact commit before treating a package as built.
+On a Mac, `swift test` includes image-rendering and editor-session lifecycle tests in addition to the portable core suite. The packaging script produces local ZIP/DMG development packages. It supports `CLEARCAPTURE_SIGNING_IDENTITY` for an existing signing identity, but does not submit anything to Apple or claim a notarized release. The macOS CI workflow runs on GitHub pushes and pull requests, tests the native app/core, and packages development artifacts. Check the workflow result for the exact commit before treating a package as built.
 
 On Linux, `./script/test_portable.sh` uses an official Swift 6.0.3 image pinned by digest, stages only source/test inputs to avoid FUSE mount issues, compiles/tests the core and syntax-parses native source. This cannot type-check AppKit/SwiftUI against the macOS SDK or run the Mac tests.
 

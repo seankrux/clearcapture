@@ -4,10 +4,14 @@ import CaptureCore
 
 @MainActor @Observable
 final class EditorSession {
-    private(set) var record: CaptureRecord
-    private(set) var history: EditHistory
+    private(set) var edits: CaptureEditState
+    private(set) var saveError: String?
+    var record: CaptureRecord { edits.record }
+    var history: EditHistory { edits.history }
+    var title: String { edits.title }
+    var hasUnsavedChanges: Bool { edits.hasUnsavedChanges }
     let image: CGImage?
-    let store: AppStore
+    unowned let store: AppStore
     var tool = AnnotationTool.arrow
     var color = InkColor.red
     var strokeWidth = 6.0
@@ -15,7 +19,7 @@ final class EditorSession {
     var latestExport: URL?
 
     init(record: CaptureRecord, store: AppStore) {
-        self.record = record; history = EditHistory(record.annotations); self.store = store
+        edits = CaptureEditState(record: record); self.store = store
         if let url = store.library?.sourceURL(for: record) {
             do { image = try ImageRenderer.load(url) }
             catch { image = nil; store.report(error) }
@@ -23,33 +27,43 @@ final class EditorSession {
     }
 
     func reload(_ updated: CaptureRecord) {
-        guard updated.revision != record.revision else { return }
-        record = updated; history = EditHistory(updated.annotations); latestExport = nil
+        guard updated.revision > record.revision else { return }
+        if edits.reload(updated) { saveError = nil; latestExport = nil }
+        else { saveError = "A newer revision was saved elsewhere. Copy or export your draft before discarding it to load the saved version." }
     }
 
     func append(_ annotation: Annotation) {
         guard annotation.isValid else { return }
-        var next = history; next.append(annotation); commit(next)
+        edits.append(annotation); save()
     }
-    func undo() { var next = history; next.undo(); commit(next) }
-    func redo() { var next = history; next.redo(); commit(next) }
-    func clear() { var next = history; next.set([]); commit(next) }
+    func undo() { edits.undo(); save() }
+    func redo() { edits.redo(); save() }
+    func clear() { edits.clear(); save() }
 
     func rename(_ title: String) {
         let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty else { return }
-        var updated = record; updated.title = name
-        do { record = try store.update(updated, expectedRevision: record.revision) }
-        catch { store.report(error) }
+        edits.title = name; save()
     }
 
-    private func commit(_ next: EditHistory) {
-        guard next.annotations != record.annotations else { return }
-        var updated = record; updated.annotations = next.annotations
+    func save() {
+        latestExport = nil
+        let persistence = store
         do {
-            record = try store.update(updated, expectedRevision: record.revision)
-            history = next; latestExport = nil
-        } catch { store.report(error) }
+            try edits.save { try persistence.update($0, expectedRevision: $1) }
+            if let latest = store.records.first(where: { $0.id == record.id }) {
+                _ = edits.reload(latest)
+            }
+            saveError = nil
+        } catch { saveError = error.localizedDescription }
+        store.retainDraftIfNeeded(self)
+    }
+
+    func discardDraft() {
+        let latest = store.records.first { $0.id == record.id } ?? record
+        edits.discard(to: latest)
+        saveError = nil; latestExport = nil
+        store.retainDraftIfNeeded(self)
     }
 
     func rendered() throws -> CGImage {

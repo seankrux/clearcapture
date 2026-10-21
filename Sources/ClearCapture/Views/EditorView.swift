@@ -22,7 +22,7 @@ struct EditorView: View {
             guard session?.record.id != record.id else { return }
             // Decode and report failures after mounting, not while SwiftUI is
             // evaluating a view initializer on every catalog update.
-            session = EditorSession(record: record, store: store)
+            session = store.editor(for: record)
         }
     }
 }
