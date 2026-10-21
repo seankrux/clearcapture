@@ -74,7 +74,7 @@ public final class CaptureLibrary {
 
     private func commit(_ records: [CaptureRecord]) throws {
         try CatalogEncodingBudget.validate(records)
-        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        let encoder = CatalogEncodingBudget.makeEncoder()
         let data = try encoder.encode(Catalog(records: records))
         guard data.count <= CatalogEncodingBudget.maximumBytes else { throw CaptureError.invalidData }
         try data.write(to: catalogURL, options: .atomic)

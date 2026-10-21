@@ -29,7 +29,7 @@ final class CatalogEncodingTests: XCTestCase {
         XCTAssertTrue(record.isValid)
         XCTAssertThrowsError(try CatalogEncodingBudget.validate([record]))
         let empty = CaptureRecord(title: "", pixelWidth: 1, pixelHeight: 1)
-        XCTAssertThrowsError(try CatalogEncodingBudget.validate(Array(repeating: empty, count: 70_000)))
+        XCTAssertThrowsError(try CatalogEncodingBudget.validate(Array(repeating: empty, count: 300_000)))
     }
 
     func testCompactCatalogReopensAndKeepsEscapedUnicodeText() throws {
@@ -68,6 +68,28 @@ final class CatalogEncodingTests: XCTestCase {
         let updated = try library.update(draft, expectedRevision: 0)
         let decoded = try JSONDecoder().decode(Catalog.self, from: Data(contentsOf: catalog))
         XCTAssertEqual(decoded.records, [updated])
+    }
+
+    func testLegacyUnicodeLibraryRemainsEditable() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        let title = String(repeating: "漢", count: 1365)
+        let records = (0..<1400).map { _ in CaptureRecord(title: title, pixelWidth: 1, pixelHeight: 1) }
+        XCTAssertTrue(records.allSatisfy(\.isValid))
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        let original = try encoder.encode(Catalog(records: records))
+        XCTAssertLessThan(original.count, 8 * 1024 * 1024)
+        let catalog = root.appendingPathComponent("catalog.json")
+        try original.write(to: catalog)
+        let library = try CaptureLibrary(root: root)
+        var edited = records[0]; edited.title = "Renamed"
+        let updated = try library.update(edited, expectedRevision: 0)
+        XCTAssertEqual(updated.title, "Renamed")
+        let reopened = try JSONDecoder().decode(Catalog.self, from: Data(contentsOf: catalog))
+        XCTAssertEqual(reopened.records.count, records.count)
+        XCTAssertEqual(reopened.records[0], updated)
+        XCTAssertEqual(Array(reopened.records.dropFirst()), Array(records.dropFirst()))
     }
 
     func testMissingCatalogWithOriginalsRefusesEmptyLibraryAndPreservesFiles() throws {
