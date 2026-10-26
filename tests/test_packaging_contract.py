@@ -1,12 +1,16 @@
+import binascii
 import hashlib
 import importlib.util
 import json
 import os
 from pathlib import Path
 import plistlib
+import stat
+import struct
 import subprocess
 import tempfile
 import unittest
+import warnings
 import zipfile
 from unittest.mock import patch
 
@@ -36,6 +40,47 @@ class PackagingContractTests(unittest.TestCase):
             for file in [self.info, self.binary]:
                 archive.write(file, "ClearCapture.app/" + str(file.relative_to(self.app)))
         return path
+
+    def complete_zip(self, directories=False):
+        path = self.app.parent / "complete.zip"
+        with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            for item in [self.app, *sorted(self.app.rglob("*"))]:
+                name = "ClearCapture.app" + ("/" + item.relative_to(self.app).as_posix() if item != self.app else "")
+                if item.is_symlink():
+                    self.add_member(archive, name, os.fsencode(os.readlink(item)), stat.S_IFLNK | 0o777)
+                elif not item.is_dir() or directories or not any(item.iterdir()):
+                    archive.write(item, name)
+        return path
+
+    @staticmethod
+    def add_member(archive, name, data=b"", mode=stat.S_IFREG | 0o644, extra=b""):
+        member = zipfile.ZipInfo(name)
+        member.create_system = 3
+        member.external_attr = mode << 16
+        member.extra = extra
+        archive.writestr(member, data)
+
+    @staticmethod
+    def appledouble(entries=((9, bytes(32)), (2, b""))):
+        offset = 26 + 12 * len(entries)
+        descriptors, payload = [], []
+        for identifier, data in entries:
+            descriptors.append(struct.pack(">III", identifier, offset, len(data)))
+            payload.append(data)
+            offset += len(data)
+        return struct.pack(">II16sH", 0x00051607, 0x00020000, bytes(16), len(entries)) + b"".join(descriptors + payload)
+
+    @staticmethod
+    def corrupt_payload(path, name, at_end=False):
+        with zipfile.ZipFile(path) as archive:
+            member = archive.getinfo(name)
+        data = bytearray(path.read_bytes())
+        name_bytes, extra_bytes = struct.unpack_from("<HH", data, member.header_offset + 26)
+        payload_offset = member.header_offset + 30 + name_bytes + extra_bytes
+        if at_end:
+            payload_offset += member.file_size - 1
+        data[payload_offset] ^= 0xFF
+        path.write_bytes(data)
 
     def tearDown(self):
         self.temporary.cleanup()
@@ -118,6 +163,277 @@ class PackagingContractTests(unittest.TestCase):
         path.write_bytes(b"broken zip")
         with self.assertRaises(zipfile.BadZipFile):
             METADATA.verify_zip(path, self.app)
+
+    def test_zip_requires_all_signed_bundle_files(self):
+        seal = self.app / "Contents/_CodeSignature/CodeResources"
+        seal.parent.mkdir()
+        seal.write_bytes(b"verified stage seal")
+        resource = self.app / "Contents/Resources/example.txt"
+        resource.parent.mkdir()
+        resource.write_bytes(b"original bundled resource")
+        path = self.app.parent / "complete.zip"
+        files = [self.info, self.binary, seal, resource]
+        with zipfile.ZipFile(path, "w") as archive:
+            for file in files:
+                archive.write(file, "ClearCapture.app/" + str(file.relative_to(self.app)))
+        METADATA.verify_zip(path, self.app)
+        for changed in (seal, resource):
+            for replacement in (None, b"x" * changed.stat().st_size):
+                with self.subTest(file=changed.name, missing=replacement is None):
+                    with zipfile.ZipFile(path, "w") as archive:
+                        for file in files:
+                            name = "ClearCapture.app/" + str(file.relative_to(self.app))
+                            if file != changed:
+                                archive.write(file, name)
+                            elif replacement is not None:
+                                archive.writestr(name, replacement)
+                    with self.assertRaises(ValueError):
+                        METADATA.verify_zip(path, self.app)
+
+    def test_zip_preserves_the_executable_permission(self):
+        self.binary.chmod(0o755)
+        path = self.package_zip()
+        METADATA.verify_zip(path, self.app)
+        for mode in (0o100644, 0o104755, 0o102755, 0o101755):
+            with self.subTest(mode=mode):
+                with zipfile.ZipFile(path, "w") as archive:
+                    archive.write(self.info, "ClearCapture.app/Contents/Info.plist")
+                    self.add_member(archive, "ClearCapture.app/Contents/MacOS/ClearCapture", self.binary.read_bytes(), mode)
+                with self.assertRaises(ValueError):
+                    METADATA.verify_zip(path, self.app)
+
+    def test_zip_preserves_empty_directories_and_accepts_ordinary_metadata(self):
+        empty = self.app / "Contents/Resources/Empty"
+        empty.mkdir(parents=True)
+        for explicit_directories in (False, True):
+            with self.subTest(explicit_directories=explicit_directories):
+                path = self.complete_zip(directories=explicit_directories)
+                with zipfile.ZipFile(path, "a") as archive:
+                    archive.comment = b"native build receipt"
+                METADATA.verify_zip(path, self.app)
+        path = self.package_zip()
+        with self.assertRaisesRegex(ValueError, "missing bundle"):
+            METADATA.verify_zip(path, self.app)
+        empty.rmdir()
+        empty.parent.rmdir()
+        path = self.app.parent / "extras.zip"
+        with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_BZIP2) as archive:
+            for file in (self.info, self.binary):
+                member = zipfile.ZipInfo("ClearCapture.app/" + file.relative_to(self.app).as_posix(), (2024, 4, 5, 6, 7, 8))
+                member.create_system = 19
+                member.external_attr = file.stat().st_mode << 16
+                member.compress_type = zipfile.ZIP_BZIP2
+                member.extra = struct.pack("<HHBI", 0x5455, 5, 1, 1710000000)
+                archive.writestr(member, file.read_bytes())
+        METADATA.verify_zip(path, self.app)
+
+    def test_zip_rejects_unexpected_duplicate_and_unsafe_paths_before_reading(self):
+        names = ["ClearCapture.app/Contents/extra", "ClearCapture.app/Contents/Info.plist",
+                 "ClearCapture.app/contents/Info.plist", "ClearCapture.app/./Contents/Info.plist",
+                 "ClearCapture.app/Contents/../Info.plist", "ClearCapture.app//Contents/Info.plist",
+                 "/ClearCapture.app/Contents/Info.plist", "C:/ClearCapture.app/Info.plist",
+                 "ClearCapture.app\\Contents\\Info.plist", "ClearCapture.app/Contents/Info.plist\0alias"]
+        for name in names:
+            with self.subTest(name=name):
+                path = self.package_zip()
+                with warnings.catch_warnings(), zipfile.ZipFile(path, "a") as archive:
+                    warnings.simplefilter("ignore", UserWarning)
+                    self.add_member(archive, name, b"unexpected")
+                with patch.object(zipfile.ZipFile, "open", side_effect=AssertionError("payload opened before structure validation")):
+                    with self.assertRaises(ValueError):
+                        METADATA.verify_zip(path, self.app)
+
+    def test_zip_rejects_case_and_unicode_aliases_in_bundle_and_archive(self):
+        resource = self.app / "Contents/Caf\u00e9.txt"
+        resource.write_bytes(b"resource")
+        path = self.complete_zip()
+        with zipfile.ZipFile(path, "a") as archive:
+            self.add_member(archive, "ClearCapture.app/Contents/Cafe\u0301.txt", b"resource")
+        with self.assertRaisesRegex(ValueError, "colliding"):
+            METADATA.verify_zip(path, self.app)
+        resource.with_name("Cafe\u0301.txt").write_bytes(b"second resource")
+        with self.assertRaisesRegex(ValueError, "staged bundle has colliding"):
+            METADATA.verify_zip(path, self.app)
+
+    def test_zip_rejects_type_substitution_and_inconsistent_directory_records(self):
+        name = "ClearCapture.app/Contents/Info.plist"
+        replacements = [(name, stat.S_IFLNK | 0o777, b"MacOS/ClearCapture"),
+                        (name, stat.S_IFIFO | 0o644, self.info.read_bytes()),
+                        (name, stat.S_IFDIR | 0o755, b""),
+                        (name + "/", stat.S_IFREG | 0o644, b""),
+                        ("ClearCapture.app/Contents/", stat.S_IFDIR | 0o755, b"payload")]
+        for changed_name, mode, data in replacements:
+            with self.subTest(name=changed_name, mode=mode):
+                path = self.app.parent / "types.zip"
+                with zipfile.ZipFile(path, "w") as archive:
+                    archive.write(self.binary, "ClearCapture.app/Contents/MacOS/ClearCapture")
+                    self.add_member(archive, changed_name, data, mode)
+                with self.assertRaises(ValueError):
+                    METADATA.verify_zip(path, self.app)
+
+    def test_zip_checks_sizes_before_decompression_and_verifies_crc(self):
+        path = self.package_zip()
+        self.binary.write_bytes(b"changed size")
+        with patch.object(zipfile.ZipFile, "open", side_effect=AssertionError("oversized payload opened")):
+            with self.assertRaises(ValueError):
+                METADATA.verify_zip(path, self.app)
+        path = self.package_zip()
+        self.corrupt_payload(path, "ClearCapture.app/Contents/MacOS/ClearCapture")
+        with self.assertRaises(zipfile.BadZipFile):
+            METADATA.verify_zip(path, self.app)
+
+    def test_zip_rejects_encrypted_or_unsupported_entries_before_reading(self):
+        for local_field, central_field, value in ((6, 8, 1), (8, 10, 99)):
+            with self.subTest(value=value):
+                path = self.package_zip()
+                with zipfile.ZipFile(path) as archive:
+                    central = archive.start_dir
+                data = bytearray(path.read_bytes())
+                struct.pack_into("<H", data, local_field, value)
+                struct.pack_into("<H", data, central + central_field, value)
+                path.write_bytes(data)
+                with patch.object(zipfile.ZipFile, "open", side_effect=AssertionError("unsupported payload opened")):
+                    with self.assertRaises(ValueError):
+                        METADATA.verify_zip(path, self.app)
+
+    def test_zip_accepts_matching_internal_links_and_rejects_changed_targets(self):
+        link = self.app / "Contents/CurrentBinary"
+        link.symlink_to("MacOS/ClearCapture")
+        path = self.complete_zip()
+        METADATA.verify_zip(path, self.app)
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.write(self.info, "ClearCapture.app/Contents/Info.plist")
+            archive.write(self.binary, "ClearCapture.app/Contents/MacOS/ClearCapture")
+            self.add_member(archive, "ClearCapture.app/Contents/CurrentBinary", b"MacOS/OtherBinary_", stat.S_IFLNK | 0o777)
+        with self.assertRaises(ValueError):
+            METADATA.verify_zip(path, self.app)
+        link.unlink()
+        (self.app / "Contents/CurrentMacOS").symlink_to("MacOS", target_is_directory=True)
+        path = self.complete_zip()
+        METADATA.verify_zip(path, self.app)
+        with zipfile.ZipFile(path, "a") as archive:
+            self.add_member(archive, "ClearCapture.app/Contents/CurrentMacOS/injected", b"injected")
+        with self.assertRaises(ValueError):
+            METADATA.verify_zip(path, self.app)
+
+    def test_zip_rejects_escaping_dangling_and_cyclic_staged_links(self):
+        link = self.app / "Contents/Link"
+        for target in (str(self.binary), "../../../outside", "missing", "Link", "."):
+            with self.subTest(target=target):
+                link.symlink_to(target)
+                with self.assertRaises(ValueError):
+                    METADATA.verify_zip(self.package_zip(), self.app)
+                link.unlink()
+        a, b = self.app / "Contents/A", self.app / "Contents/B"
+        a.mkdir(); b.mkdir()
+        (a / "Other").symlink_to("../B", target_is_directory=True)
+        (b / "Other").symlink_to("../A", target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "cyclic directory"):
+            METADATA.verify_zip(self.package_zip(), self.app)
+
+    def test_zip_accepts_paired_inline_and_sequestered_appledouble(self):
+        layouts = [("._ClearCapture.app", "ClearCapture.app/Contents/._Info.plist"),
+                   ("__MACOSX/._ClearCapture.app", "__MACOSX/ClearCapture.app/Contents/._Info.plist")]
+        for names in layouts:
+            with self.subTest(names=names):
+                path = self.package_zip()
+                with zipfile.ZipFile(path, "a") as archive:
+                    if names[0].startswith("__MACOSX/"):
+                        for directory in ("__MACOSX/", "__MACOSX/ClearCapture.app/", "__MACOSX/ClearCapture.app/Contents/"):
+                            self.add_member(archive, directory, mode=stat.S_IFDIR | 0o755)
+                    for name in names:
+                        self.add_member(archive, name, self.appledouble())
+                METADATA.verify_zip(path, self.app)
+
+    def test_zip_rejects_unpaired_duplicate_and_unrelated_metadata(self):
+        invalid = [("__MACOSX/unrelated", self.appledouble(), stat.S_IFREG | 0o644),
+                   ("__MACOSX/ClearCapture.app/._Missing", self.appledouble(), stat.S_IFREG | 0o644),
+                   ("ClearCapture.app/Contents/._Info.plist", b"ordinary data", stat.S_IFREG | 0o644),
+                   ("ClearCapture.app/Contents/._Info.plist", b"Info.plist", stat.S_IFLNK | 0o777),
+                   ("__MACOSX/unused/", b"", stat.S_IFDIR | 0o755)]
+        for name, data, mode in invalid:
+            with self.subTest(name=name, mode=mode):
+                path = self.package_zip()
+                with zipfile.ZipFile(path, "a") as archive:
+                    self.add_member(archive, name, data, mode)
+                with self.assertRaises(ValueError):
+                    METADATA.verify_zip(path, self.app)
+        path = self.package_zip()
+        with zipfile.ZipFile(path, "a") as archive:
+            for name in ("ClearCapture.app/Contents/._Info.plist", "__MACOSX/ClearCapture.app/Contents/._Info.plist"):
+                self.add_member(archive, name, self.appledouble())
+        with self.assertRaisesRegex(ValueError, "duplicate AppleDouble"):
+            METADATA.verify_zip(path, self.app)
+
+    def test_zip_validates_appledouble_header_and_descriptor_boundaries(self):
+        base = self.appledouble(((9, bytes(32)), (2, b"resource")))
+        invalid = [b"x" * 26]
+        for offset, value in [(0, 0x00051600), (4, 0x00010000), (26, 0), (26, 1), (38, 9),
+                              (30, 25), (34, 9999), (42, 51)]:
+            changed = bytearray(base)
+            struct.pack_into(">I", changed, offset, value)
+            invalid.append(bytes(changed))
+        for value in (0, 9999):
+            changed = bytearray(base)
+            struct.pack_into(">H", changed, 24, value)
+            invalid.append(bytes(changed))
+        for index, content in enumerate(invalid):
+            with self.subTest(index=index):
+                path = self.package_zip()
+                with zipfile.ZipFile(path, "a") as archive:
+                    self.add_member(archive, "ClearCapture.app/Contents/._Info.plist", content)
+                with self.assertRaises(ValueError):
+                    METADATA.verify_zip(path, self.app)
+
+    def test_zip_checks_appledouble_crc_and_size_before_decompression(self):
+        name = "ClearCapture.app/Contents/._Info.plist"
+        path = self.package_zip()
+        with zipfile.ZipFile(path, "a") as archive:
+            self.add_member(archive, name, self.appledouble(((9, bytes(32)), (2, b"r" * 8192))))
+        self.corrupt_payload(path, name, at_end=True)
+        with self.assertRaises(zipfile.BadZipFile):
+            METADATA.verify_zip(path, self.app)
+        path = self.package_zip()
+        with zipfile.ZipFile(path, "a") as archive:
+            self.add_member(archive, name, bytes(10 * 1024 * 1024 + 1))
+        with patch.object(zipfile.ZipFile, "open", side_effect=AssertionError("oversized metadata opened")):
+            with self.assertRaisesRegex(ValueError, "AppleDouble type or size"):
+                METADATA.verify_zip(path, self.app)
+
+    def test_zip_compares_real_dot_underscore_files_as_payload(self):
+        resource = self.app / "Contents/._real"
+        resource.write_bytes(b"actual staged resource")
+        path = self.complete_zip()
+        METADATA.verify_zip(path, self.app)
+        resource.write_bytes(b"x" * resource.stat().st_size)
+        with self.assertRaises(ValueError):
+            METADATA.verify_zip(path, self.app)
+
+    def test_zip_rejects_conflicting_unicode_path_extra(self):
+        name = "ClearCapture.app/Contents/Info.plist"
+        unicode_payload = b"\x01" + struct.pack("<I", binascii.crc32(name.encode())) + b"../../outside"
+        path = self.app.parent / "unicode-extra.zip"
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.write(self.binary, "ClearCapture.app/Contents/MacOS/ClearCapture")
+            self.add_member(archive, name, self.info.read_bytes(),
+                            extra=struct.pack("<HH", 0x7075, len(unicode_payload)) + unicode_payload)
+        with self.assertRaises(ValueError):
+            METADATA.verify_zip(path, self.app)
+
+    def test_manifest_preserves_prior_receipts_when_bundle_comparison_fails(self):
+        destination = self.app.parent
+        path = self.package_zip()
+        (destination / "ClearCapture-2.4.6.dmg").write_bytes(b"dmg fixture")
+        with patch.object(METADATA, "inspect_native", return_value={"architectures": ["arm64"], "signing": "ad-hoc"}):
+            METADATA.create_manifest(self.app, destination, "release")
+            manifest = (destination / "package-manifest.json").read_bytes()
+            checksums = (destination / "SHA256SUMS.txt").read_bytes()
+            with zipfile.ZipFile(path, "a") as archive:
+                self.add_member(archive, "ClearCapture.app/Contents/unverified", b"unexpected payload")
+            with self.assertRaises(ValueError):
+                METADATA.create_manifest(self.app, destination, "release")
+        self.assertEqual((destination / "package-manifest.json").read_bytes(), manifest)
+        self.assertEqual((destination / "SHA256SUMS.txt").read_bytes(), checksums)
 
     def test_invalid_plist_root_is_reported_without_traceback(self):
         self.info.write_bytes(plistlib.dumps(["invalid root"]))
