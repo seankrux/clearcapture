@@ -53,6 +53,10 @@ public struct Annotation: Identifiable, Codable, Equatable, Sendable {
         if tool == .text { return !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         guard let first = points.first else { return false }
         if tool == .pen { return points.dropFirst().contains { $0 != first } }
+        if tool == .rectangle || tool == .redact {
+            guard let last = points.last else { return false }
+            return first.x != last.x && first.y != last.y
+        }
         return first != points.last
     }
     public var isValid: Bool {
