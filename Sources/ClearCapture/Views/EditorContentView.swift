@@ -39,8 +39,14 @@ struct EditorContentView: View {
                         .accessibilityLabel("Annotation canvas. Choose a tool, then drag to draw. Text is placed with a click.")
                 }
             } else {
-                ContentUnavailableView("Original unavailable", systemImage: "photo.badge.exclamationmark",
-                    description: Text("The library entry has been kept. Restore its original file to continue editing."))
+                VStack(spacing: 12) {
+                    ContentUnavailableView("Original unavailable", systemImage: "photo.badge.exclamationmark",
+                        description: Text("The library entry and draft have been kept. Restore its original file, then retry to continue editing."))
+                    Button("Retry Original", action: session.retryOriginal)
+                        .buttonStyle(.borderedProminent)
+                        .accessibilityIdentifier("editor.retryOriginal")
+                        .padding(.bottom, 24)
+                }
             }
             Divider()
             HStack {

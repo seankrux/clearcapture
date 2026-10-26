@@ -10,7 +10,7 @@ final class EditorSession {
     var history: EditHistory { edits.history }
     var title: String { edits.title }
     var hasUnsavedChanges: Bool { edits.hasUnsavedChanges }
-    let image: CGImage?
+    private(set) var image: CGImage?
     unowned let store: AppStore
     var tool = AnnotationTool.arrow
     var color = InkColor.red
@@ -20,10 +20,9 @@ final class EditorSession {
 
     init(record: CaptureRecord, store: AppStore) {
         edits = CaptureEditState(record: record); self.store = store
-        if let url = store.library?.sourceURL(for: record) {
-            do { image = try ImageRenderer.load(url) }
-            catch { image = nil; store.report(error) }
-        } else { image = nil }
+        image = nil
+        do { image = try loadOriginal() }
+        catch { store.report(error) }
     }
 
     func reload(_ updated: CaptureRecord) {
@@ -33,17 +32,25 @@ final class EditorSession {
     }
 
     func append(_ annotation: Annotation) {
-        guard annotation.isValid else { return }
-        edits.append(annotation); save()
+        guard annotation.canCommitGesture else { return }
+        mutate { $0.append(annotation) }
     }
-    func undo() { edits.undo(); save() }
-    func redo() { edits.redo(); save() }
-    func clear() { edits.clear(); save() }
+    func undo() { mutate { $0.undo() } }
+    func redo() { mutate { $0.redo() } }
+    func clear() { mutate { $0.clear() } }
 
     func rename(_ title: String) {
         let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty else { return }
-        edits.title = name; save()
+        mutate { $0.title = name }
+    }
+
+    private func mutate(_ change: (inout CaptureEditState) -> Void) {
+        let title = edits.title
+        let annotations = edits.history.annotations
+        change(&edits)
+        guard edits.title != title || edits.history.annotations != annotations else { return }
+        save()
     }
 
     func save() {
@@ -51,18 +58,36 @@ final class EditorSession {
         let persistence = store
         do {
             try edits.save { try persistence.update($0, expectedRevision: $1) }
-            if let latest = store.records.first(where: { $0.id == record.id }) {
-                _ = edits.reload(latest)
-            }
             saveError = nil
-        } catch { saveError = error.localizedDescription }
+            store.status = "Edits saved locally"
+        } catch {
+            saveError = error.localizedDescription
+            store.status = "Edits not saved · draft kept"
+        }
         store.retainDraftIfNeeded(self)
+    }
+
+    func retryOriginal() {
+        do {
+            image = try loadOriginal()
+            latestExport = nil
+            store.status = hasUnsavedChanges ? "Original reloaded · draft kept" : "Original reloaded"
+        } catch {
+            store.status = "Original unavailable · library entry kept"
+            store.report(error)
+        }
+    }
+
+    private func loadOriginal() throws -> CGImage {
+        guard let url = store.library?.sourceURL(for: record) else { throw CaptureError.missingCapture }
+        return try ImageRenderer.load(url)
     }
 
     func discardDraft() {
         let latest = store.records.first { $0.id == record.id } ?? record
         edits.discard(to: latest)
         saveError = nil; latestExport = nil
+        store.status = "Saved version restored"
         store.retainDraftIfNeeded(self)
     }
 
