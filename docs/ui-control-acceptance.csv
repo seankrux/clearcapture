@@ -53,6 +53,7 @@ C21,Toolbar Copy,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; n
 C22,Toolbar Export PNG,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
 C23,Drag PNG,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
 C24,Show Export,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C25,Original unavailable → Retry Original,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
 D01,Save exports to: On this Mac / Google Drive folder / Both,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
 D02,On this Mac → Choose…,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
 D03,Google Drive folder → Choose…,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability

@@ -99,7 +99,7 @@ def main():
                "isolation": {"network": "none", "rootFilesystem": "read-only", "source": "read-only",
                              "capabilities": "none", "newPrivileges": False,
                              "memoryPerContainer": "2g", "cpuLimit": 2, "pidLimit": 256},
-               "notVerified": ["AppKit/SwiftUI native type-check and UI runtime", "all 68 UI controls",
+               "notVerified": ["AppKit/SwiftUI native type-check and UI runtime", "native UI control acceptance (docs/ui-control-acceptance.csv)",
                                "Screen Recording permissions", "clipboard/drag recipients",
                                "Google Drive synchronization", "Developer ID/notarization/Gatekeeper"]}
     run_output = output / "runs" / receipt["runID"]
