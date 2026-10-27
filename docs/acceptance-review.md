@@ -1,5 +1,7 @@
 # ClearCapture acceptance and comparison
 
+This is the historical acceptance snapshot retained from the earlier implementation. Use [critical-journey-review.md](critical-journey-review.md) for the 2026-10-27 source review, current test counts and subsequent fixes. The native observations and package identities below do not establish acceptance of the later source.
+
 The portable implementation passes the isolated Linux container checks recorded below. An Apple Silicon development app/DMG also exists from an earlier macOS build. **Full native UI acceptance and Apple distribution acceptance remain incomplete.** Testing switched to containers at the owner's instruction; no personal Mac testing is authorized for the remaining work.
 
 This review follows base source `4a59e25bbae5519e80b731e99c3ccc59b23e4b1e` plus the annotation, responder, feedback, import, accessibility and verification fixes in this change. Exact tested inputs are bound by SHA-256 in the delivered container receipt. Native and container evidence have separate scopes and timestamps.
@@ -36,7 +38,7 @@ Before the container-only instruction, the full app compiled in debug and releas
 
 Earlier standalone native service harnesses passed 25 image cases and nine editor/session cases. These covered PNG/JPEG/TIFF/HEIC import, EXIF orientation, annotation pixels, opaque redaction, sensitive metadata removal, malformed/oversized input rejection, persisted edit history, failed-save draft retry/discard and missing-original failures. A later nine-case editor rerun checked the final AppStore subset. These were CLI service harnesses; they did not establish native XCTest, real clipboard recipients, permission dialogs or complete UI workflows.
 
-A library launch, generated menus and import-panel opening were observed. **None of the 68 complete control/workflow acceptance rows was signed off.** Their status remains NOT RUN in [ui-control-acceptance.csv](ui-control-acceptance.csv), meaning the complete acceptance scenario has not run. Basic observations do not pass a complete capture/import/edit/export scenario. No genuine side-by-side UI screenshot comparison was completed.
+A library launch, generated menus and import-panel opening were observed. **None of the 68 control/workflow scenarios inventoried at this snapshot was signed off.** The current [ui-control-acceptance.csv](ui-control-acceptance.csv) adds Retry Original for 69 scenarios, all still NOT RUN. Basic observations do not pass a complete capture/import/edit/export scenario. No genuine side-by-side UI screenshot comparison was completed.
 
 ## Development packages
 
