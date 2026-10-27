@@ -24,3 +24,7 @@
 .original-copy.revealed{transition:opacity .9s var(--curve)}.sidebar-title,.editor-bottom{color:#46554c}.hero-line{height:1.06em;line-height:1em}
 
 /* Made by Sean Digital — www.seanguillermo.com */
+
+.destination-options[hidden],.destination-panel[hidden]{display:none!important}.destination-panel:not([hidden])~.destination-panel:not([hidden]){margin-top:22px}
+
+@media(max-width:760px){html:not(.js) .site-header{flex-wrap:wrap;height:auto;padding-block:15px;gap:10px}html:not(.js) .site-header .desktop-nav{display:flex;width:100%;gap:20px;font-size:13px}html:not(.js) .site-header .desktop-nav a{min-height:44px}}
