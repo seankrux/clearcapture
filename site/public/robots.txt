@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: https://clearcapture.vercel.app/sitemap.xml
+Sitemap: https://seankrux-clearcapture.seanllms.workers.dev/sitemap.xml
 
 # Made by Sean Digital — www.seanguillermo.com
