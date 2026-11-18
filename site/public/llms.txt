@@ -4,11 +4,11 @@
 
 ## Product
 
-- [Features](https://clearcapture.vercel.app/#features): Area, window and main-display capture; image import; arrows, rectangles, pen, text and opaque redaction.
-- [Storage](https://clearcapture.vercel.app/#storage): Export locally, to a selected Google Drive for desktop folder, or to both. Google Drive manages synchronization. No direct Google OAuth or API uploads are implemented.
-- [macOS release](https://clearcapture.vercel.app/#download): Current installer availability, system requirements, architecture and signing details.
-- [Questions](https://clearcapture.vercel.app/#faq): Requirements, Screen Recording permission, export behavior and original preservation.
-- [Asset credits](https://clearcapture.vercel.app/credits.txt): Font and photograph provenance.
+- [Features](https://seankrux-clearcapture.seanllms.workers.dev/#features): Area, window and main-display capture; image import; arrows, rectangles, pen, text and opaque redaction.
+- [Storage](https://seankrux-clearcapture.seanllms.workers.dev/#storage): Export locally, to a selected Google Drive for desktop folder, or to both. Google Drive manages synchronization. No direct Google OAuth or API uploads are implemented.
+- [macOS release](https://seankrux-clearcapture.seanllms.workers.dev/#download): Current installer availability, system requirements, architecture and signing details.
+- [Questions](https://seankrux-clearcapture.seanllms.workers.dev/#faq): Requirements, Screen Recording permission, export behavior and original preservation.
+- [Asset credits](https://seankrux-clearcapture.seanllms.workers.dev/credits.txt): Font and photograph provenance.
 
 The interactive workspace is an original product illustration, not a screenshot of an executed macOS application. Recording, scrolling capture, OCR and global hotkeys are outside this version's features.
 

@@ -43,3 +43,7 @@ Destination explanations are static HTML. Their controls stay hidden and disable
 Motion is progressive: fine-pointer smooth scrolling, a pinnable story on wide screens and a supporting text reveal. Mobile and reduced-motion preferences retain a static reading flow. The marquee has a pause control and does not move when JavaScript is disabled.
 
 Made by Sean Digital — www.seanguillermo.com
+
+## Personal Cloudflare deployment
+
+`npm run deploy:cloudflare` builds the validated site and deploys Worker `seankrux-clearcapture` in account `7a7a08127b6d6744c838413b4473ecf1`. The Cloudflare GitHub workflow validates pull requests and deploys `main` using the repository secret `CLOUDFLARE_API_TOKEN`. Public URL: https://seankrux-clearcapture.seanllms.workers.dev. Vercel Git deployment is disabled; its project is retained.

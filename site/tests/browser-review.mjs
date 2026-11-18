@@ -170,7 +170,7 @@ await check('machine-readable product copy links current availability without du
   const response = await publication.request.get(`${baseURL}/llms.txt`);
   expect(response.ok()).toBe(true);
   const text = await response.text();
-  expect(text).toContain('https://clearcapture.vercel.app/#download');
+  expect(text).toContain('https://seankrux-clearcapture.seanllms.workers.dev/#download');
   expect(text).toContain('Current installer availability');
   expect(text).not.toMatch(/installer is in preparation|No downloadable ClearCapture|macOS \d/i);
 });

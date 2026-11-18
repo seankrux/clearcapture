@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "seankrux-clearcapture",
+  "account_id": "7a7a08127b6d6744c838413b4473ecf1",
+  "compatibility_date": "2026-11-18",
+  "workers_dev": true,
+  "assets": {
+    "directory": "dist",
+    "html_handling": "drop-trailing-slash"
+  }
+}
