@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, writeFile, rm, symlink } from 'node:fs/promises';
+import { copyFile, mkdtemp, mkdir, readFile, writeFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import { loadRelease } from '../scripts/release.mjs';
 
 const fixture = Buffer.alloc(1024);
@@ -12,11 +13,12 @@ fixture.write('koly', fixture.length - 512);
 const preparing = { status: 'preparing', version: '0.1.0', minimumMacOS: '14', download: null, bytes: null, sha256: null, architecture: null, signing: null };
 const available = { ...preparing, status: 'available', download: '/downloads/ClearCapture-0.1.0.dmg', bytes: fixture.length, sha256: createHash('sha256').update(fixture).digest('hex'), architecture: 'Synthetic fixture only', signing: 'Synthetic fixture, no Apple trust claim' };
 
-async function withRelease(release, operation, { bytes = fixture, link = false } = {}) {
+async function withRelease(release, operation, { bytes = release?.status === 'available' ? fixture : null, link = false } = {}) {
   const root = await mkdtemp(join(tmpdir(), 'clearcapture-release-test-'));
   try {
     await mkdir(join(root, 'public/downloads'), { recursive: true });
-    const manifest = join(root, 'release.json');
+    await mkdir(join(root, 'src'));
+    const manifest = join(root, 'src/release.json');
     const asset = join(root, 'public/downloads/ClearCapture-0.1.0.dmg');
     await writeFile(manifest, JSON.stringify(release));
     if (bytes) {
@@ -31,7 +33,34 @@ async function rejects(release, message, options) {
 }
 
 test('preparing release accepts complete common metadata and no asset claims', async () => {
-  await withRelease(preparing, async (paths) => assert.deepEqual(await loadRelease(paths), preparing));
+  await withRelease(preparing, async (paths) => {
+    const downloads = join(paths.publicDirectory, 'downloads');
+    assert.deepEqual(await loadRelease(paths), preparing);
+    await rm(downloads, { recursive: true });
+    assert.deepEqual(await loadRelease(paths), preparing);
+  });
+});
+test('preparing release rejects a staged DMG and keeps its bytes', async () => {
+  await withRelease(preparing, async (paths) => {
+    await assert.rejects(loadRelease(paths), /preparing.*ClearCapture-0\.1\.0\.dmg/i);
+    assert.deepEqual(await readFile(paths.asset), fixture);
+  }, { bytes: fixture });
+});
+test('preparing release rejects nested DMGs regardless of filename case', async () => {
+  await withRelease(preparing, async (paths) => {
+    const nested = join(paths.publicDirectory, 'downloads', 'previous');
+    await mkdir(nested);
+    await writeFile(join(nested, 'ClearCapture-0.0.9.DMG'), fixture);
+    await assert.rejects(loadRelease(paths), /preparing.*previous[/\\]ClearCapture-0\.0\.9\.DMG/i);
+  });
+});
+test('preparing release propagates downloads directory errors other than absence', async () => {
+  await withRelease(preparing, async (paths) => {
+    const downloads = join(paths.publicDirectory, 'downloads');
+    await rm(downloads, { recursive: true });
+    await writeFile(downloads, 'not a directory');
+    await assert.rejects(loadRelease(paths), { code: 'ENOTDIR' });
+  });
 });
 test('available synthetic fixture passes byte, UDIF marker and hash checks', async () => {
   await withRelease(available, async (paths) => assert.deepEqual(await loadRelease(paths), available));
@@ -106,30 +135,56 @@ test('installer SHA-256 is exact lowercase hex and matches the bytes', async () 
   await rejects({ ...available, sha256: 'a'.repeat(64) }, /hash mismatch/);
 });
 test('rejects a non-UDIF payload', async () => rejects(available, /not a UDIF/, { bytes: Buffer.alloc(fixture.length) }));
+
+async function copyValidator(root) {
+  await mkdir(join(root, 'scripts'));
+  await copyFile(new URL('../scripts/release.mjs', import.meta.url), join(root, 'scripts/release.mjs'));
+}
+
+async function runReleaseCLI(root) {
+  await copyValidator(root);
+  const validator = join(root, 'scripts/validate-release.mjs');
+  await copyFile(new URL('../scripts/validate-release.mjs', import.meta.url), validator);
+  return spawnSync(process.execPath, [validator], { encoding: 'utf8' });
+}
+
+async function runViteBuild(root) {
+  await copyValidator(root);
+  await writeFile(join(root, 'package.json'), '{"type":"module"}');
+  await copyFile(new URL('../vite.config.js', import.meta.url), join(root, 'vite.config.js'));
+  const slots = ['action', 'meta', 'requirements', 'faq', 'download'];
+  await writeFile(join(root, 'index.html'), slots.map((slot) => `<!-- release-${slot} -->`).join('\n'));
+  const modules = fileURLToPath(new URL('../node_modules', import.meta.url));
+  await symlink(modules, join(root, 'node_modules'));
+  return spawnSync(process.execPath, [join(modules, 'vite/bin/vite.js'), 'build'], { cwd: root, encoding: 'utf8' });
+}
+
 test('CLI imports the same validator and rejects malformed metadata', async () => {
-  await withRelease({ ...available, version: undefined }, async ({ root, manifest }) => {
-    await mkdir(join(root, 'scripts'));
-    await mkdir(join(root, 'src'));
-    for (const file of ['release.mjs', 'validate-release.mjs']) {
-      await writeFile(join(root, 'scripts', file), await readFile(new URL(`../scripts/${file}`, import.meta.url)));
-    }
-    await writeFile(join(root, 'src/release.json'), await readFile(manifest));
-    const result = spawnSync(process.execPath, [join(root, 'scripts/validate-release.mjs')], { encoding: 'utf8' });
+  await withRelease({ ...available, version: undefined }, async ({ root }) => {
+    const result = await runReleaseCLI(root);
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /Invalid release version/);
   });
 });
+test('CLI rejects a staged preparing installer', async () => {
+  await withRelease(preparing, async ({ root }) => {
+    const result = await runReleaseCLI(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /preparing.*ClearCapture-0\.1\.0\.dmg/i);
+  }, { bytes: fixture });
+});
 test('direct Vite build cannot bypass release validation', async () => {
-  await withRelease({ ...available, minimumMacOS: undefined }, async ({ root, manifest }) => {
-    await mkdir(join(root, 'scripts'));
-    await mkdir(join(root, 'src'));
-    await writeFile(join(root, 'package.json'), '{"type":"module"}');
-    await writeFile(join(root, 'vite.config.js'), await readFile(new URL('../vite.config.js', import.meta.url)));
-    await writeFile(join(root, 'scripts/release.mjs'), await readFile(new URL('../scripts/release.mjs', import.meta.url)));
-    await writeFile(join(root, 'src/release.json'), await readFile(manifest));
-    await symlink(new URL('../node_modules', import.meta.url).pathname, join(root, 'node_modules'));
-    const result = spawnSync(process.execPath, [new URL('../node_modules/vite/bin/vite.js', import.meta.url).pathname, 'build'], { cwd: root, encoding: 'utf8' });
+  await withRelease({ ...available, minimumMacOS: undefined }, async ({ root }) => {
+    const result = await runViteBuild(root);
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /Invalid minimum macOS version/);
   });
+});
+test('direct Vite build rejects a staged preparing installer before copying', async () => {
+  await withRelease(preparing, async ({ root }) => {
+    const result = await runViteBuild(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /preparing.*ClearCapture-0\.1\.0\.dmg/i);
+    await assert.rejects(readFile(join(root, 'dist', available.download)), { code: 'ENOENT' });
+  }, { bytes: fixture });
 });
