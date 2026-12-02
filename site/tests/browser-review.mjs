@@ -117,9 +117,9 @@ for (const width of [360, 390, 768, 1440, 1920]) {
       await expect(page.locator('.capture-sheet')).toHaveAttribute('data-annotation', 'redact');
     });
   }
-  await check(`${width}: marquee can be paused`, async () => {
-    await page.getByRole('button', { name: 'Pause moving feature text', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Resume moving feature text', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await check(`${width}: reduced motion uses a static marquee`, async () => {
+    await expect(page.locator('.marquee-track')).toHaveCSS('animation-name', 'none');
+    await expect(page.locator('.marquee-pause')).toBeHidden();
   });
   await page.locator('[data-tool="arrow"]').click();
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -186,6 +186,21 @@ await publication.close();
 const animated = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'no-preference' });
 await animated.goto(baseURL, { waitUntil: 'networkidle' });
 await animated.evaluate(() => document.fonts.ready);
+await check('Desktop motion: the marquee control pauses and resumes the track', async () => {
+  const control = animated.locator('.marquee-pause');
+  const track = animated.locator('.marquee-track');
+  await expect(control).toBeVisible();
+  await control.click();
+  await animated.mouse.move(0, 0);
+  await control.evaluate((button) => button.blur());
+  await expect(control).toHaveAttribute('aria-pressed', 'true');
+  await expect(track).toHaveCSS('animation-play-state', 'paused');
+  await control.click();
+  await animated.mouse.move(0, 0);
+  await control.evaluate((button) => button.blur());
+  await expect(control).toHaveAttribute('aria-pressed', 'false');
+  await expect(track).toHaveCSS('animation-play-state', 'running');
+});
 await check('Desktop motion: original story pins during its gallery', async () => {
   await animated.evaluate(() => { const element = document.querySelector('.originals'); const top = element.getBoundingClientRect().top + scrollY; window.scrollTo(0, (top - 110 + top + element.offsetHeight - innerHeight + 80) / 2); });
   await expect(animated.locator('.original-copy')).toHaveCSS('position', 'fixed');
@@ -206,6 +221,7 @@ await check('Reduced motion: pinning and animated text are reverted', async () =
   }));
   motionSnapshots.push({ phase: 'before preference change', ...await snapshot() });
   await animated.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(animated.locator('.marquee-pause')).toBeHidden();
   await expect.poll(async () => {
     const { time, ...state } = await snapshot();
     motionSnapshots.push({ phase: 'waiting for teardown', time, ...state });
