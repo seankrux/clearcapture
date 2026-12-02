@@ -103,6 +103,25 @@ for (const width of [360, 390, 768, 1440, 1920]) {
       await expect(page.locator('#mobile-nav')).toBeHidden();
       await expect(page.getByRole('button', { name: 'Open navigation', exact: true })).toBeFocused();
     });
+    await check(`${width}: mobile menu closes when Tab leaves the header`, async () => {
+      const toggle = page.locator('.menu-toggle');
+      const nav = page.locator('#mobile-nav');
+      const links = nav.getByRole('link');
+      await toggle.press('Enter');
+      try {
+        await links.first().focus();
+        await page.keyboard.press('Tab');
+        await expect(links.nth(1)).toBeFocused();
+        await expect(nav).toBeVisible();
+        await links.last().focus();
+        await page.keyboard.press('Tab');
+        await expect(page.locator('.hero-action a')).toBeFocused();
+        expect(await nav.isVisible()).toBe(false);
+        expect(await toggle.getAttribute('aria-expanded')).toBe('false');
+      } finally {
+        if (await nav.isVisible()) await page.keyboard.press('Escape');
+      }
+    });
     await check(`${width}: mobile download navigation works`, async () => {
       await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
       await page.locator('#mobile-nav').getByRole('link', { name: 'macOS download', exact: true }).click();
