@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import shutil
 import stat
 import struct
 import subprocess
@@ -137,6 +138,42 @@ class PackagingContractTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 METADATA.create_manifest(self.app, destination, "release")
             self.assertFalse((destination / "SHA256SUMS.txt").exists())
+
+    @unittest.skipUnless(shutil.which("git"), "Git is required for source provenance fixtures")
+    def test_package_provenance_reports_untracked_sources_when_git_hides_them(self):
+        repository = self.root / "checkout"
+        repository.mkdir()
+
+        def git(*args):
+            return subprocess.run(["git", *args], cwd=repository, check=True,
+                                  text=True, capture_output=True).stdout.strip()
+
+        git("init", "--quiet")
+        git("config", "status.showUntrackedFiles", "no")
+        (repository / ".gitignore").write_text("dist/\n")
+        tracked = repository / "Tracked.swift"
+        tracked.write_text("let tracked = 1\n")
+        git("add", ".gitignore", "Tracked.swift")
+        git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.test",
+            "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null",
+            "commit", "-qm", "Initial checkout")
+        revision = git("rev-parse", "HEAD")
+
+        ignored = repository / "dist"
+        ignored.mkdir()
+        (ignored / "package-manifest.json").write_text("{}")
+        self.assertEqual(METADATA.source_metadata(repository),
+                         {"sourceCommit": revision, "sourceDirty": False, "sourceStatus": "clean"})
+
+        dirty = {"sourceCommit": revision, "sourceDirty": True, "sourceStatus": "dirty"}
+        tracked.write_text("let tracked = 2\n")
+        self.assertEqual(METADATA.source_metadata(repository), dirty)
+        tracked.write_text("let tracked = 1\n")
+
+        sources = repository / "Sources"
+        sources.mkdir()
+        (sources / "Extra.swift").write_text("let untracked = 1\n")
+        self.assertEqual(METADATA.source_metadata(repository), dirty)
 
     def test_missing_git_keeps_source_unverified_and_still_checks_packages(self):
         destination = self.app.parent

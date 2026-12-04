@@ -307,8 +307,8 @@ def source_metadata(directory):
     try:
         revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=directory,
                                   text=True, capture_output=True)
-        changes = subprocess.run(["git", "status", "--porcelain"], cwd=directory,
-                                 text=True, capture_output=True)
+        changes = subprocess.run(["git", "status", "--porcelain", "--untracked-files=normal"],
+                                 cwd=directory, text=True, capture_output=True)
     except FileNotFoundError:
         return {"sourceCommit": None, "sourceDirty": True, "sourceStatus": "git-unavailable"}
     verified = revision.returncode == 0 and changes.returncode == 0
