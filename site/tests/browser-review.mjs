@@ -64,7 +64,20 @@ for (const width of [360, 390, 768, 1440, 1920]) {
     await page.getByRole('button', { name: 'On this Mac', exact: true }).focus();
     await page.keyboard.press('Space');
     await expect(page.locator('.destination-panel:not([hidden]) p')).toContainText('local ClearCapture library');
-    await page.getByRole('button', { name: 'Google Drive folder', exact: true }).click();
+    const drive = page.getByRole('button', { name: 'Google Drive folder', exact: true });
+    const both = page.getByRole('button', { name: 'The best of both', exact: true });
+    const local = page.getByRole('button', { name: 'On this Mac', exact: true });
+    await drive.click();
+    await drive.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(both).toBeFocused();
+    await expect(page.locator('#destination-both')).toBeVisible();
+    await page.keyboard.press('ArrowRight');
+    await expect(local).toBeFocused();
+    await page.keyboard.press('End');
+    await expect(both).toBeFocused();
+    await page.keyboard.press('Home');
+    await expect(local).toBeFocused();
     await expect(page.locator('[data-destination][aria-pressed=true]')).toHaveCount(1);
   });
   await check(`${width}: FAQ works by keyboard`, async () => {
