@@ -16,7 +16,8 @@ export async function loadRelease({
   manifest = fileURLToPath(new URL('../src/release.json', import.meta.url)),
   publicDirectory = fileURLToPath(new URL('../public', import.meta.url)),
 } = {}) {
-  const release = JSON.parse(await readFile(manifest, 'utf8'));
+  const text = await readFile(manifest, 'utf8');
+  const release = JSON.parse(text.replace(/^\uFEFF/, ''));
   if (!release || Array.isArray(release) || typeof release !== 'object'
       || !['preparing', 'available'].includes(release.status)) throw new Error('Invalid release status');
   if (typeof release.version !== 'string' || !versionPattern.test(release.version)) throw new Error('Invalid release version');
