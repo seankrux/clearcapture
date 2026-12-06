@@ -34,7 +34,12 @@ export async function loadRelease({
   const root = await realpath(publicDirectory);
   const file = resolve(root, `.${release.download}`);
   if (!file.startsWith(`${root}${sep}`)) throw new Error('Installer path escapes public assets');
-  const info = await lstat(file);
+  const info = await lstat(file).catch((error) => {
+    if (error.code === 'ENOENT') {
+      error.message = `Missing release installer ${release.download}`;
+    }
+    throw error;
+  });
   if (!info.isFile() || info.isSymbolicLink() || await realpath(file) !== file) throw new Error('Installer must be a regular file without symbolic links');
   if (info.size !== release.bytes) throw new Error('Installer size mismatch');
   const handle = await open(file, 'r');
