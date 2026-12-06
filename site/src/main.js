@@ -19,7 +19,13 @@ function syncMotion() {
 syncMotion();
 reducedMotion.addEventListener('change', syncMotion);
 finePointer.addEventListener('change', syncMotion);
-window.addEventListener('pagehide', () => lenis?.destroy(), { once: true });
+window.addEventListener('pagehide', () => {
+  lenis?.destroy();
+  lenis = undefined;
+});
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) syncMotion();
+});
 
 const sheet = document.querySelector('.capture-sheet');
 const annotationStatus = document.querySelector('#annotation-status');
