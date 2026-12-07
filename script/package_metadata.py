@@ -332,6 +332,13 @@ def create_manifest(app, destination, configuration):
             raise ValueError("Missing or invalid package: " + name)
         if suffix.endswith(".zip"):
             verify_zip(path, app)
+        else:
+            with path.open("rb") as handle:
+                if handle.seek(0, os.SEEK_END) < 512:
+                    raise ValueError("Package is not a UDIF disk image: " + name)
+                handle.seek(-512, os.SEEK_END)
+                if handle.read(4) != b"koly":
+                    raise ValueError("Package is not a UDIF disk image: " + name)
         assets.append({"filename": name, "bytes": path.stat().st_size, "sha256": sha256(path)})
     metadata["assets"] = assets
     manifest = json.dumps(metadata, indent=2, sort_keys=True).encode() + b"\n"

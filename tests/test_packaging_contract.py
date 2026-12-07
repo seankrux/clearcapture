@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("package_metadata", ROOT / "script/package_metadata.py")
 METADATA = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(METADATA)
+SYNTHETIC_DMG = b"dmg fixture" + b"koly" + bytes(508)
 
 
 class PackagingContractTests(unittest.TestCase):
@@ -109,7 +110,7 @@ class PackagingContractTests(unittest.TestCase):
     def test_manifest_binds_actual_artifact_bytes_and_build_metadata(self):
         destination = self.app.parent
         archive = self.package_zip()
-        assets = {archive.name: archive.read_bytes(), "ClearCapture-2.4.6.dmg": b"dmg fixture"}
+        assets = {archive.name: archive.read_bytes(), "ClearCapture-2.4.6.dmg": SYNTHETIC_DMG}
         (destination / "ClearCapture-2.4.6.dmg").write_bytes(assets["ClearCapture-2.4.6.dmg"])
         with patch.object(METADATA, "inspect_native", return_value={"architectures": ["arm64"],
                           "signing": "ad-hoc", "notarization": "not_checked"}):
@@ -125,6 +126,21 @@ class PackagingContractTests(unittest.TestCase):
         for line in (destination / "SHA256SUMS.txt").read_text().splitlines():
             digest, name = line.split("  ")
             self.assertEqual(digest, hashlib.sha256((destination / name).read_bytes()).hexdigest())
+
+    def test_manifest_rejects_invalid_disk_image_before_updating_receipts(self):
+        destination = self.app.parent
+        self.package_zip()
+        (destination / "package-manifest.json").write_bytes(b"previous manifest")
+        (destination / "SHA256SUMS.txt").write_bytes(b"previous checksums")
+        disk_image = destination / "ClearCapture-2.4.6.dmg"
+        with patch.object(METADATA, "inspect_native", return_value={}):
+            for data in (b"short file", b"fake image" + bytes(512)):
+                with self.subTest(size=len(data)):
+                    disk_image.write_bytes(data)
+                    with self.assertRaisesRegex(ValueError, "not a UDIF disk image"):
+                        METADATA.create_manifest(self.app, destination, "release")
+        self.assertEqual((destination / "package-manifest.json").read_bytes(), b"previous manifest")
+        self.assertEqual((destination / "SHA256SUMS.txt").read_bytes(), b"previous checksums")
 
     def test_missing_or_symlinked_artifact_does_not_publish_receipt(self):
         destination = self.app.parent
@@ -142,7 +158,7 @@ class PackagingContractTests(unittest.TestCase):
         destination = self.app.parent
         self.package_zip()
         disk_image = destination / "ClearCapture-2.4.6.dmg"
-        disk_image.write_bytes(b"dmg fixture")
+        disk_image.write_bytes(SYNTHETIC_DMG)
         with patch.object(METADATA, "inspect_native", return_value={"architectures": ["arm64"], "signing": "ad-hoc"}), \
              patch.object(METADATA.subprocess, "run", side_effect=FileNotFoundError("git")):
             result = METADATA.create_manifest(self.app, destination, "release")
@@ -423,7 +439,7 @@ class PackagingContractTests(unittest.TestCase):
     def test_manifest_preserves_prior_receipts_when_bundle_comparison_fails(self):
         destination = self.app.parent
         path = self.package_zip()
-        (destination / "ClearCapture-2.4.6.dmg").write_bytes(b"dmg fixture")
+        (destination / "ClearCapture-2.4.6.dmg").write_bytes(SYNTHETIC_DMG)
         with patch.object(METADATA, "inspect_native", return_value={"architectures": ["arm64"], "signing": "ad-hoc"}):
             METADATA.create_manifest(self.app, destination, "release")
             manifest = (destination / "package-manifest.json").read_bytes()
