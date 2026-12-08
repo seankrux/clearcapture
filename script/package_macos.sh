@@ -5,7 +5,7 @@
 #   CLEARCAPTURE_SIGNING_IDENTITY  "Developer ID Application: …" identity in the keychain.
 #                                  Without it the app is ad hoc signed (development only).
 #   CLEARCAPTURE_NOTARY_PROFILE    notarytool keychain profile (xcrun notarytool store-credentials).
-#                                  Requires a signing identity; notarizes and staples the DMG.
+#                                  Requires a signing identity; notarizes and staples the app and DMG.
 #   CLEARCAPTURE_UNIVERSAL         Defaults to 1. Set 0 to build only the host architecture.
 set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -23,16 +23,27 @@ APP="$ROOT_DIR/dist/ClearCapture.app"
 VERSION="$(python3 "$ROOT_DIR/script/package_metadata.py" version --plist "$APP/Contents/Info.plist")"
 ZIP="$ROOT_DIR/dist/ClearCapture-$VERSION-macos.zip"
 DMG="$ROOT_DIR/dist/ClearCapture-$VERSION.dmg"
-rm -f "$ZIP" "$DMG" "$ROOT_DIR/dist/SHA256SUMS.txt" "$ROOT_DIR/dist/package-manifest.json"
+NOTARY_ZIP="$ROOT_DIR/dist/.ClearCapture-$VERSION-notarization.zip"
+DMG_STAGE=""
+trap 'if [[ -n "$DMG_STAGE" ]]; then rm -rf "$DMG_STAGE"; fi; rm -f "$NOTARY_ZIP"' EXIT
+rm -f "$ZIP" "$DMG" "$NOTARY_ZIP" "$ROOT_DIR/dist/SHA256SUMS.txt" "$ROOT_DIR/dist/package-manifest.json"
 
 if [[ -n "$IDENTITY" ]]; then
   codesign --force --options runtime --timestamp --sign "$IDENTITY" "$APP"
 fi
 codesign --verify --strict --verbose=2 "$APP"
+
+if [[ -n "$NOTARY_PROFILE" ]]; then
+  # Notarize the payload first so the distributable ZIP contains a stapled app.
+  ditto -c -k --keepParent "$APP" "$NOTARY_ZIP"
+  xcrun notarytool submit "$NOTARY_ZIP" --keychain-profile "$NOTARY_PROFILE" --wait
+  xcrun stapler staple "$APP"
+  xcrun stapler validate "$APP"
+  rm -f "$NOTARY_ZIP"
+fi
 ditto -c -k --keepParent "$APP" "$ZIP"
 
 DMG_STAGE="$(mktemp -d "$ROOT_DIR/dist/dmg.XXXXXX")"
-trap 'rm -rf "$DMG_STAGE"' EXIT
 ditto "$APP" "$DMG_STAGE/ClearCapture.app"
 ln -s /Applications "$DMG_STAGE/Applications"
 hdiutil create -volname ClearCapture -srcfolder "$DMG_STAGE" -ov -format UDZO "$DMG"
@@ -40,6 +51,7 @@ if [[ -n "$IDENTITY" ]]; then
   codesign --timestamp --sign "$IDENTITY" "$DMG"
 fi
 if [[ -n "$NOTARY_PROFILE" ]]; then
+  # The container is a separate distribution artifact, so notarize and staple it too.
   xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait
   xcrun stapler staple "$DMG"
   xcrun stapler validate "$DMG"

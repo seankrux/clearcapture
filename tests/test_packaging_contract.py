@@ -524,6 +524,17 @@ class PackagingContractTests(unittest.TestCase):
         self.assertEqual(arguments.read_text().splitlines(),
                          ["build", "--sdk", str(sdk), "--configuration", "release", "--product", "ClearCapture"])
 
+    def test_notarized_zip_is_created_after_stapling_the_app(self):
+        script = (ROOT / "script/package_macos.sh").read_text()
+        payload_submission = script.index('xcrun notarytool submit "$NOTARY_ZIP"')
+        app_staple = script.index('xcrun stapler staple "$APP"')
+        release_zip = script.index('ditto -c -k --keepParent "$APP" "$ZIP"', app_staple)
+        dmg_submission = script.index('xcrun notarytool submit "$DMG"')
+        self.assertLess(payload_submission, app_staple)
+        self.assertLess(app_staple, release_zip)
+        self.assertLess(release_zip, dmg_submission)
+        self.assertEqual(script.count("xcrun notarytool submit"), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
