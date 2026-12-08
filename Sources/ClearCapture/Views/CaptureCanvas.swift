@@ -77,6 +77,7 @@ final class AnnotationView: NSView, NSMenuItemValidation {
         guard imageSize.width > 0, imageSize.height > 0, let context = NSGraphicsContext.current?.cgContext,
               bounds.width > 0, bounds.height > 0 else { return }
         context.saveGState()
+        context.clip(to: bounds)
         context.scaleBy(x: bounds.width / imageSize.width, y: bounds.height / imageSize.height)
         ImageRenderer.drawAnnotations(annotations + (draft.map { [$0] } ?? []),
                                       width: imageSize.width, height: imageSize.height, in: context)
