@@ -443,6 +443,15 @@ class PackagingContractTests(unittest.TestCase):
         self.assertIn("Package validation failed", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
 
+    def test_malformed_xml_plist_is_reported_without_traceback(self):
+        self.info.write_bytes(self.info.read_bytes().rsplit(b"</plist>", 1)[0])
+        result = subprocess.run(["python3", str(ROOT / "script/package_metadata.py"),
+                                 "version", "--plist", str(self.info)], text=True, capture_output=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, "")
+        self.assertTrue(result.stderr.startswith("Package validation failed: "), result.stderr)
+        self.assertEqual(len(result.stderr.splitlines()), 1, result.stderr)
+
     def test_native_inspection_validates_architecture_and_observed_signing(self):
         self.binary.chmod(0o755)
         with patch.object(METADATA.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "i386\n", "")):

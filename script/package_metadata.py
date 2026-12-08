@@ -13,6 +13,7 @@ import struct
 import subprocess
 import tempfile
 import unicodedata
+from xml.parsers.expat import ExpatError
 import zipfile
 
 
@@ -357,7 +358,8 @@ def main():
             print(read_metadata(args.plist)["version"])
         else:
             print(json.dumps(create_manifest(args.app, args.dist, args.configuration), indent=2))
-    except (OSError, ValueError, plistlib.InvalidFileException, zipfile.BadZipFile, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, plistlib.InvalidFileException, ExpatError, zipfile.BadZipFile,
+            subprocess.CalledProcessError) as error:
         parser.exit(1, "Package validation failed: " + str(error) + "\n")
 
 
