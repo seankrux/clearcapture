@@ -1,10 +1,13 @@
 import { chromium, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 
-const baseURL = process.env.REVIEW_BASE_URL || 'http://127.0.0.1:4178';
+const baseURL = (process.env.REVIEW_BASE_URL || 'http://127.0.0.1:4178').replace(/\/$/, '');
 const output = resolve(process.env.REVIEW_OUTPUT || './review-evidence');
+const release = JSON.parse(await readFile(process.env.REVIEW_RELEASE_MANIFEST || new URL('../src/release.json', import.meta.url), 'utf8'));
+if (!['preparing', 'available'].includes(release.status)) throw new Error('Explicit expected release state is required');
 await mkdir(output, { recursive: true });
 const launch = { headless: true };
 if (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE) launch.executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
@@ -12,6 +15,7 @@ if (process.env.PLAYWRIGHT_NO_SANDBOX === '1') launch.args = ['--no-sandbox'];
 const browser = await chromium.launch(launch);
 const checks = [];
 const metrics = [];
+const motionSnapshots = [];
 async function check(name, operation) {
   try { await operation(); checks.push({ name, passed: true }); }
   catch (error) { checks.push({ name, passed: false, error: error.message }); }
@@ -54,10 +58,12 @@ for (const width of [360, 390, 768, 1440, 1920]) {
     await expect(page.locator('[data-tool][aria-pressed=true]')).toHaveCount(1);
   });
   await check(`${width}: storage selector changes its explanation`, async () => {
-    await page.getByRole('button', { name: 'The best of both', exact: true }).click();
-    await expect(page.locator('#destination-copy')).toContainText('Each local save is checked separately');
-    await page.getByRole('button', { name: 'On this Mac', exact: true }).click();
-    await expect(page.locator('#destination-copy')).toContainText('local ClearCapture library');
+    await page.getByRole('button', { name: 'The best of both', exact: true }).focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.destination-panel:not([hidden]) p')).toContainText('Each local save is checked separately');
+    await page.getByRole('button', { name: 'On this Mac', exact: true }).focus();
+    await page.keyboard.press('Space');
+    await expect(page.locator('.destination-panel:not([hidden]) p')).toContainText('local ClearCapture library');
     await page.getByRole('button', { name: 'Google Drive folder', exact: true }).click();
     await expect(page.locator('[data-destination][aria-pressed=true]')).toHaveCount(1);
   });
@@ -69,8 +75,24 @@ for (const width of [360, 390, 768, 1440, 1920]) {
     await page.keyboard.press('Enter');
   });
   await check(`${width}: release state has no false installer link`, async () => {
-    await expect(page.locator('.release-preparing')).toBeVisible();
-    await expect(page.locator('a[href$=".dmg"]')).toHaveCount(0);
+    await expect(page.locator('.hero-release')).toContainText(`macOS ${release.minimumMacOS}+`);
+    if (release.status === 'available') {
+      await expect(page.locator('.release-preparing')).toHaveCount(0);
+      const download = page.locator('a[href$=".dmg"]');
+      await expect(download).toHaveCount(1);
+      await expect(download).toHaveAttribute('href', release.download);
+      await expect(download).toHaveAttribute('download', '');
+      await expect(download).toContainText(`ClearCapture ${release.version}.dmg`);
+      await page.locator('.checksum summary').click();
+      await expect(page.locator('.checksum code')).toHaveText(release.sha256);
+      await expect(page.locator('#release-faq')).toContainText(`ClearCapture ${release.version} is available`);
+      await expect(page.locator('.download-copy .release-note')).toContainText(release.signing);
+    } else {
+      await expect(page.locator('.release-preparing')).toBeVisible();
+      await expect(page.locator('a[href$=".dmg"]')).toHaveCount(0);
+      await expect(page.locator('#release-faq')).toContainText('installer is being prepared');
+    }
+    expect(await page.content()).not.toMatch(/(?:macOS |ClearCapture )undefined/);
     expect(await page.content()).not.toContain('CleanShot-X-5.0.1');
   });
   if (width <= 760) {
@@ -112,17 +134,54 @@ for (const width of [360, 390, 768, 1440, 1920]) {
   await context.close();
 }
 
-const plain = await browser.newPage({ viewport: { width: 390, height: 1000 }, javaScriptEnabled: false });
-await plain.goto(baseURL, { waitUntil: 'networkidle' });
-await check('JavaScript disabled: content, navigation and FAQ remain usable', async () => {
-  await expect(plain.locator('h1')).toBeVisible();
-  await expect(plain.getByRole('link', { name: 'The good stuff', exact: true })).toBeVisible();
-  await plain.locator('.faq-list summary').first().click();
-  await expect(plain.locator('.faq-list details').first().locator('p')).toBeVisible();
-  expect(await plain.locator('.marquee-track').evaluate((element) => getComputedStyle(element).animationName)).toBe('none');
-  expect(await plain.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+for (const width of [390, 1440]) {
+  for (const fallback of ['JavaScript disabled', 'module blocked', 'invalid destination target']) {
+    const context = await browser.newContext({ viewport: { width, height: 1000 }, javaScriptEnabled: fallback !== 'JavaScript disabled', reducedMotion: 'reduce' });
+    const plain = await context.newPage();
+    if (fallback === 'module blocked') await plain.route('**/*.js', (route) => route.abort());
+    if (fallback === 'invalid destination target') await plain.route(`${baseURL}/`, async (route) => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace('id="destination-both"', 'id="destination-unavailable"');
+      await route.fulfill({ response, body });
+    });
+    await plain.goto(baseURL, { waitUntil: 'networkidle' });
+    await check(`${width}: ${fallback} retains static storage explanations without dead choices`, async () => {
+      await expect(plain.locator('.destination-options')).toBeHidden();
+      await expect(plain.locator('[data-destination]:enabled')).toHaveCount(0);
+      for (const key of ['local', 'drive', 'both']) await expect(plain.locator(`[data-destination-panel="${key}"]`)).toBeVisible();
+      await expect(plain.locator('[data-destination-panel="local"]')).toContainText('local ClearCapture library');
+      await expect(plain.locator('[data-destination-panel="drive"]')).toContainText('Google Drive handles synchronization');
+      await expect(plain.locator('[data-destination-panel="both"]')).toContainText('Each local save is checked separately');
+      expect(await plain.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+    });
+    if (fallback !== 'invalid destination target') await check(`${width}: ${fallback} retains content, navigation and native FAQ`, async () => {
+      await expect(plain.locator('h1')).toBeVisible();
+      await expect(plain.getByRole('link', { name: 'The good stuff', exact: true })).toBeVisible();
+      await plain.locator('.faq-list summary').first().click();
+      await expect(plain.locator('.faq-list details').first().locator('p')).toBeVisible();
+      expect(await plain.locator('.marquee-track').evaluate((element) => getComputedStyle(element).animationName)).toBe('none');
+    });
+    await plain.locator('.storage-card').screenshot({ path: `${output}/storage-${fallback.replaceAll(' ', '-')}-${width}.png` });
+    await context.close();
+  }
+}
+const publication = await browser.newContext();
+await check('machine-readable product copy links current availability without duplicated release state', async () => {
+  const response = await publication.request.get(`${baseURL}/llms.txt`);
+  expect(response.ok()).toBe(true);
+  const text = await response.text();
+  expect(text).toContain('https://seankrux-clearcapture.seanllms.workers.dev/#download');
+  expect(text).toContain('Current installer availability');
+  expect(text).not.toMatch(/installer is in preparation|No downloadable ClearCapture|macOS \d/i);
 });
-await plain.close();
+if (release.status === 'available') await check('available installer HTTP bytes match the explicit fixture manifest', async () => {
+  const response = await publication.request.get(new URL(release.download, baseURL).href);
+  expect(response.status()).toBe(200);
+  const bytes = await response.body();
+  expect(bytes.length).toBe(release.bytes);
+  expect(createHash('sha256').update(bytes).digest('hex')).toBe(release.sha256);
+});
+await publication.close();
 
 const animated = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'no-preference' });
 await animated.goto(baseURL, { waitUntil: 'networkidle' });
@@ -135,16 +194,31 @@ await check('Desktop motion: original story pins during its gallery', async () =
   await animated.screenshot({ path: `${output}/motion-pinned.png` });
 });
 await check('Reduced motion: pinning and animated text are reverted', async () => {
+  const snapshot = () => animated.evaluate(() => ({
+    time: performance.now(),
+    reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    wideMotion: matchMedia('(min-width: 1101px) and (prefers-reduced-motion: no-preference)').matches,
+    position: getComputedStyle(document.querySelector('.original-copy')).position,
+    inline: document.querySelector('.original-copy').getAttribute('style') || '',
+    pinSpacers: document.querySelectorAll('.pin-spacer').length,
+    scrubOpacity: getComputedStyle(document.querySelector('.scrub-word')).opacity,
+    marqueeAnimation: getComputedStyle(document.querySelector('.marquee-track')).animationName,
+  }));
+  motionSnapshots.push({ phase: 'before preference change', ...await snapshot() });
   await animated.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(animated.locator('.original-copy')).toHaveCSS('position', 'static');
-  await expect(animated.locator('.scrub-word').first()).toHaveCSS('opacity', '1');
-  await expect(animated.locator('.marquee-track')).toHaveCSS('animation-name', 'none');
+  await expect.poll(async () => {
+    const { time, ...state } = await snapshot();
+    motionSnapshots.push({ phase: 'waiting for teardown', time, ...state });
+    return state;
+  }, { timeout: 15000, message: 'Reduced motion must remove the pin, spacer and inline motion styles' }).toEqual({
+    reduced: true, wideMotion: false, position: 'static', inline: '', pinSpacers: 0, scrubOpacity: '1', marqueeAnimation: 'none',
+  });
 });
 await animated.close();
 } catch (error) {
   checks.push({ name: 'Browser review completion', passed: false, error: error.stack });
 } finally { await browser.close(); }
-const report = { baseURL, timestamp: new Date().toISOString(), browser: 'Chromium', checks, metrics, passed: checks.filter((check) => check.passed).length, failed: checks.filter((check) => !check.passed).length };
+const report = { baseURL, expectedRelease: release, timestamp: new Date().toISOString(), browser: 'Chromium', checks, metrics, motionSnapshots, passed: checks.filter((check) => check.passed).length, failed: checks.filter((check) => !check.passed).length };
 await writeFile(`${output}/browser-review.json`, JSON.stringify(report, null, 2));
 console.log(JSON.stringify({ passed: report.passed, failed: report.failed, failures: checks.filter((check) => !check.passed) }, null, 2));
 if (report.failed) process.exitCode = 1;

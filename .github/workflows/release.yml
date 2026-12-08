@@ -50,6 +50,7 @@ jobs:
           path: |
             dist/ClearCapture-*.zip
             dist/ClearCapture-*.dmg
+            dist/package-manifest.json
             dist/SHA256SUMS.txt
       - name: Draft GitHub release
         if: startsWith(github.ref, 'refs/tags/v')
@@ -60,7 +61,7 @@ jobs:
           [[ -n "${CLEARCAPTURE_NOTARY_PROFILE:-}" ]] && notes="Developer ID signed and notarized."
           [[ -z "${CLEARCAPTURE_NOTARY_PROFILE:-}" && -n "$CLEARCAPTURE_SIGNING_IDENTITY" ]] && notes="Developer ID signed. Not notarized."
           gh release create "$GITHUB_REF_NAME" --draft --title "ClearCapture ${GITHUB_REF_NAME#v}" --notes "$notes" \
-            dist/ClearCapture-*.zip dist/ClearCapture-*.dmg dist/SHA256SUMS.txt
+            dist/ClearCapture-*.zip dist/ClearCapture-*.dmg dist/package-manifest.json dist/SHA256SUMS.txt
       - name: Remove signing keychain
         if: always() && env.MACOS_CERTIFICATE_P12 != ''
         run: security delete-keychain "$RUNNER_TEMP/release.keychain-db" || true

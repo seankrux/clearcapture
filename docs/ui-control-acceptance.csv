@@ -1,0 +1,70 @@
+ID,Control/action,Source evidence,Native UI result,Current dependency
+A01,File → Capture Area; ⌘⌥1,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A02,File → Capture Window; ⌘⌥2,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A03,File → Capture Main Display; ⌘⌥3,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A04,File → Import Image…; ⌘O,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A05,Edit → Undo; ⌘Z (native responder routing),Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A06,Edit → Redo; ⇧⌘Z (native responder routing),Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A07,Capture → Export PNG; ⇧⌘E,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A08,Capture → Copy Flattened Image; ⇧⌘C,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A09,Menu-bar extra → Open Library,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A10,Menu-bar extra → Capture Area,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A11,Menu-bar extra → Capture Window,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A12,Menu-bar extra → Main Display,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A13,Menu-bar extra → Import Image…,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A14,Menu-bar extra → Settings,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A15,Menu-bar extra → Quit ClearCapture,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A16,"App menu → Settings…; expected ⌘, (framework-generated)",Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+A17,App menu → Quit; expected ⌘Q (framework-generated),Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+B01,Empty-detail Capture Area,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+B02,Empty-detail Import Image…,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+B03,Toolbar Capture menu,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+B04,Toolbar Capture → Capture Area,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+B05,Toolbar Capture → Capture Window,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+B06,Toolbar Capture → Main Display,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+B07,Toolbar Import,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+B08,Toolbar Settings,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+B09,Find captures and labels search field,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+B10,Search clear/cancel affordance (generated),Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+B11,Capture sidebar row; list keyboard selection,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+B12,ClearCapture needs attention → OK,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+B13,Split-view sidebar divider/toggle (generated),Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C01,Arrow tool segment + drag,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C02,Rectangle tool segment + drag,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C03,Pen tool segment + freehand,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C04,Text tool segment + click,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C05,Redact tool segment + drag,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C06,"Ink picker: Red, Orange, Green, Blue, Black, White",Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C07,"Stroke width slider, 1…24 step1",Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C08,Label text field,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C09,Undo icon button,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C10,Redo icon button,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C11,Clear,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C12,Canvas Escape,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C13,Unsaved banner → Retry Save,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C14,Unsaved banner → Discard Draft,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C15,Discard confirmation → Discard Draft,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C16,Discard confirmation → Cancel/dismiss (generated),Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C17,Toolbar Rename,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C18,Rename → Name field,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C19,Rename → Save,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C20,Rename → Cancel,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C21,Toolbar Copy,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C22,Toolbar Export PNG,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C23,Drag PNG,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C24,Show Export,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+C25,Original unavailable → Retry Original,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+D01,Save exports to: On this Mac / Google Drive folder / Both,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+D02,On this Mac → Choose…,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+D03,Google Drive folder → Choose…,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+D04,Get Google Drive for desktop,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+D05,Destination needs attention → OK,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+E01,Import file panel → Open,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+E02,Import file panel → Cancel,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+E03,Destination panel → Choose Folder,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+E04,Destination panel → Cancel,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+E05,Destination panel → New Folder (generated),Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+E06,System capture selector → commit selection,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+E07,System capture selector → Escape/cancel,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+E08,Quit warning → Keep Editing,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability
+E09,Quit warning → Quit and Discard,Source mapped and reviewed,NOT RUN,Isolated macOS GUI runner; native workflow acceptance is outside Linux container capability

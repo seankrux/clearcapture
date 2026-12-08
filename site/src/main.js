@@ -5,7 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-document.documentElement.classList.add('js');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(pointer: fine)');
 let lenis;
@@ -55,19 +54,28 @@ marqueeButton.addEventListener('click', () => {
   marqueeButton.textContent = paused ? '▷' : 'Ⅱ';
 });
 
-const destinations = {
-  local: ['CLOSE TO HOME.', 'Export your finished PNG to a folder on your Mac. Your original and editable annotations remain in the local ClearCapture library.'],
-  drive: ['YOUR DRIVE FOLDER, YOUR WAY.', 'Choose a folder managed by Google Drive for desktop. ClearCapture saves your PNG there; Google Drive handles synchronization.'],
-  both: ['A COPY IN EACH PLACE.', 'Save your PNG to your Mac and your selected Google Drive folder. Each local save is checked separately; Google Drive manages cloud synchronization.'],
-};
-document.querySelectorAll('[data-destination]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const [label, copy] = destinations[button.dataset.destination];
-    document.querySelector('.destination-label').textContent = label;
-    document.querySelector('#destination-copy').textContent = copy;
-    document.querySelectorAll('[data-destination]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-  });
-});
+function enhanceDestinations() {
+  const options = document.querySelector('.destination-options');
+  const buttons = [...document.querySelectorAll('[data-destination]')];
+  const panels = [...document.querySelectorAll('[data-destination-panel]')];
+  const keys = ['local', 'drive', 'both'];
+  if (!options || buttons.length !== keys.length || panels.length !== keys.length) return;
+  const targets = buttons.map((button) => panels.find((panel) => panel.id === button.getAttribute('aria-controls')
+    && panel.dataset.destinationPanel === button.dataset.destination));
+  if (targets.some((target) => !target) || new Set(targets).size !== keys.length
+      || keys.some((key) => !buttons.some((button) => button.dataset.destination === key))) return;
+  const selected = buttons.findIndex((button) => button.getAttribute('aria-pressed') === 'true');
+  if (selected < 0 || buttons.filter((button) => button.getAttribute('aria-pressed') === 'true').length !== 1) return;
+  function select(index) {
+    buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+    targets.forEach((panel, position) => { panel.hidden = position !== index; });
+  }
+  buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+  select(selected);
+  buttons.forEach((button) => { button.disabled = false; });
+  options.hidden = false;
+}
+enhanceDestinations();
 
 const menuToggle = document.querySelector('.menu-toggle');
 const mobileNav = document.querySelector('#mobile-nav');
@@ -90,6 +98,7 @@ document.addEventListener('click', (event) => {
   if (!mobileNav.hidden && !event.target.closest('.site-header')) closeMenu();
 });
 window.matchMedia('(min-width: 761px)').addEventListener('change', (event) => { if (event.matches) closeMenu(); });
+document.documentElement.classList.add('js');
 
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver((entries) => {

@@ -10,6 +10,7 @@
 set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
+command -v python3 >/dev/null || { echo "Python 3 is required to validate package metadata." >&2; exit 69; }
 IDENTITY="${CLEARCAPTURE_SIGNING_IDENTITY:-}"
 NOTARY_PROFILE="${CLEARCAPTURE_NOTARY_PROFILE:-}"
 if [[ -n "$NOTARY_PROFILE" && -z "$IDENTITY" ]]; then
@@ -17,12 +18,12 @@ if [[ -n "$NOTARY_PROFILE" && -z "$IDENTITY" ]]; then
   exit 2
 fi
 
-CLEARCAPTURE_CONFIGURATION=release CLEARCAPTURE_UNIVERSAL="${CLEARCAPTURE_UNIVERSAL:-1}" ./script/build_and_run.sh --build
+CLEARCAPTURE_BUILD_CONFIGURATION=release CLEARCAPTURE_UNIVERSAL="${CLEARCAPTURE_UNIVERSAL:-1}" ./script/build_and_run.sh --build
 APP="$ROOT_DIR/dist/ClearCapture.app"
-VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")"
+VERSION="$(python3 "$ROOT_DIR/script/package_metadata.py" version --plist "$APP/Contents/Info.plist")"
 ZIP="$ROOT_DIR/dist/ClearCapture-$VERSION-macos.zip"
 DMG="$ROOT_DIR/dist/ClearCapture-$VERSION.dmg"
-rm -f "$ZIP" "$DMG" "$ROOT_DIR/dist/SHA256SUMS.txt"
+rm -f "$ZIP" "$DMG" "$ROOT_DIR/dist/SHA256SUMS.txt" "$ROOT_DIR/dist/package-manifest.json"
 
 if [[ -n "$IDENTITY" ]]; then
   codesign --force --options runtime --timestamp --sign "$IDENTITY" "$APP"
@@ -45,7 +46,7 @@ if [[ -n "$NOTARY_PROFILE" ]]; then
   spctl --assess --type open --context context:primary-signature --verbose=2 "$DMG"
 fi
 hdiutil verify "$DMG"
-(cd "$ROOT_DIR/dist" && shasum -a 256 "$(basename "$ZIP")" "$(basename "$DMG")" > SHA256SUMS.txt)
+python3 "$ROOT_DIR/script/package_metadata.py" manifest --app "$APP" --dist "$ROOT_DIR/dist" --configuration release
 lipo -info "$APP/Contents/MacOS/ClearCapture"
 cat "$ROOT_DIR/dist/SHA256SUMS.txt"
 if [[ -n "$NOTARY_PROFILE" ]]; then

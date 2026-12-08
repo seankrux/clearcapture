@@ -9,15 +9,14 @@
     <meta property="og:title" content="ClearCapture — Say it with a screenshot." />
     <meta property="og:description" content="Capture the moment. Make your point. Keep the original. An independent screenshot app for macOS." />
     <meta property="og:type" content="website" />
-    <link rel="canonical" href="https://clearcapture.vercel.app/" />
-    <meta property="og:url" content="https://clearcapture.vercel.app/" />
-    <meta property="og:image" content="https://clearcapture.vercel.app/social-card.png" />
+    <link rel="canonical" href="https://seankrux-clearcapture.seanllms.workers.dev/" />
+    <meta property="og:url" content="https://seankrux-clearcapture.seanllms.workers.dev/" />
+    <meta property="og:image" content="https://seankrux-clearcapture.seanllms.workers.dev/social-card.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/cabinet-grotesk-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/instrument-serif-italic.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="/src/style.css" />
-    <noscript><link rel="stylesheet" href="/no-script.css" /></noscript>
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
@@ -50,7 +49,7 @@
         <div class="eyebrow hero-eyebrow"><span class="status-dot"></span> A LITTLE CLARITY GOES A LONG WAY</div>
         <h1 id="hero-title"><span class="hero-line">Say it with</span><span class="hero-line">a <em>screenshot.</em></span></h1>
         <div class="hero-visual" aria-hidden="true"><div class="hero-mini-card"><img src="/images/editorial.jpg" alt="" width="640" height="800"><span>A<br>clear<br>point.</span><small>YOURS, WELL CAPTURED.</small></div></div>
-        <div class="hero-bottom"><p>Less explaining. More showing.<br>Capture, annotate, and share your point of view<br class="desktop-break"> with a little more clarity.</p><div class="hero-action"><a class="button button-primary" href="#download"><svg><use href="#i-down" /></svg> View macOS release</a><!-- release-meta --></div></div>
+        <div class="hero-bottom"><p>Less explaining. More showing.<br>Capture, annotate, and share your point of view<br class="desktop-break"> with a little more clarity.</p><div class="hero-action"><a class="button button-primary" href="#download"><svg><use href="#i-down" /></svg> <!-- release-action --></a><!-- release-meta --></div></div>
         <div class="stage-topline"><span>YOUR NEXT “HERE, LOOK AT THIS.”</span><a href="#preview">Meet your new screenshot sidekick <span aria-hidden="true">↘</span></a></div>
       </section>
 
@@ -102,17 +101,30 @@
 
       <section id="storage" class="storage-section" aria-labelledby="storage-title"><div class="wrap storage-layout">
         <div class="storage-copy" data-reveal><span class="eyebrow">YOUR FILES. YOUR CALL.</span><h2 id="storage-title">A place for<br>every <em>capture.</em></h2><p>Keep exports on your Mac. Send them to your Google Drive folder. Or choose both.</p><p class="storage-detail">Your originals and editable annotations stay in the local library. You decide where the finished PNG goes.</p><a class="text-link" href="#download">Make room for a little clarity <svg><use href="#i-arrow" /></svg></a></div>
-        <div class="storage-card" data-reveal><div class="storage-card-top"><span>MAKE YOURSELF AT HOME</span><svg><use href="#i-plus" /></svg></div><h3>Where should this go?</h3><div class="destination-options" role="group" aria-label="Preview export destination"><button type="button" data-destination="local" aria-pressed="false"><svg><use href="#i-mac" /></svg><span>On this Mac</span><i></i></button><button type="button" data-destination="drive" aria-pressed="true"><svg><use href="#i-drive" /></svg><span>Google Drive folder</span><i></i></button><button type="button" data-destination="both" aria-pressed="false"><svg><use href="#i-copy" /></svg><span>The best of both</span><i></i></button></div><div class="destination-description" role="status"><span class="destination-label">YOUR DRIVE FOLDER, YOUR WAY.</span><p id="destination-copy">Choose a folder managed by Google Drive for desktop. ClearCapture saves your PNG there; Google Drive handles synchronization.</p></div><p class="demo-note">An interactive preview. Your files stay right where they are.</p><noscript><p class="demo-note">In the app, choose your destination in Settings.</p></noscript></div>
+        <div class="storage-card" data-reveal>
+          <div class="storage-card-top"><span>MAKE YOURSELF AT HOME</span><svg><use href="#i-plus" /></svg></div><h3>Where should this go?</h3>
+          <div class="destination-options" role="group" aria-label="Preview export destination" hidden>
+            <button type="button" data-destination="local" aria-controls="destination-local" aria-pressed="false" disabled><svg><use href="#i-mac" /></svg><span>On this Mac</span><i></i></button>
+            <button type="button" data-destination="drive" aria-controls="destination-drive" aria-pressed="true" disabled><svg><use href="#i-drive" /></svg><span>Google Drive folder</span><i></i></button>
+            <button type="button" data-destination="both" aria-controls="destination-both" aria-pressed="false" disabled><svg><use href="#i-copy" /></svg><span>The best of both</span><i></i></button>
+          </div>
+          <div class="destination-description" role="status">
+            <div class="destination-panel" id="destination-local" data-destination-panel="local"><span class="destination-label">CLOSE TO HOME.</span><p>Export your finished PNG to a folder on your Mac. Your original and editable annotations remain in the local ClearCapture library.</p></div>
+            <div class="destination-panel" id="destination-drive" data-destination-panel="drive"><span class="destination-label">YOUR DRIVE FOLDER, YOUR WAY.</span><p>Choose a folder managed by Google Drive for desktop. ClearCapture saves your PNG there; Google Drive handles synchronization.</p></div>
+            <div class="destination-panel" id="destination-both" data-destination-panel="both"><span class="destination-label">A COPY IN EACH PLACE.</span><p>Save your PNG to your Mac and your selected Google Drive folder. Each local save is checked separately; Google Drive manages cloud synchronization.</p></div>
+          </div>
+          <p class="demo-note">Destination preview. Choose your destination in the app’s Settings. Your files stay right where they are.</p>
+        </div>
       </div></section>
 
       <section id="download" class="download-section wrap section-space" aria-labelledby="download-title"><div class="download-art" aria-hidden="true"><span class="download-app-icon"><svg><use href="#i-mark" /></svg></span><span class="download-orbit"></span><span class="download-tiny-star">✳</span></div><div class="download-copy" data-reveal><span class="eyebrow">A CLEARER WAY TO WORK</span><h2 id="download-title">Less back-and-forth.<br><em>More “got it.”</em></h2><p>A small app for the moments when showing<br class="desktop-break"> says it better than explaining.</p><!-- release-download --><p class="download-credit">Independent. Thoughtful. Made for Mac.</p></div></section>
 
       <section id="faq" class="faq-section wrap section-space" aria-labelledby="faq-title"><div data-reveal><span class="eyebrow">A FEW GOOD QUESTIONS</span><h2 id="faq-title">Glad you<br><em>asked.</em></h2></div><div class="faq-list" data-reveal>
-        <details><summary>What do I need to run ClearCapture?<span aria-hidden="true">+</span></summary><p>ClearCapture targets macOS 14 Sonoma or later. Capturing your screen requires permission in System Settings → Privacy &amp; Security → Screen Recording. Image import works independently of that permission. Installer availability and supported architecture are listed in the download section.</p></details>
+        <details><summary>What do I need to run ClearCapture?<span aria-hidden="true">+</span></summary><p><!-- release-requirements --> Capturing your screen requires permission in System Settings → Privacy &amp; Security → Screen Recording. Image import works independently of that permission. Installer availability and supported architecture are listed in the download section.</p></details>
         <details><summary>How does the Google Drive option work?<span aria-hidden="true">+</span></summary><p>Install <a href="https://www.google.com/drive/download/" target="_blank" rel="noopener noreferrer">Google Drive for desktop</a>, then choose one of its folders in ClearCapture’s Settings. Your finished PNG is saved to that folder. Google Drive manages syncing, storage space and sharing. ClearCapture does not sign in to Google or verify that the file has reached the cloud.</p></details>
         <details><summary>Can I go back to my original screenshot?<span aria-hidden="true">+</span></summary><p>Yes. Originals stay in your local ClearCapture library, with annotations stored separately. Your exported PNG is a flattened copy and does not include the editable original. Undo and redo let you revisit your edits.</p></details>
         <details><summary>What can I capture and annotate?<span aria-hidden="true">+</span></summary><p>Capture an area, a window or the main display, or import an image. Add arrows, rectangles, freehand strokes, text and solid redaction. Copy or export a flattened PNG. Recording, scrolling capture and OCR are outside this version’s feature set.</p></details>
-        <details><summary>Is ClearCapture available to download?<span aria-hidden="true">+</span></summary><p id="release-faq">The macOS installer is being prepared. A verified ClearCapture DMG will appear in the download section when it is available. The illustrated preview on this page shows the product’s workflow; it is not a live Mac session.</p></details>
+        <details><summary>Is ClearCapture available to download?<span aria-hidden="true">+</span></summary><p id="release-faq"><!-- release-faq --> The illustrated preview on this page shows the product’s workflow; it is not a live Mac session.</p></details>
       </div></section>
     </main>
     <footer class="site-footer wrap"><a class="brand" href="/" aria-label="ClearCapture home"><span class="brand-mark"><svg><use href="#i-mark" /></svg></span><span>ClearCapture.</span></a><span class="footer-tagline">Make yourself clear.</span><a class="creator-link" href="https://www.seanguillermo.com" target="_blank" rel="noopener noreferrer">Made by Sean Digital — www.seanguillermo.com <span aria-hidden="true">↗</span></a></footer>

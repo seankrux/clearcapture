@@ -1,24 +1,38 @@
 #!/usr/bin/env bash
 set -euo pipefail
 MODE="${1:-run}"
+CONFIGURATION="${CLEARCAPTURE_BUILD_CONFIGURATION:-debug}"
+case "$CONFIGURATION" in
+  debug|release) ;;
+  *) echo "CLEARCAPTURE_BUILD_CONFIGURATION must be debug or release." >&2; exit 2 ;;
+esac
 case "$MODE" in
   run|--build|--debug|--logs|--telemetry|--verify) ;;
   *) echo "Usage: $0 [run|--build|--debug|--logs|--telemetry|--verify]" >&2; exit 2 ;;
 esac
+case "${CLEARCAPTURE_UNIVERSAL:-0}" in
+  0|1) ;;
+  *) echo "CLEARCAPTURE_UNIVERSAL must be 0 or 1." >&2; exit 2 ;;
+esac
 if [[ "$(uname -s)" != Darwin ]]; then
-  echo "ClearCapture requires macOS 14+ and Xcode command-line tools. This host cannot build or launch AppKit/SwiftUI. Run script/test_portable.sh for portable core checks." >&2
+  echo "ClearCapture requires macOS 14+ and full Xcode. This host cannot build or launch AppKit/SwiftUI. Run script/test_portable.sh for portable core checks." >&2
   exit 69
 fi
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
-command -v swift >/dev/null || { echo "Install the Xcode command-line tools with xcode-select --install." >&2; exit 69; }
-
-# CLEARCAPTURE_CONFIGURATION=release builds an optimized binary;
-# CLEARCAPTURE_UNIVERSAL=1 builds arm64 + x86_64 (requires full Xcode).
-CONFIGURATION="${CLEARCAPTURE_CONFIGURATION:-debug}"
-case "$CONFIGURATION" in debug|release) ;; *) echo "CLEARCAPTURE_CONFIGURATION must be debug or release" >&2; exit 2 ;; esac
-BUILD_FLAGS=(-c "$CONFIGURATION")
-if [[ "${CLEARCAPTURE_UNIVERSAL:-0}" == 1 ]]; then BUILD_FLAGS+=(--arch arm64 --arch x86_64); fi
+command -v swift >/dev/null || { echo "Install full Xcode, including its Swift toolchain and macOS SDK." >&2; exit 69; }
+SWIFT_BUILD=(swift build)
+if [[ -n "${CLEARCAPTURE_SDK:-}" ]]; then
+  SDK_PATH="$(xcrun --sdk "$CLEARCAPTURE_SDK" --show-sdk-path 2>/dev/null)" || {
+    echo "The requested CLEARCAPTURE_SDK is unavailable. Select an installed compatible macOS SDK." >&2; exit 69;
+  }
+  [[ -d "$SDK_PATH" ]] || { echo "The requested macOS SDK directory does not exist." >&2; exit 69; }
+  SWIFT_BUILD+=(--sdk "$SDK_PATH")
+elif ! xcrun xcodebuild -version >/dev/null 2>&1; then
+  echo "Full Xcode is required for the default SwiftUI toolchain and native XCTest. Complete Xcode's first launch and set DEVELOPER_DIR to Xcode.app/Contents/Developer. Standalone Command Line Tools are insufficient for that configuration; a compatible installed SDK can be selected explicitly with CLEARCAPTURE_SDK for development builds." >&2
+  exit 69
+fi
+if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then git init; fi
 
 APP_NAME="ClearCapture"
 BUNDLE_ID="com.seankrux.ClearCapture"
@@ -28,8 +42,12 @@ APP_BINARY="$APP_CONTENTS/MacOS/$APP_NAME"
 if [[ "$MODE" != --build ]]; then
   pkill -u "$(id -u)" -x "$APP_NAME" >/dev/null 2>&1 || true
 fi
-swift build "${BUILD_FLAGS[@]}" --product "$APP_NAME"
-BUILD_BINARY="$(swift build "${BUILD_FLAGS[@]}" --show-bin-path)/$APP_NAME"
+BUILD_FLAGS=(--configuration "$CONFIGURATION")
+if [[ "${CLEARCAPTURE_UNIVERSAL:-0}" == 1 ]]; then
+  BUILD_FLAGS+=(--arch arm64 --arch x86_64)
+fi
+"${SWIFT_BUILD[@]}" "${BUILD_FLAGS[@]}" --product "$APP_NAME"
+BUILD_BINARY="$("${SWIFT_BUILD[@]}" "${BUILD_FLAGS[@]}" --show-bin-path)/$APP_NAME"
 
 # Stage a fresh bundle so files from earlier builds never leak into a package.
 rm -rf "$APP_BUNDLE"

@@ -14,21 +14,33 @@ concurrency:
 jobs:
   build-test:
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Build and test native app and core
-        run: swift test
+        run: |
+          swift test
+          swift test --configuration release
       - name: Repository regression checks
-        run: python3 -m unittest discover -s tests -v
-      - name: Package universal development artifacts
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Stage and verify development app bundle
+        run: ./script/build_and_run.sh --build
+      - name: Package and verify optimized development artifacts
         run: ./script/package_macos.sh
+      - name: Record package identity
+        run: |
+          cd dist
+          shasum -a 256 -c SHA256SUMS.txt
+          cd ..
+          file dist/ClearCapture.app/Contents/MacOS/ClearCapture
       - uses: actions/upload-artifact@v4
         with:
           name: ClearCapture-development-packages
+          if-no-files-found: error
           path: |
-            dist/ClearCapture-*.zip
+            dist/ClearCapture-*-macos.zip
             dist/ClearCapture-*.dmg
+            dist/package-manifest.json
             dist/SHA256SUMS.txt
 
 # Made by Sean Digital — www.seanguillermo.com

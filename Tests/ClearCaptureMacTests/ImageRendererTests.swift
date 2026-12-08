@@ -39,4 +39,29 @@ final class ImageRendererTests: XCTestCase {
         let rendered = try ImageRenderer.render(source, annotations: [])
         XCTAssertEqual(rendered.colorSpace?.name, CGColorSpace.displayP3)
     }
+
+    func testPenRetainsIntermediatePointsWhenRendering() throws {
+        let annotation = Annotation(tool: .pen, points: [
+            CaptureCore.UnitPoint(x: 0.1, y: 0.1), CaptureCore.UnitPoint(x: 0.9, y: 0.5),
+            CaptureCore.UnitPoint(x: 0.1, y: 0.9)
+        ], color: .black, width: 1)
+        let image = try ImageRenderer.render(redImage(), annotations: [annotation])
+        let bytes = try XCTUnwrap(image.dataProvider?.data) as Data
+        var changed = 0
+        var unchanged = 0
+        var rightHandStroke = false
+        for y in 0..<image.height {
+            for x in 0..<image.width {
+                let offset = y * image.bytesPerRow + x * 4
+                if bytes[offset] < 255 {
+                    changed += 1
+                    if x >= 6 { rightHandStroke = true }
+                } else { unchanged += 1 }
+                XCTAssertEqual(bytes[offset + 3], 255)
+            }
+        }
+        XCTAssertGreaterThan(changed, 0)
+        XCTAssertGreaterThan(unchanged, 0)
+        XCTAssertTrue(rightHandStroke, "The path must visit its intermediate point on the right")
+    }
 }

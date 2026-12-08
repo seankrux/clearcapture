@@ -14,6 +14,8 @@ struct CaptureCanvas: NSViewRepresentable {
         overlay.tool = session.tool; overlay.ink = session.color
         overlay.strokeWidth = session.strokeWidth; overlay.labelText = session.labelText
         overlay.onCommit = { session.append($0) }
+        overlay.canUndo = session.history.canUndo; overlay.canRedo = session.history.canRedo
+        overlay.onUndo = session.undo; overlay.onRedo = session.redo
     }
 }
 
@@ -44,7 +46,7 @@ final class CanvasView: NSView {
 }
 
 @MainActor
-final class AnnotationView: NSView {
+final class AnnotationView: NSView, NSMenuItemValidation {
     var imageSize = CGSize.zero { didSet { if imageSize != oldValue { needsDisplay = true } } }
     var annotations: [Annotation] = [] { didSet { if annotations != oldValue { needsDisplay = true } } }
     var tool = AnnotationTool.arrow
@@ -52,9 +54,24 @@ final class AnnotationView: NSView {
     var strokeWidth = 6.0
     var labelText = "Label"
     var onCommit: (@MainActor (Annotation) -> Void)?
+    var canUndo = false
+    var canRedo = false
+    var onUndo: (@MainActor () -> Void)?
+    var onRedo: (@MainActor () -> Void)?
     private var draft: Annotation?
     override var acceptsFirstResponder: Bool { true }
     override var isOpaque: Bool { false }
+
+    @objc func undo(_ sender: Any?) { if canUndo { onUndo?() } }
+    @objc func redo(_ sender: Any?) { if canRedo { onRedo?() } }
+
+    func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+        switch menuItem.action {
+        case #selector(undo(_:)): return canUndo
+        case #selector(redo(_:)): return canRedo
+        default: return true
+        }
+    }
 
     override func draw(_ dirtyRect: NSRect) {
         guard imageSize.width > 0, imageSize.height > 0, let context = NSGraphicsContext.current?.cgContext,
@@ -75,7 +92,7 @@ final class AnnotationView: NSView {
         window?.makeFirstResponder(self)
         let p = point(event)
         draft = Annotation(tool: tool, points: tool == .text ? [p] : [p, p],
-                           color: ink, width: strokeWidth, text: labelText)
+                           color: ink, width: strokeWidth, text: tool == .text ? labelText : "")
         needsDisplay = true
     }
     override func mouseDragged(with event: NSEvent) {

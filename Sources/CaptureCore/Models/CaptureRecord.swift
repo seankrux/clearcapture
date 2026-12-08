@@ -23,7 +23,7 @@ public struct CaptureRecord: Identifiable, Codable, Equatable, Sendable {
     }
     public func matches(_ query: String) -> Bool {
         query.isEmpty || title.localizedCaseInsensitiveContains(query)
-            || annotations.contains { $0.text.localizedCaseInsensitiveContains(query) }
+            || annotations.contains { $0.tool == .text && $0.text.localizedCaseInsensitiveContains(query) }
     }
 }
 

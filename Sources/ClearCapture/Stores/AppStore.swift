@@ -57,18 +57,20 @@ final class AppStore {
         do {
             guard let image = try await captureService.capture(mode) else { status = "Capture cancelled"; return }
             try add(image, title: "Capture " + Date.now.formatted(date: .abbreviated, time: .shortened))
-        } catch { report(error) }
+        } catch { status = "Capture failed"; report(error) }
     }
 
     func importImage() {
         guard !busy, library != nil else { return }
+        busy = true; status = "Choose an image to import…"
+        defer { busy = false }
         let panel = NSOpenPanel(); panel.allowedContentTypes = [.png, .jpeg, .heic, .tiff]
         panel.allowsMultipleSelection = false
-        guard panel.runModal() == .OK, let url = panel.url else { return }
+        guard panel.runModal() == .OK, let url = panel.url else { status = "Import cancelled"; return }
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         do { try add(ImageRenderer.load(url), title: url.deletingPathExtension().lastPathComponent) }
-        catch { report(error) }
+        catch { status = "Import failed · library kept"; report(error) }
     }
 
     private func add(_ image: CGImage, title: String) throws {

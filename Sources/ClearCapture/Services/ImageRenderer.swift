@@ -54,7 +54,7 @@ enum ImageRenderer {
 
     static func drawAnnotations(_ annotations: [Annotation], width: CGFloat, height: CGFloat, in context: CGContext) {
         for annotation in annotations where annotation.isValid {
-            let points = annotation.points.map { CGPoint(x: CGFloat($0.x) * width, y: CGFloat(1 - $0.y) * height) }
+            let points = annotation.points.lazy.map { CGPoint(x: CGFloat($0.x) * width, y: CGFloat(1 - $0.y) * height) }
             guard let first = points.first, let last = points.last else { continue }
             let rgb = annotation.color.rgb
             let color = NSColor(srgbRed: CGFloat(rgb.0), green: CGFloat(rgb.1), blue: CGFloat(rgb.2), alpha: 1)
