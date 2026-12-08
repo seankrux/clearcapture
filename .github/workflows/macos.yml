@@ -1,32 +1,30 @@
 name: macOS checks
 on:
   push:
-    paths: ['Sources/**', 'Tests/**', 'Package.swift', 'script/**', 'Resources/**', '.github/workflows/macos.yml']
+    branches: [main]
+    paths: ['Sources/**', 'Tests/**', 'Package.swift', 'script/**', 'Resources/**', 'tests/**', '.github/workflows/macos.yml']
   pull_request:
-    paths: ['Sources/**', 'Tests/**', 'Package.swift', 'script/**', 'Resources/**', '.github/workflows/macos.yml']
+    paths: ['Sources/**', 'Tests/**', 'Package.swift', 'script/**', 'Resources/**', 'tests/**', '.github/workflows/macos.yml']
   workflow_dispatch:
-    inputs:
-      runner:
-        description: macOS build host
-        type: choice
-        default: macos-15-intel
-        options: [macos-15-intel, macos-15]
 permissions:
   contents: read
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build-test:
-    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
-    timeout-minutes: 20
+    runs-on: macos-15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Build native SwiftPM executable
-        run: swift build --product ClearCapture
       - name: Build and test native app and core
         run: |
           swift test
           swift test --configuration release
-      - name: Verify packaging contracts
-        run: python3 -B -m unittest discover -s tests -p 'test_packaging*.py' -v
+      - name: Repository regression checks
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Stage and verify development app bundle
+        run: ./script/build_and_run.sh --build
       - name: Package and verify optimized development artifacts
         run: ./script/package_macos.sh
       - name: Record package identity

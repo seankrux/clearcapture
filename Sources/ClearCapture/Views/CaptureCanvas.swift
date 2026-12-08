@@ -5,22 +5,50 @@ import CaptureCore
 @MainActor
 struct CaptureCanvas: NSViewRepresentable {
     let session: EditorSession
-    func makeNSView(context: Context) -> AnnotationView { AnnotationView() }
-    func updateNSView(_ view: AnnotationView, context: Context) {
-        view.image = session.image; view.annotations = session.history.annotations
-        view.tool = session.tool; view.ink = session.color
-        view.strokeWidth = session.strokeWidth; view.labelText = session.labelText
-        view.onCommit = { session.append($0) }
-        view.canUndo = session.history.canUndo; view.canRedo = session.history.canRedo
-        view.onUndo = session.undo; view.onRedo = session.redo
-        view.needsDisplay = true
+    func makeNSView(context: Context) -> CanvasView { CanvasView() }
+    func updateNSView(_ view: CanvasView, context: Context) {
+        view.image = session.image
+        let overlay = view.overlay
+        overlay.imageSize = session.image.map { CGSize(width: $0.width, height: $0.height) } ?? .zero
+        overlay.annotations = session.history.annotations
+        overlay.tool = session.tool; overlay.ink = session.color
+        overlay.strokeWidth = session.strokeWidth; overlay.labelText = session.labelText
+        overlay.onCommit = { session.append($0) }
+        overlay.canUndo = session.history.canUndo; overlay.canRedo = session.history.canRedo
+        overlay.onUndo = session.undo; overlay.onRedo = session.redo
+    }
+}
+
+/// Shows the original as GPU-scaled layer contents so annotation edits only redraw the overlay.
+@MainActor
+final class CanvasView: NSView {
+    let overlay = AnnotationView()
+    var image: CGImage? { didSet { if image !== oldValue { needsDisplay = true } } }
+
+    override init(frame: NSRect) {
+        super.init(frame: frame)
+        wantsLayer = true
+        layerContentsRedrawPolicy = .onSetNeedsDisplay
+        overlay.frame = bounds
+        overlay.autoresizingMask = [.width, .height]
+        addSubview(overlay)
+    }
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
+
+    override var wantsUpdateLayer: Bool { true }
+    override func updateLayer() {
+        guard let layer else { return }
+        layer.contents = image
+        layer.contentsGravity = .resize
+        layer.minificationFilter = .trilinear
+        layer.magnificationFilter = .linear
     }
 }
 
 @MainActor
 final class AnnotationView: NSView, NSMenuItemValidation {
-    var image: CGImage?
-    var annotations: [Annotation] = []
+    var imageSize = CGSize.zero { didSet { if imageSize != oldValue { needsDisplay = true } } }
+    var annotations: [Annotation] = [] { didSet { if annotations != oldValue { needsDisplay = true } } }
     var tool = AnnotationTool.arrow
     var ink = InkColor.red
     var strokeWidth = 6.0
@@ -32,6 +60,7 @@ final class AnnotationView: NSView, NSMenuItemValidation {
     var onRedo: (@MainActor () -> Void)?
     private var draft: Annotation?
     override var acceptsFirstResponder: Bool { true }
+    override var isOpaque: Bool { false }
 
     @objc func undo(_ sender: Any?) { if canUndo { onUndo?() } }
     @objc func redo(_ sender: Any?) { if canRedo { onRedo?() } }
@@ -45,11 +74,13 @@ final class AnnotationView: NSView, NSMenuItemValidation {
     }
 
     override func draw(_ dirtyRect: NSRect) {
-        guard let image, let context = NSGraphicsContext.current?.cgContext,
+        guard imageSize.width > 0, imageSize.height > 0, let context = NSGraphicsContext.current?.cgContext,
               bounds.width > 0, bounds.height > 0 else { return }
         context.saveGState()
-        context.scaleBy(x: bounds.width / CGFloat(image.width), y: bounds.height / CGFloat(image.height))
-        ImageRenderer.draw(image, annotations: annotations + (draft.map { [$0] } ?? []), in: context)
+        context.clip(to: bounds)
+        context.scaleBy(x: bounds.width / imageSize.width, y: bounds.height / imageSize.height)
+        ImageRenderer.drawAnnotations(annotations + (draft.map { [$0] } ?? []),
+                                      width: imageSize.width, height: imageSize.height, in: context)
         context.restoreGState()
     }
 
@@ -66,11 +97,13 @@ final class AnnotationView: NSView, NSMenuItemValidation {
         needsDisplay = true
     }
     override func mouseDragged(with event: NSEvent) {
-        guard var next = draft, next.tool != .text else { return }
-        if next.tool == .pen {
-            if next.points.count < 20_000 { next.points.append(point(event)) }
-        } else { next.points[next.points.count - 1] = point(event) }
-        draft = next; needsDisplay = true
+        guard let tool = draft?.tool, tool != .text else { return }
+        let p = point(event)
+        // Mutate in place so long pen strokes do not copy their point array on every event.
+        if tool == .pen {
+            if draft!.points.count < 20_000 { draft!.points.append(p) }
+        } else { draft!.points[draft!.points.count - 1] = p }
+        needsDisplay = true
     }
     override func mouseUp(with event: NSEvent) {
         mouseDragged(with: event)

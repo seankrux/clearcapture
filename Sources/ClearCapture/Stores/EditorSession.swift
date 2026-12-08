@@ -98,7 +98,7 @@ final class EditorSession {
 
     func export() {
         latestExport = nil
-        do { latestExport = store.export(try rendered()).first }
+        do { latestExport = store.export(try rendered(), title: title).first }
         catch { store.status = "Export failed · original kept"; store.report(error) }
     }
     func copy() {

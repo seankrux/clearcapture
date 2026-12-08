@@ -88,12 +88,11 @@ final class AppStore {
         return updated
     }
 
-    func export(_ image: CGImage) -> [URL] {
+    func export(_ image: CGImage, title: String) -> [URL] {
         guard let library else { return [] }
         var saved: [URL] = []
         do {
             let data = try ImageRenderer.png(image)
-            let filename = "ClearCapture-" + UUID().uuidString + ".png"
             let mode = StorageMode(rawValue: UserDefaults.standard.string(forKey: "storageMode") ?? "local") ?? .local
             let slots: [DestinationSlot] = mode == .both ? [.local, .drive]
                 : mode == .driveFolder ? [.drive] : [.local]
@@ -101,12 +100,12 @@ final class AppStore {
             for slot in slots {
                 do {
                     let url = try DestinationBookmarks.withAccess(slot, fallback: slot == .local ? library.exports : nil) { folder in
-                        let target = folder.appendingPathComponent(filename).standardizedFileURL.resolvingSymlinksInPath()
-                        // Both can point to the same directory; do not overwrite the first export.
-                        if let existing = saved.first(where: { $0.standardizedFileURL.resolvingSymlinksInPath() == target }) {
-                            return existing
-                        }
-                        return try VerifiedFileWriter.write(data, to: folder, filename: filename)
+                        let directory = folder.standardizedFileURL.resolvingSymlinksInPath()
+                        // Both can point to the same directory; do not write a duplicate.
+                        if let existing = saved.first(where: {
+                            $0.deletingLastPathComponent().standardizedFileURL.resolvingSymlinksInPath() == directory
+                        }) { return existing }
+                        return try Self.writeUnique(data, to: folder, title: title)
                     }
                     if !saved.contains(url) { saved.append(url) }
                 } catch {
@@ -125,6 +124,18 @@ final class AppStore {
             report(error)
         }
         return saved
+    }
+
+    private static func writeUnique(_ data: Data, to folder: URL, title: String) throws -> URL {
+        for attempt in 0..<1000 {
+            do {
+                return try VerifiedFileWriter.write(data, to: folder,
+                                                    filename: ExportNaming.filename(for: title, attempt: attempt))
+            } catch let error as CocoaError where error.code == .fileWriteFileExists {
+                continue
+            }
+        }
+        return try VerifiedFileWriter.write(data, to: folder, filename: ExportNaming.filename(for: UUID().uuidString))
     }
 
     func report(_ error: Error) { errorMessage = error.localizedDescription }

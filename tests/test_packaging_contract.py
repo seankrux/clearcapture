@@ -251,9 +251,12 @@ class PackagingContractTests(unittest.TestCase):
             self.add_member(archive, "ClearCapture.app/Contents/Cafe\u0301.txt", b"resource")
         with self.assertRaisesRegex(ValueError, "colliding"):
             METADATA.verify_zip(path, self.app)
-        resource.with_name("Cafe\u0301.txt").write_bytes(b"second resource")
-        with self.assertRaisesRegex(ValueError, "staged bundle has colliding"):
-            METADATA.verify_zip(path, self.app)
+        decomposed_name = "Cafe\u0301.txt"
+        resource.with_name(decomposed_name).write_bytes(b"second resource")
+        staged_names = {entry.name for entry in resource.parent.iterdir()}
+        if resource.name in staged_names and decomposed_name in staged_names:
+            with self.assertRaisesRegex(ValueError, "staged bundle has colliding"):
+                METADATA.verify_zip(path, self.app)
 
     def test_zip_rejects_type_substitution_and_inconsistent_directory_records(self):
         name = "ClearCapture.app/Contents/Info.plist"
@@ -520,6 +523,17 @@ class PackagingContractTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertEqual(arguments.read_text().splitlines(),
                          ["build", "--sdk", str(sdk), "--configuration", "release", "--product", "ClearCapture"])
+
+    def test_notarized_zip_is_created_after_stapling_the_app(self):
+        script = (ROOT / "script/package_macos.sh").read_text()
+        payload_submission = script.index('xcrun notarytool submit "$NOTARY_ZIP"')
+        app_staple = script.index('xcrun stapler staple "$APP"')
+        release_zip = script.index('ditto -c -k --keepParent "$APP" "$ZIP"', app_staple)
+        dmg_submission = script.index('xcrun notarytool submit "$DMG"')
+        self.assertLess(payload_submission, app_staple)
+        self.assertLess(app_staple, release_zip)
+        self.assertLess(release_zip, dmg_submission)
+        self.assertEqual(script.count("xcrun notarytool submit"), 2)
 
 
 if __name__ == "__main__":

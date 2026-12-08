@@ -31,6 +31,14 @@ final class ImageRendererTests: XCTestCase {
             XCTAssertEqual(bytes[offset + 2], 0); XCTAssertEqual(bytes[offset + 3], 255)
         }
     }
+    func testWideGamutCaptureKeepsItsColorSpace() throws {
+        let p3 = try XCTUnwrap(CGColorSpace(name: CGColorSpace.displayP3))
+        let context = try XCTUnwrap(CGContext(data: nil, width: 4, height: 4, bitsPerComponent: 8, bytesPerRow: 0,
+            space: p3, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        let source = try XCTUnwrap(context.makeImage())
+        let rendered = try ImageRenderer.render(source, annotations: [])
+        XCTAssertEqual(rendered.colorSpace?.name, CGColorSpace.displayP3)
+    }
 
     func testPenRetainsIntermediatePointsWhenRendering() throws {
         let annotation = Annotation(tool: .pen, points: [
