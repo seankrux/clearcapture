@@ -1,4 +1,4 @@
-import { readFile, lstat, realpath, open } from 'node:fs/promises';
+import { readFile, readdir, lstat, realpath, open } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +24,16 @@ export async function loadRelease({
       || Number(release.minimumMacOS.split('.')[0]) < 14) throw new Error('Invalid minimum macOS version');
   if (release.status === 'preparing') {
     if (assetFields.some((field) => release[field] !== null)) throw new Error('An unreleased installer cannot have active asset metadata');
+    const downloads = resolve(publicDirectory, 'downloads');
+    const staged = await readdir(downloads, { recursive: true }).catch((error) => {
+      if (error.code !== 'ENOENT' || error.path !== downloads) throw error;
+      return [];
+    });
+    const installer = staged.find((name) => name.toLowerCase().endsWith('.dmg'));
+    if (installer) {
+      const relativePath = installer.split(sep).join('/');
+      throw new Error(`Release is preparing. Move ${JSON.stringify(relativePath)} out of public/downloads before building.`);
+    }
     return release;
   }
   if (release.download !== `/downloads/ClearCapture-${release.version}.dmg`) throw new Error('Use an owned ClearCapture DMG matching the release version');
