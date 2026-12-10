@@ -8,9 +8,12 @@ gsap.registerPlugin(ScrollTrigger);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(pointer: fine)');
 let lenis;
-function syncMotion() {
+function stopMotion() {
   lenis?.destroy();
   lenis = undefined;
+}
+function syncMotion() {
+  stopMotion();
   if (!reducedMotion.matches && finePointer.matches) {
     lenis = new Lenis({ autoRaf: true, anchors: true, duration: 0.85, easing: (t) => 1 - Math.pow(1 - t, 4), syncTouch: false });
     lenis.on('scroll', ScrollTrigger.update);
@@ -19,7 +22,10 @@ function syncMotion() {
 syncMotion();
 reducedMotion.addEventListener('change', syncMotion);
 finePointer.addEventListener('change', syncMotion);
-window.addEventListener('pagehide', () => lenis?.destroy(), { once: true });
+window.addEventListener('pagehide', stopMotion);
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) syncMotion();
+});
 
 const sheet = document.querySelector('.capture-sheet');
 const annotationStatus = document.querySelector('#annotation-status');
