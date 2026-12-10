@@ -55,6 +55,17 @@ test('valid supported dotted versions remain publishable', async () => {
     await withRelease({ ...preparing, version, minimumMacOS }, async (paths) => assert.equal((await loadRelease(paths)).version, version));
   }
 });
+test('malformed release JSON identifies its manifest and preserves the parser error', async () => {
+  await withRelease(preparing, async (paths) => {
+    await writeFile(paths.manifest, '{');
+    await assert.rejects(loadRelease(paths), (error) => {
+      assert.equal(error.message, `Invalid release JSON in ${paths.manifest}`);
+      assert.ok(error.cause instanceof SyntaxError);
+      return true;
+    });
+  });
+});
+
 test('rejects invalid release state or root data', async () => {
   for (const value of [null, [], {}, { ...preparing, status: 'released' }]) await rejects(value, /Invalid release status/);
 });
