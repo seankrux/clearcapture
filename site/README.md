@@ -1,6 +1,6 @@
 # ClearCapture website
 
-An original editorial product page built with Vite, semantic HTML, CSS, Lenis and GSAP. Source lives alongside the native application; the website build publishes only `site/dist`, never the research artifacts or native app sources. The Vercel project is `clearcapture` in the Sean Digital team (`seanseo`).
+The [ClearCapture website](https://seankrux-clearcapture.seanllms.workers.dev/) is hosted on Cloudflare Workers. It is an original editorial product page built with Vite, semantic HTML, CSS, Lenis and GSAP. Source lives alongside the native application; the website build publishes only `site/dist`, never the research artifacts or native app sources.
 
 ## Develop and verify
 
@@ -46,6 +46,6 @@ Made by Sean Digital — www.seanguillermo.com
 
 ## Personal Cloudflare deployment
 
-`npm run deploy:cloudflare` builds the validated site and deploys Worker `seankrux-clearcapture` in account `7a7a08127b6d6744c838413b4473ecf1`. The Cloudflare GitHub workflow validates pull requests and deploys `main` using the repository secret `CLOUDFLARE_API_TOKEN`. Public URL: https://seankrux-clearcapture.seanllms.workers.dev. Vercel Git deployment is disabled; its project is retained.
+`npm run deploy:cloudflare` builds the validated site and deploys Worker `seankrux-clearcapture` in account `7a7a08127b6d6744c838413b4473ecf1`. The Cloudflare GitHub workflow validates pull requests and deploys `main` using the repository secret `CLOUDFLARE_API_TOKEN`. Public URL: https://seankrux-clearcapture.seanllms.workers.dev. The Sean Digital team (`seanseo`) retains its Vercel project `clearcapture` with Git deployment disabled.
 
 Cloudflare release verification ran the existing browser review against the live Worker: 72 checks passed, zero failed, including responsive layouts, release-state accuracy, accessibility, and motion. The static asset router serves the bundled 404 page for unknown paths.
