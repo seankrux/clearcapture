@@ -50,7 +50,6 @@ const marqueeButton = document.querySelector('.marquee-pause');
 marqueeButton.addEventListener('click', () => {
   const paused = marquee.classList.toggle('is-paused');
   marqueeButton.setAttribute('aria-pressed', String(paused));
-  marqueeButton.setAttribute('aria-label', paused ? 'Resume moving feature text' : 'Pause moving feature text');
   marqueeButton.textContent = paused ? '▷' : 'Ⅱ';
 });
 
