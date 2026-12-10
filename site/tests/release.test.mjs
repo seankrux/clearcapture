@@ -70,7 +70,10 @@ test('download must be the owned local filename matching the release version', a
     await rejects({ ...available, download }, /owned ClearCapture DMG matching/);
   }
 });
-test('rejects a missing installer', async () => rejects(available, /ENOENT/, { bytes: null }));
+test('rejects a missing installer', async () => rejects(available, {
+  code: 'ENOENT',
+  message: 'Missing release installer ' + available.download,
+}, { bytes: null }));
 test('rejects a symlinked installer even when its bytes match', async () => rejects(available, /regular file without symbolic links/, { link: true }));
 test('rejects an installer reached through a symlinked downloads directory', async () => {
   await withRelease(available, async (paths) => {
