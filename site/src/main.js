@@ -94,9 +94,11 @@ mobileNav.querySelectorAll('a').forEach((link) => link.addEventListener('click',
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !mobileNav.hidden) { closeMenu(); menuToggle.focus(); }
 });
-document.addEventListener('click', (event) => {
+function closeMenuFromOutside(event) {
   if (!mobileNav.hidden && !event.target.closest('.site-header')) closeMenu();
-});
+}
+document.addEventListener('click', closeMenuFromOutside);
+document.addEventListener('focusin', closeMenuFromOutside);
 window.matchMedia('(min-width: 761px)').addEventListener('change', (event) => { if (event.matches) closeMenu(); });
 document.documentElement.classList.add('js');
 
