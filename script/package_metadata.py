@@ -17,6 +17,7 @@ import zipfile
 
 
 VERSION = re.compile(r"[0-9]+(?:\.[0-9]+){0,2}\Z")
+RELEASE_VERSION = re.compile(r"(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){1,2}\Z")
 _MAX_APPLEDOUBLE_BYTES = 10 * 1024 * 1024
 
 
@@ -195,7 +196,8 @@ def read_metadata(path):
     for output, key in [("version", "CFBundleShortVersionString"), ("build", "CFBundleVersion"),
                         ("minimumMacOS", "LSMinimumSystemVersion")]:
         value = info.get(key)
-        if not isinstance(value, str) or len(value) > 32 or not VERSION.fullmatch(value):
+        field_pattern = RELEASE_VERSION if output == "version" else VERSION
+        if not isinstance(value, str) or len(value) > 32 or not field_pattern.fullmatch(value):
             raise ValueError("Invalid bundle field: " + key)
         result[output] = value
     result["bundleIdentifier"] = info["CFBundleIdentifier"]

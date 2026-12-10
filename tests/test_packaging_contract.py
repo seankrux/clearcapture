@@ -92,6 +92,20 @@ class PackagingContractTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout, "2.4.6\n")
 
+    def test_marketing_version_fits_release_site_format(self):
+        for value in ("2", "2.04.6", "123456.2.3"):
+            with self.subTest(value=value):
+                self.info.write_bytes(
+                    plistlib.dumps({**self.plist, "CFBundleShortVersionString": value})
+                )
+                with self.assertRaisesRegex(ValueError, "CFBundleShortVersionString"):
+                    METADATA.read_metadata(self.info)
+
+        self.info.write_bytes(
+            plistlib.dumps({**self.plist, "CFBundleShortVersionString": "2.4"})
+        )
+        self.assertEqual(METADATA.read_metadata(self.info)["version"], "2.4")
+
     def test_invalid_identity_and_filename_injection_are_rejected(self):
         for key, value in [("CFBundleIdentifier", "vendor.other.app"),
                            ("CFBundleExecutable", "../../other"),
