@@ -106,6 +106,18 @@ class PackagingContractTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     METADATA.read_metadata(self.info)
 
+    def test_package_minimum_system_version_matches_download_site_format(self):
+        for system in ("014", "14.01", "100000", "14.0.0.0"):
+            with self.subTest(system=system):
+                self.info.write_bytes(plistlib.dumps({**self.plist, "LSMinimumSystemVersion": system}))
+                with self.assertRaisesRegex(ValueError, "LSMinimumSystemVersion"):
+                    METADATA.read_metadata(self.info)
+
+        for system in ("14", "14.1", "14.2.0"):
+            with self.subTest(system=system):
+                self.info.write_bytes(plistlib.dumps({**self.plist, "LSMinimumSystemVersion": system}))
+                self.assertEqual(METADATA.read_metadata(self.info)["minimumMacOS"], system)
+
     def test_manifest_binds_actual_artifact_bytes_and_build_metadata(self):
         destination = self.app.parent
         archive = self.package_zip()
