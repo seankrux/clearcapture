@@ -73,7 +73,8 @@ def run_container(name, image, command, build, output, expected_tests=None):
                 "already-removed" if "No such container" in removed.stderr else "failed")
         except (OSError, subprocess.SubprocessError):
             cleanup = "failed"
-    text = log.read_text()
+    log_bytes = log.read_bytes()
+    text = log_bytes.decode("utf-8", errors="replace")
     count = max(map(int, re.findall(r"Executed (\d+) tests?, with 0 failures", text)), default=0)
     python_count = re.search(r"Ran (\d+) tests? in", text)
     if python_count:
@@ -85,7 +86,7 @@ def run_container(name, image, command, build, output, expected_tests=None):
             "expectedTests": expected_tests, "testCountMatches": count_matches,
             "container": container, "cleanup": cleanup,
             "executedTests": count, "log": log.name,
-            "logSha256": hashlib.sha256(log.read_bytes()).hexdigest()}
+            "logSha256": hashlib.sha256(log_bytes).hexdigest()}
 
 
 def main():
